@@ -175,11 +175,15 @@ try {
     assert.ok((await page.locator("[data-article-card]").count()) >= 1, "Category route should list articles");
 
     await page.goto(`${BASE_URL}/blog/browser-based-development/`, { waitUntil: "networkidle" });
-    assert.ok((await page.locator(".toc a").count()) >= 2, "Article TOC should render headings");
+    assert.ok((await page.locator(".toc-panel__link").count()) >= 2, "Article TOC should render headings");
     const copyBtn = page.locator(".code-copy-btn").first();
     if ((await copyBtn.count()) > 0) {
       await copyBtn.click();
     }
+    await page.locator("[data-lang-trigger]").first().click();
+    await page.locator('[data-lang-list] a[href="/ja/blog/browser-based-development/"]').first().click();
+    await page.waitForURL("**/ja/blog/browser-based-development/");
+    assert.equal(await page.getAttribute("html", "lang"), "ja");
   }
 
   // 8. Progressive enhancement (JavaScript disabled)
