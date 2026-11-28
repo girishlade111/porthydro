@@ -1,0 +1,35 @@
+/* Accessibility & Print Support */
+@media (forced-colors: active) {
+  .btn,
+  .surface-card,
+  .badge,
+  .notice-box {
+    border: 1px solid ButtonText;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print,
+  .skip-link,
+  .reading-progress,
+  .share-controls,
+  .toc-panel {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .prose {
+    max-width: 100%;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+  }
+}

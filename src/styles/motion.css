@@ -1,0 +1,31 @@
+/* Motion & Progressive Enhancement Safety
+ * Elements remain visible by default when JS is disabled or GSAP has not initialized.
+ * GSAP scripts add .gsap-ready to <html> before applying initial transform states.
+ */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-divider {
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal],
+  [data-hero-item],
+  [data-parallax] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
