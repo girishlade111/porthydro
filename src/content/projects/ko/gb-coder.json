@@ -1,0 +1,66 @@
+{
+  "id": "gb-coder",
+  "slug": "gb-coder",
+  "locale": "ko",
+  "order": 2,
+  "featured": true,
+  "name": "GB Coder",
+  "tagline": "정적 웹 프로토타이핑과 호환 브라우저 WebContainer 워크플로우를 위한 Monaco 기반 브라우저 IDE.",
+  "categoryKey": "developer-tools",
+  "categoryLabel": "개발자 도구 / 브라우저 IDE",
+  "role": "창립자 및 제품 개발자",
+  "statusKey": "landing-readable",
+  "statusLabel": "랜딩 확인 / 저장소 문서화",
+  "verificationNote": "독립 랜딩 페이지와 GB-CODER-PUBLIC-ALPHA 저장소를 확인했으나 모든 브라우저에서의 WebContainer 종단 간 동작을 수동 테스트하지는 않았습니다.",
+  "url": "https://code.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/GB-CODER-PUBLIC-ALPHA",
+  "summary": "Monaco Editor에 정적 HTML/CSS/JS 미리보기, 지원 브라우저의 WebContainer 워크플로우, 로컬 우선 IndexedDB 영속성을 결합한 브라우저 개발 스튜디오.",
+  "problem": "간단한 UI 실험이나 작은 웹 아이디어를 확인하려고 할 때마다 로컬 편집기를 열고 패키지를 설치해 개발 서버를 띄우는 과정이 번거롭습니다.",
+  "audience": "프론트엔드 개발자, 웹 개발 학습자, 인터랙티브 컴포넌트를 시험하는 UI 디자이너 및 교육자.",
+  "overview": "GB Coder는 브라우저를 열고 코드를 작성하기까지의 간격을 줄입니다. HTML, CSS, JavaScript용 경량 정적 편집기와 함께 호환 브라우저에서 Node.js 지향 작업을 수행하는 WebContainer 환경을 제공합니다.",
+  "useCases": [
+    {
+      "title": "로컬 설정 없이 인터페이스 프로토타이핑",
+      "description": "HTML, CSS, JavaScript 컴포넌트를 작성하고 즉시 라이브 미리보기를 확인하며 스타일과 DOM 동작을 빠르게 다듬을 수 있습니다.",
+      "proposed": false
+    },
+    {
+      "title": "지원 브라우저에서 프레임워크 스타터 실험",
+      "description": "호환 브라우저의 WebContainer 환경에서 Node.js 프로젝트 구조와 패키지 스크립트를 시험할 수 있습니다(브라우저 격리 정책 및 메모리 한계에 따름).",
+      "proposed": false
+    },
+    {
+      "title": "이식 가능한 학습 프로젝트 보관 및 내보내기",
+      "description": "브라우저 저장소에 작업물을 저장하고 필요 시 ZIP 아카이브로 내보내 로컬 IDE나 Git으로 옮길 수 있습니다. 브라우저 데이터 삭제에 대비해 정기적인 내보내기가 권장됩니다.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "구문 강조, 자동 완성, 진단을 제공하는 Monaco Editor",
+    "정적 HTML/CSS/JavaScript 샌드박스 실시간 미리보기",
+    "호환 브라우저용 WebContainer Node.js 실행 모드",
+    "IndexedDB 작업 공간 저장 및 ZIP 프로젝트 내보내기"
+  ],
+  "architectureNotes": "브라우저 UI의 Monaco Editor와 정적 코드용 샌드박스 iframe, 호환 런타임용 WebContainers, 로컬 상태용 IndexedDB를 결합했습니다.",
+  "architectureLayers": [
+    { "layer": "에디터 코어", "detail": "Monaco Editor 기반 코드 편집 및 파일 트리 탐색" },
+    { "layer": "실행 계층", "detail": "정적 샌드박스 iframe 및 지원 환경용 WebContainers" },
+    { "layer": "영속성 및 내보내기", "detail": "IndexedDB 브라우저 저장소 및 ZIP 아카이브 내보내기" }
+  ],
+  "techStack": ["Monaco Editor", "TypeScript", "WebContainers", "IndexedDB", "Sandboxed Iframes", "ZIP Export"],
+  "designConsiderations": "기본 코딩 작업에 클라우드 로그인을 강제하지 않으면서 익숙한 IDE 조작감을 제공합니다.",
+  "privacyConsiderations": "작업 공간은 기본적으로 브라우저 내부 저장소에 보관되며 초기 편집에 계정이 필요하지 않습니다. 단 브라우저 사이트 데이터 삭제 시 사라질 수 있습니다.",
+  "knownLimitations": [
+    "WebContainer 실행은 브라우저 지원, 교차 출처 격리 헤더, 메모리 한계에 좌우됩니다.",
+    "모든 데스크톱 프레임워크나 네이티브 바이너리 호환성을 보장하지 않습니다.",
+    "계획된 GitHub OAuth, 팀 협업, 클라우드 동기화는 향후 구상이며 검증 완료된 출시 기능이 아닙니다."
+  ],
+  "futureDirections": [
+    "검증된 GitHub 내보내기/동기화 흐름 및 선택적 AI 코딩 보조 평가",
+    "격리 헤더 미지원 환경에서의 유연한 폴백 안내"
+  ],
+  "coverLabel": "LS-02 / BROWSER IDE",
+  "coverMeta": "code.ladestack.in · Monaco + WebContainers",
+  "accentPalette": "obsidian",
+  "relatedSlugs": ["md2pdf", "ladestack", "ls-pdf"]
+}
