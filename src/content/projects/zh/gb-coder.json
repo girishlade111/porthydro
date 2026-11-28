@@ -1,0 +1,66 @@
+{
+  "id": "gb-coder",
+  "slug": "gb-coder",
+  "locale": "zh",
+  "order": 2,
+  "featured": true,
+  "name": "GB Coder",
+  "tagline": "基于 Monaco 的浏览器代码工作室，支持静态原型开发与兼容环境下的 WebContainer 工作流。",
+  "categoryKey": "developer-tools",
+  "categoryLabel": "开发者工具 / 浏览器 IDE",
+  "role": "创始人与产品开发者",
+  "statusKey": "landing-readable",
+  "statusLabel": "着陆页与仓库已核查",
+  "verificationNote": "已核查独立着陆页与 GB-CODER-PUBLIC-ALPHA 仓库；尚未在所有浏览器中完成 WebContainer 全流程实测。",
+  "url": "https://code.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/GB-CODER-PUBLIC-ALPHA",
+  "summary": "将 Monaco Editor、HTML/CSS/JS 静态即时预览、兼容浏览器中的 WebContainer 环境与 IndexedDB 本地持久化结合的浏览器开发工具。",
+  "problem": "仅仅为了验证一个界面片段或小型前端想法，就要配置本地编辑器、安装依赖并启动开发服务器，往往会带来过高的初始门槛。",
+  "audience": "前端开发者、学习 Web 开发的新手、测试交互组件的 UI 设计师与教学人员。",
+  "overview": "GB Coder 缩短了从打开浏览器到开始编码的路径。既提供轻量的静态编辑与实时预览，也在受支持的浏览器中提供面向 Node.js 的 WebContainer 沙箱，并将工作区保存在本地 IndexedDB 中。",
+  "useCases": [
+    {
+      "title": "无需本地配置即可原型化界面",
+      "description": "直接编写 HTML、CSS 与 JavaScript 组件并查看实时预览，快速复现样式问题或验证交互创意。",
+      "proposed": false
+    },
+    {
+      "title": "在受支持的浏览器中尝试框架模板",
+      "description": "利用 WebContainer 环境体验 Node.js 项目结构与脚本执行（实际兼容性受限于浏览器隔离策略与内存条件）。",
+      "proposed": false
+    },
+    {
+      "title": "本地保存并导出可迁移学习项目",
+      "description": "练习项目保存在浏览器本地存储中，并可导出为 ZIP 压缩包转入本地 IDE 或 Git 仓库；建议定期导出以防清理站点数据时丢失。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "基于 Monaco Editor 的语法高亮、自动补全与诊断",
+    "静态 HTML/CSS/JavaScript 沙箱实时预览",
+    "兼容浏览器中的 WebContainer Node.js 运行环境",
+    "IndexedDB 工作区持久化与 ZIP 项目导出"
+  ],
+  "architectureNotes": "在客户端 UI 中集成 Monaco Editor，通过隔离 iframe 预览静态代码，在支持的浏览器调用 WebContainers 并使用 IndexedDB 存储工作区。",
+  "architectureLayers": [
+    { "layer": "编辑核心", "detail": "Monaco Editor 提供代码编辑与文件树管理" },
+    { "layer": "运行沙箱", "detail": "静态预览 iframe 与兼容环境下的 WebContainers" },
+    { "layer": "持久化与导出", "detail": "IndexedDB 本地存储与 ZIP 压缩导出" }
+  ],
+  "techStack": ["Monaco Editor", "TypeScript", "WebContainers", "IndexedDB", "Sandboxed Iframes", "ZIP Export"],
+  "designConsiderations": "基础编码场景无需强制登录云端账号，保持接近桌面 IDE 的操作手感。",
+  "privacyConsiderations": "工作区默认保存于本地浏览器存储，无需云端注册；清理浏览器缓存可能导致本地数据丢失。",
+  "knownLimitations": [
+    "WebContainer 可用性取决于浏览器支持情况、跨域隔离响应头及设备内存。",
+    "不承诺兼容所有桌面级框架或原生二进制依赖。",
+    "规划中的 GitHub OAuth、团队协作与云端同步尚属未来构想，并非已验证上线功能。"
+  ],
+  "futureDirections": [
+    "评估经过验证的 GitHub 同步导出流程与可选 AI 辅助编码",
+    "在缺少隔离头环境下完善降级提示"
+  ],
+  "coverLabel": "LS-02 / BROWSER IDE",
+  "coverMeta": "code.ladestack.in · Monaco + WebContainers",
+  "accentPalette": "obsidian",
+  "relatedSlugs": ["md2pdf", "ladestack", "ls-pdf"]
+}

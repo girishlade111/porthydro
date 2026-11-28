@@ -1,0 +1,66 @@
+{
+  "id": "ls-pdf",
+  "slug": "ls-pdf",
+  "locale": "zh",
+  "order": 3,
+  "featured": true,
+  "name": "LS PDF",
+  "tagline": "尽量减少服务端文件上传的浏览器 PDF 实用工具套件。",
+  "categoryKey": "documents",
+  "categoryLabel": "文档效率 / PDF 处理",
+  "role": "产品创建者与维护者",
+  "statusKey": "repo-documented",
+  "statusLabel": "仓库文档已记录",
+  "verificationNote": "依据 LS-PDF 仓库 README 与 LadeStack 文档整理；调研期间未能独立验证线上域名实时运行状态，密码与加密模块正进行单独安全整改。",
+  "url": "https://pdf.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/LS-PDF",
+  "summary": "记录有合并、拆分、压缩、旋转、页面重排、图片互转、文本提取与损坏修复尝试等 17 项功能的浏览器 PDF 工具套件。",
+  "problem": "仅仅为了合并或旋转几页 PDF，很多在线工具却要求用户把个人证件、合同或学习资料上传到陌生服务器。",
+  "audience": "经常处理日常 PDF 文档的学生、自由职业者、办公人员与重视隐私的用户。",
+  "overview": "LS PDF 借助前端 PDF 解析库与 Web Workers 在浏览器本地执行常见文档操作，并在代码仓库中记录了基于 Capacitor 的 Android 分发路径。",
+  "useCases": [
+    {
+      "title": "整理日常 PDF 文档",
+      "description": "将多份 PDF 合并为单个文件、删除多余页面、调整页序、添加页码或旋转扫描件方向。",
+      "proposed": false
+    },
+    {
+      "title": "优化文件以便分享与归档",
+      "description": "缩小 PDF 体积以满足邮箱附件限制、将扫描图片转为 PDF、导出单页图像或在文档支持时提取文本。",
+      "proposed": false
+    },
+    {
+      "title": "在本地处理敏感草稿",
+      "description": "在浏览器内存中完成常规处理以减少外部上传暴露；但密码与加密相关操作不能仅凭本地处理而视为已通过密码学审计。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "涵盖合并、拆分、压缩、旋转与重排的 17 项 PDF 工具",
+    "图片与 PDF 互转以及文本和内嵌图像提取",
+    "水印添加、元数据编辑与受损 PDF 修复尝试",
+    "仓库中记录的 PWA 支持与 Capacitor Android 集成"
+  ],
+  "architectureNotes": "基于 React 与 TypeScript 的前端应用，通过 PDF.js、pdf-lib、JSZip 与 Web Workers 在浏览器内处理二进制文档数据。",
+  "architectureLayers": [
+    { "layer": "界面层", "detail": "React、TypeScript、Vite、Tailwind CSS" },
+    { "layer": "文档引擎", "detail": "运行于浏览器内存与 Web Workers 中的 PDF.js、pdf-lib、JSZip" },
+    { "layer": "存储与打包", "detail": "IndexedDB 持久化、PWA 工具与 Capacitor Android 集成" }
+  ],
+  "techStack": ["React", "TypeScript", "Vite", "PDF.js", "pdf-lib", "JSZip", "Web Workers", "IndexedDB"],
+  "designConsiderations": "聚焦单一任务清晰操作与即处理即下载的体验。",
+  "privacyConsiderations": "架构设计围绕客户端处理展开，但本地运行不等于独立安全审计认证，密码保护机制仍需按具体实现单独核验。",
+  "knownLimitations": [
+    "线上域名的端到端运行情况尚未在本次调研中实测确认。",
+    "密码及加密功能正处于独立安全修复评估中，不宣称已通过密码学审查。",
+    "文本提取及修复效果高度取决于原始 PDF 结构。"
+  ],
+  "futureDirections": [
+    "完成密码与加密模块的独立安全复核",
+    "核验线上 Web 部署与 Android 构建的一致性"
+  ],
+  "coverLabel": "LS-03 / PDF TOOLKIT",
+  "coverMeta": "pdf.ladestack.in · PDF.js + pdf-lib",
+  "accentPalette": "slate",
+  "relatedSlugs": ["md2pdf", "ls-image-compressor", "gb-coder"]
+}

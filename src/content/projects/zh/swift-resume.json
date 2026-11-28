@@ -1,0 +1,63 @@
+{
+  "id": "swift-resume",
+  "slug": "swift-resume",
+  "locale": "zh",
+  "order": 6,
+  "featured": false,
+  "name": "Swift Resume",
+  "tagline": "支持 A4 实时预览、本地草稿保存与 PDF 导出的结构化简历生成器。",
+  "categoryKey": "career",
+  "categoryLabel": "职业效率工具",
+  "role": "产品创建者",
+  "statusKey": "repo-documented",
+  "statusLabel": "仓库文档已记录",
+  "verificationNote": "依据 swift-resume-builder 仓库 README 与 LadeStack 文档整理；线上模板数量与实时交互尚未进行人工验证。",
+  "url": "https://resume.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/swift-resume-builder",
+  "summary": "免费的浏览器端简历制作工具，提供结构化表单、模板选择、A4 实时预览、PDF 导出与浏览器本地草稿持久化。",
+  "problem": "学生和初入职场者在文字处理软件中调整版式常遇错位，而不少在线简历工具又在下载 PDF 时设置付费墙。",
+  "audience": "在校学生、应届毕业生以及准备求职简历的职场新人。",
+  "overview": "Swift Resume 将教育经历、工作经验、技能与项目等分栏输入与 A4 实时预览结合，帮助用户更省力地导出结构清晰的简历 PDF。",
+  "useCases": [
+    {
+      "title": "快速构建第一份专业简历",
+      "description": "按模块填写学历、技能、项目与联系方式，无需学习复杂的桌面排版软件即可保持统一格式。",
+      "proposed": false
+    },
+    {
+      "title": "针对不同岗位微调简历内容",
+      "description": "随时调整个人简介与项目重点，在 A4 实时预览中即时确认页面布局变化。",
+      "proposed": false
+    },
+    {
+      "title": "导出整洁便携的求职 PDF",
+      "description": "无需强制云端注册即可从本地保存的草稿直接导出可打印 PDF 文件。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "覆盖个人资料、学历、经历与项目的结构化编辑表单",
+    "模板切换与 A4 实时排版预览",
+    "浏览器本地草稿保存与 PDF 导出"
+  ],
+  "architectureNotes": "基于 React 与 TypeScript 构建表单状态管理，连接打印/PDF 视图与本地持久化存储。",
+  "architectureLayers": [
+    { "layer": "编辑表单", "detail": "React + TypeScript 分段表单与即时状态同步" },
+    { "layer": "预览与导出", "detail": "A4 实时画布预览与打印级 PDF 输出" },
+    { "layer": "本地存储", "detail": "浏览器本地持久化保留草稿" }
+  ],
+  "techStack": ["React", "TypeScript", "A4 Print Layout", "PDF Export", "Local Persistence"],
+  "designConsiderations": "以招聘方易读性及对 ATS 解析友好的清晰结构作为设计目标。",
+  "privacyConsiderations": "草稿默认存储在当前浏览器中；清理浏览器数据会移除草稿，建议及时导出 PDF 备份。",
+  "knownLimitations": [
+    "线上域名运行状态与实际模板数量尚未在本次调研中实测。",
+    "ATS 友好格式属于设计目标，不保证特定求职系统筛选结果或录用结果。"
+  ],
+  "futureDirections": [
+    "支持 JSON 格式导入导出，方便简历备份与版本迁移"
+  ],
+  "coverLabel": "LS-06 / CAREER",
+  "coverMeta": "resume.ladestack.in · A4 实时预览",
+  "accentPalette": "slate",
+  "relatedSlugs": ["md2pdf", "ls-pdf", "ladestack"]
+}

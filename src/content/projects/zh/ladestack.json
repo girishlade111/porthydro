@@ -1,0 +1,63 @@
+{
+  "id": "ladestack",
+  "slug": "ladestack",
+  "locale": "zh",
+  "order": 1,
+  "featured": false,
+  "name": "LadeStack",
+  "tagline": "独立软件品牌主页与浏览器优先开发者工具目录。",
+  "categoryKey": "platform",
+  "categoryLabel": "品牌平台 / 产品生态",
+  "role": "创始人、产品方向、设计、开发与维护",
+  "statusKey": "indexed-unverified",
+  "statusLabel": "公开站点已收录",
+  "verificationNote": "源调研中已可检索主站路由（/apps、/about、/docs、/faq），但部分营销数据与持续在线状态未经独立审计。",
+  "url": "https://ladestack.in/",
+  "summary": "LadeStack 独立软件产品生态的核心门户，汇聚浏览器优先的实用工具、产品文档、常见问题与技术文章。",
+  "problem": "常用的小型网页工具往往分散在互不相连的网站上，且经常伴随广告干扰或不必要的注册门槛。",
+  "audience": "希望快速获取浏览器工具的学生、独立开发者、设计师、求职者与日常用户。",
+  "overview": "LadeStack 是 Girish Lade 个人独立软件工具生态的中心平台，阐明品牌理念、整理各独立应用，并为访客提供技术文档、FAQ 与联系渠道。",
+  "useCases": [
+    {
+      "title": "为具体任务快速找到合适工具",
+      "description": "需要编写代码、处理 PDF、压缩图片或制作简历的用户，可以在统一目录中直接定位对应应用，而不必在杂乱站点中反复检索。",
+      "proposed": false
+    },
+    {
+      "title": "了解浏览器优先工具的设计原理",
+      "description": "技术访客可以阅读说明文档与文章，理解客户端执行、本地持久化与浏览器实际边界。",
+      "proposed": false
+    },
+    {
+      "title": "了解产品构建者并展开协作",
+      "description": "潜在协作者与开源贡献者可以通过主站了解 LadeStack 价值观、查阅 GitHub 仓库并获取官方联系方式。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "连接各独立 LadeStack 应用的中央产品目录",
+    "基于 Astro 的多语言静态页面与结构化导航",
+    "产品说明、FAQ 指南及隐私条款页面"
+  ],
+  "architectureNotes": "采用静态优先的 Astro 架构，强调语义化 HTML、多语言路由、canonical/hreflang 元数据与 XML 站点地图。",
+  "architectureLayers": [
+    { "layer": "展示层", "detail": "Astro 组件、响应式编辑布局与语义化 HTML5" },
+    { "layer": "内容与国际化", "detail": "分语种静态路由、产品条目与技术文档" },
+    { "layer": "可发现性", "detail": "规范链接、hreflang 互链、站点地图与结构化数据" }
+  ],
+  "techStack": ["Astro", "TypeScript", "Static HTML", "Technical SEO", "Multilingual Routing"],
+  "designConsiderations": "在保持统一品牌质感的同时，允许每个独立工具拥有贴合自身场景的交互。",
+  "privacyConsiderations": "目录主站为静态信息页面，各具体应用遵循各自文档说明的本地或网络处理边界。",
+  "knownLimitations": [
+    "公开页面上部分历史运营数据未获独立核验，本作品集不予引用。",
+    "主站的多语言策略并不意味着每款独立工具均已翻译为全部语种。"
+  ],
+  "futureDirections": [
+    "提升跨工具文档一致性与验证状态透明度",
+    "持续核查各子域名部署状态与代码仓库链接"
+  ],
+  "coverLabel": "LS-01 / PLATFORM",
+  "coverMeta": "ladestack.in · Astro SSG",
+  "accentPalette": "forest",
+  "relatedSlugs": ["gb-coder", "md2pdf", "ls-pdf"]
+}

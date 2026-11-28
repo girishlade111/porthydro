@@ -1,0 +1,63 @@
+{
+  "id": "ls-image-compressor",
+  "slug": "ls-image-compressor",
+  "locale": "zh",
+  "order": 7,
+  "featured": true,
+  "name": "LS Image Compressor",
+  "tagline": "浏览器本地完成的客户端图像压缩、尺寸调整与格式转换工具。",
+  "categoryKey": "image-utilities",
+  "categoryLabel": "图像工具 / 创意效率",
+  "role": "产品创建者 / 仓库维护者",
+  "statusKey": "repo-documented",
+  "statusLabel": "仓库文档已记录",
+  "verificationNote": "依据 Image-Compressor 仓库 README 与 LadeStack 文档整理；各格式在线压缩表现与 EXIF 剥离行为尚未人工逐一核验。",
+  "url": "https://img.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/Image-Compressor",
+  "summary": "支持画质调节、最大宽高限制、目标体积控制、剪贴板粘贴与 JPEG/PNG/WebP 转换的本地优先浏览器图像优化器。",
+  "problem": "为了适配网页加载或表单大小限制，用户常被迫把个人照片上传到广告密集的第三方压缩网站。",
+  "audience": "前端开发者、学生、内容创作者以及需要满足上传大小限制的普通用户。",
+  "overview": "LS Image Compressor 借助浏览器 Canvas 等能力直接在本地处理图像文件，尽量免除注册流程与外部文件上传。",
+  "useCases": [
+    {
+      "title": "为网页性能压缩优化图片",
+      "description": "在将图片放入静态网站或 Web 应用前，先缩小体积并转换为 WebP 等更轻量的格式。",
+      "proposed": false
+    },
+    {
+      "title": "调整尺寸以满足表单与附件限制",
+      "description": "针对邮件附件或报名表上传的体积上限，精确调整分辨率或目标 KB 大小。",
+      "proposed": false
+    },
+    {
+      "title": "在本地处理个人图像文件",
+      "description": "直接在设备上完成格式转换与压缩，避免将原始图片发送至无关转换服务器。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "画质滑块、最大尺寸约束与目标文件大小控制",
+    "JPEG、PNG 与 WebP 格式转换",
+    "仓库中记录的剪贴板图像粘贴与 PWA 离线设计"
+  ],
+  "architectureNotes": "利用浏览器 Canvas API 与客户端编码流程在本地重绘并输出图像文件，无需登录账号。",
+  "architectureLayers": [
+    { "layer": "输入方式", "detail": "文件选择、拖拽导入与剪贴板粘贴" },
+    { "layer": "图像处理", "detail": "Canvas 缩放、质量压缩与格式重新编码" },
+    { "layer": "文件输出", "detail": "客户端直接下载与 PWA 离线缓存设计" }
+  ],
+  "techStack": ["TypeScript", "Canvas API", "JPEG / PNG / WebP", "Clipboard API", "PWA Design"],
+  "designConsiderations": "围绕单屏直观控制和即时效果对比展开界面设计。",
+  "privacyConsiderations": "代码仓库讨论了本地处理与 EXIF 信息剥离，但针对线上构建的严格隐私保证需结合实测格式确认。",
+  "knownLimitations": [
+    "线上域名运行状态未在源调研期间独立验证。",
+    "实际压缩比与 EXIF 处理结果因输出格式和浏览器编码器而异。"
+  ],
+  "futureDirections": [
+    "验证线上版本行为一致性并完善批量 ZIP 导出体验"
+  ],
+  "coverLabel": "LS-07 / IMAGE TOOLS",
+  "coverMeta": "img.ladestack.in · 客户端 Canvas",
+  "accentPalette": "obsidian",
+  "relatedSlugs": ["ls-pdf", "md2pdf", "gb-coder"]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "md2pdf",
+  "slug": "md2pdf",
+  "locale": "zh",
+  "order": 4,
+  "featured": true,
+  "name": "MD2PDF",
+  "tagline": "将 Markdown 笔记与仓库文档章节编排为适合打印阅读的结构化 PDF。",
+  "categoryKey": "documentation",
+  "categoryLabel": "Markdown 出版 / 技术文档",
+  "role": "LadeStack 旗下产品创建者与负责人",
+  "statusKey": "repo-documented",
+  "statusLabel": "仓库文档已记录",
+  "verificationNote": "依据 ReadmePDF 仓库 README 与 LadeStack 目录整理；调研访问其直连域名时返回 502 网关错误，暂不声明当前线上可访问。",
+  "url": "https://md2pdf.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/ReadmePDF",
+  "summary": "面向开发者的 Markdown 出版工具（早期仓库名 ReadmePDF），可将 Markdown 文本、本地 .md 文件及兼容 GitHub 仓库文档输出为整洁的 PDF 或多章节电子书。",
+  "problem": "把包含表格、代码高亮与数学公式的技术 Markdown 直接用系统打印对话框转成排版工整的多章节 PDF 往往费时费力。",
+  "audience": "开发者、技术文档作者、学生、研究人员与开源项目维护者。",
+  "overview": "MD2PDF 支持单文件转换与多章节文档书编排，可选择并排序仓库内的 Markdown 章节、生成封面与目录、渲染 KaTeX 公式并在浏览器本地保留写作草稿历史。",
+  "useCases": [
+    {
+      "title": "将技术笔记与 README 转为便于分享的 PDF",
+      "description": "粘贴或打开包含标题、列表、表格和代码块的 GitHub 风格 Markdown，导出干净的交付文档或离线阅读版本。",
+      "proposed": false
+    },
+    {
+      "title": "编排多文件文档合集",
+      "description": "从仓库中挑选多个指南文件、调整章节顺序并生成目录页，打包为可用于新人引导或培训的完整手册。",
+      "proposed": false
+    },
+    {
+      "title": "产出一致的学术与工程文档",
+      "description": "结合 KaTeX 公式排版、安全过滤与打印样式控制，并借助本地草稿记录保持跨会话写作连续性。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "支持 DOMPurify 净化的 GitHub 风格 Markdown 解析",
+    "KaTeX 数学公式排版与代码语法高亮",
+    "带封面与目录的多章节文档书生成流程",
+    "IndexedDB 本地草稿历史与 ZIP 导出选项"
+  ],
+  "architectureNotes": "采用 Astro 构建站点门户，结合客户端 Markdown/GFM 解析、DOMPurify 安全过滤、KaTeX 与 pdf-lib/打印 CSS 输出，并在读取仓库时显式发起 GitHub 请求。",
+  "architectureLayers": [
+    { "layer": "解析与安全", "detail": "GFM 解析器、DOMPurify 净化、KaTeX 与语法高亮" },
+    { "layer": "PDF 与导出", "detail": "打印 CSS 排版、pdf-lib 字体嵌入与 JSZip 打包" },
+    { "layer": "存储与拉取", "detail": "IndexedDB 本地草稿及显式 GitHub 仓库读取" }
+  ],
+  "techStack": ["Astro", "Markdown / GFM", "DOMPurify", "KaTeX", "pdf-lib", "JSZip", "IndexedDB"],
+  "designConsiderations": "专注克制的印刷排版、清晰的代码块展示与可靠的分页控制。",
+  "privacyConsiderations": "本地 Markdown 转换在浏览器完成；但从 GitHub 仓库拉取章节时会发起明确的外部网络请求。",
+  "knownLimitations": [
+    "调研期间直连域名曾返回 502 错误，实际生产部署可用性尚待确认。",
+    "GitHub 仓库仍沿用 ReadmePDF 历史名称，对外当前品牌名为 MD2PDF。"
+  ],
+  "futureDirections": [
+    "核查线上服务稳定性并完善非拉丁字符集的字体嵌入兼容性"
+  ],
+  "coverLabel": "LS-04 / PUBLISHING",
+  "coverMeta": "md2pdf.ladestack.in · GFM + KaTeX + PDF",
+  "accentPalette": "gold",
+  "relatedSlugs": ["ls-pdf", "gb-coder", "ladestack"]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "gamehub",
+  "slug": "gamehub",
+  "locale": "zh",
+  "order": 8,
+  "featured": false,
+  "name": "GameHub",
+  "tagline": "收录 33 款小游戏的即开即玩浏览器游戏门户。",
+  "categoryKey": "interactive",
+  "categoryLabel": "交互式网页体验",
+  "role": "项目构建者与开发者",
+  "statusKey": "repo-documented",
+  "statusLabel": "仓库文档已记录",
+  "verificationNote": "games-ladestack 仓库记录了 33 款游戏目录及 Next.js 15 架构，但未逐一在生产网址进行全量试玩验证。",
+  "url": "https://games-ladestack.vercel.app/",
+  "repositoryUrl": "https://github.com/girishlade111/games-ladestack",
+  "summary": "基于 Next.js、React 与 TypeScript 构建的浏览器小游戏合集，将街机、益智、动作、策略、文字与卡牌等 33 款轻量游戏统一到按需加载的目录中。",
+  "problem": "休闲网页游戏常常充斥弹窗广告、冗长加载或割裂的操作界面。",
+  "audience": "利用碎片时间放松的休闲玩家，以及研究多组件动态加载架构的前端开发者。",
+  "overview": "GameHub 展示了工具产品之外的交互工程探索，通过动态代码分割、响应式界面与 HTML5 Canvas 动画循环组织多个微型游戏应用。",
+  "useCases": [
+    {
+      "title": "在浏览器中进行短时休闲游玩",
+      "description": "无需安装客户端，即可直接游玩贪吃蛇、俄罗斯方块、2048 等经典轻量小游戏。",
+      "proposed": false
+    },
+    {
+      "title": "体验逻辑、记忆与反应类小游戏",
+      "description": "在益智、文字与策略游戏间自由切换作为日常消遣（仅作休闲娱乐，不宣传为科学认知训练）。",
+      "proposed": false
+    },
+    {
+      "title": "参考多模块交互式前端结构",
+      "description": "观察如何利用懒加载、Canvas 渲染循环和统一目录状态管理来组织 33 个独立交互模块。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "仓库记录的六大分类共 33 款浏览器游戏目录",
+    "按游戏路由进行动态代码分割按需加载",
+    "HTML5 Canvas 与 requestAnimationFrame 游戏主循环"
+  ],
+  "architectureNotes": "采用 Next.js 15、React 19、TypeScript、Tailwind CSS 与 shadcn/ui，为每款游戏实现动态导入。",
+  "architectureLayers": [
+    { "layer": "目录外壳", "detail": "Next.js 15 App Router、分类筛选与响应式导航" },
+    { "layer": "游戏运行时", "detail": "按需加载的 React / Canvas 微应用与帧循环" }
+  ],
+  "techStack": ["Next.js 15", "React 19", "TypeScript", "HTML5 Canvas", "Dynamic Code Splitting"],
+  "designConsiderations": "兼顾简洁的游戏目录检索体验与专注的游玩视口。",
+  "privacyConsiderations": "纯前端游戏目录呈现，不依赖社交追踪或强制登录。",
+  "knownLimitations": [
+    "33 款游戏为代码仓库记录数量，尚未在生产 URL 上逐款测试可玩性。",
+    "不声称具备经科学验证的脑力训练功效。"
+  ],
+  "futureDirections": [
+    "逐款核对线上路由可用性及键盘/移动端操作适配"
+  ],
+  "coverLabel": "LS-08 / INTERACTIVE",
+  "coverMeta": "games-ladestack · 仓库记录 33 款游戏",
+  "accentPalette": "gold",
+  "relatedSlugs": ["gb-coder", "ladestack", "bharat-land-converter"]
+}

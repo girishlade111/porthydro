@@ -1,0 +1,61 @@
+{
+  "id": "bharat-land-converter",
+  "slug": "bharat-land-converter",
+  "locale": "zh",
+  "order": 5,
+  "featured": false,
+  "name": "Bharat Land Converter",
+  "tagline": "结合印度各邦地区差异的土地面积换算工具。",
+  "categoryKey": "measurement",
+  "categoryLabel": "工程与计量 / 区域单位换算",
+  "role": "产品创建者",
+  "statusKey": "published-unverified",
+  "statusLabel": "已收录 / 数值未做官方审计",
+  "verificationNote": "已查看索引页面标题与界面说明；具体换算系数尚未逐一对照印度各邦官方土地测绘标准进行独立审计。",
+  "url": "https://land.ladestack.in/",
+  "summary": "针对印度传统土地计量体系复杂性打造的浏览器换算器，将 Guntha、Bigha、Biswa、Kattha、Dhur、Kanal、Marla、Cent 与 Ground 与国际标准面积单位对照。",
+  "problem": "印度土地度量常混用公制/英制单位与传统地方单位，且如 Bigha 等名称在不同邦甚至不同县区的实际面积并不固定。",
+  "audience": "需要比较不同区域面积表述的购房者、学生、农业/土木学习者与普通用户。",
+  "overview": "Bharat Land Converter 不仅处理数值乘法，更把地区选择作为核心语境，让用户直观对比马哈拉施特拉邦、北方邦、比哈尔邦等地的换算假设。",
+  "useCases": [
+    {
+      "title": "对照地方单位与标准面积单位",
+      "description": "输入 Guntha 或 Cent 等当地习惯单位，即可查看平方英尺、平方米、英亩或公顷的近似换算结果。",
+      "proposed": false
+    },
+    {
+      "title": "理解跨邦土地单位差异",
+      "description": "了解同一个名称（尤其是 Bigha）在印度不同邦所对应的参考换算差异，便于跨区域沟通与学习。",
+      "proposed": false
+    },
+    {
+      "title": "辅助前期估算与规划",
+      "description": "在正式查阅官方地籍档案或测绘报告前，用于快速估算与初步交流参考。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "标准单位：平方英尺、平方米、平方码、英亩、公顷",
+    "传统地区单位：Guntha、Bigha、Biswa、Kattha、Dhur、Kanal、Marla、Cent、Ground",
+    "支持分地区参考系数选择与浏览器端实时换算"
+  ],
+  "architectureNotes": "采用轻量化客户端计算界面与分地区换算系数映射。",
+  "architectureLayers": [
+    { "layer": "界面层", "detail": "响应式数值输入与地区/单位选择器" },
+    { "layer": "计算层", "detail": "浏览器内执行的地区系数换算逻辑" }
+  ],
+  "techStack": ["TypeScript", "Browser Calculation", "Responsive Web UI"],
+  "designConsiderations": "显式标注地区前提条件，避免用户将某一邦的惯例误当作全印度统一标准。",
+  "privacyConsiderations": "纯浏览器端数值运算，无需注册账号或上传个人产权文件。",
+  "knownLimitations": [
+    "仅供参考学习使用，不构成官方地籍记录、测绘证明或法律依据。",
+    "涉及正式交易或法律用途前须向当地官方土地税务部门核对。"
+  ],
+  "futureDirections": [
+    "为各邦参考系数补充更清晰的来源注释"
+  ],
+  "coverLabel": "LS-05 / MEASUREMENT",
+  "coverMeta": "land.ladestack.in · 地区单位换算",
+  "accentPalette": "forest",
+  "relatedSlugs": ["ladestack", "swift-resume", "ls-pdf"]
+}
