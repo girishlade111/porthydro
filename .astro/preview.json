@@ -1,0 +1,14 @@
+{
+	"pid": 22480,
+	"port": 16849,
+	"url": "http://127.0.0.1:16849",
+	"urls": {
+		"local": [
+			"http://127.0.0.1:16849/"
+		],
+		"network": [],
+		"networkInterfaceNames": []
+	},
+	"background": false,
+	"startedAt": "2026-11-28T08:31:02.886Z"
+}

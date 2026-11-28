@@ -64,11 +64,11 @@ const localizedCopy = Object.fromEntries(
   <script is:inline define:vars={{ localizedCopy }}>
     (function () {
       try {
-        var seg = window.location.pathname.split('/').filter(Boolean)[0];
+        const seg = window.location.pathname.split('/').filter(Boolean)[0];
         if (seg && localizedCopy[seg]) {
-          var copy = localizedCopy[seg];
+          const copy = localizedCopy[seg];
           document.documentElement.lang = seg === 'zh' ? 'zh-CN' : seg === 'pt' ? 'pt-BR' : seg;
-          var el = function (s) { return document.querySelector(s); };
+          const el = function (s) { return document.querySelector(s); };
           if (el('[data-nf-eyebrow]')) el('[data-nf-eyebrow]').textContent = copy.eyebrow;
           if (el('[data-nf-heading]')) el('[data-nf-heading]').textContent = copy.heading;
           if (el('[data-nf-body]')) el('[data-nf-body]').textContent = copy.body;
@@ -79,7 +79,9 @@ const localizedCopy = Object.fromEntries(
           if (el('[data-nf-blog]')) el('[data-nf-blog]').setAttribute('href', copy.blogHref);
           if (el('[data-nf-blog-label]')) el('[data-nf-blog-label]').textContent = copy.blogLink;
         }
-      } catch (e) {}
+      } catch {
+        // Ignore path parsing failure
+      }
     })();
   </script>
 </BaseLayout>

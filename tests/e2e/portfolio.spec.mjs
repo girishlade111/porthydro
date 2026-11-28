@@ -42,14 +42,6 @@ const server = spawn(
   },
 );
 
-let serverLogs = "";
-server.stdout?.on("data", (d) => {
-  serverLogs += d.toString();
-});
-server.stderr?.on("data", (d) => {
-  serverLogs += d.toString();
-});
-
 const browser = await chromium.launch({ headless: true });
 
 try {
