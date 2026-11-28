@@ -1,0 +1,16 @@
+{
+  "id": "ladestack-labs",
+  "slug": "ladestack-labs",
+  "locale": "en",
+  "order": 2,
+  "title": "LadeStack Labs",
+  "subtitle": "Product Gallery & Design Exploration",
+  "statusKey": "concept",
+  "statusLabel": "Concept / Design Planning",
+  "summary": "An Astro-first product showcase and experimental gallery emphasizing static discoverable HTML, original visual identity, responsive grids, and multilingual architecture.",
+  "focusArea": "Typography-led editorial layouts and curated presentation of independent software experiments.",
+  "technicalChallenge": "Balancing playful visual exploration with strict accessibility, multilingual expansion, and zero bloat.",
+  "nonGoalsOrBoundaries": "Design and product planning exploration; not represented as a separate confirmed deployed SaaS application.",
+  "relatedTechnologies": ["Astro", "TypeScript", "Editorial Typography", "Responsive CSS"],
+  "repositoryLinks": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "visual-bookmark-manager",
+  "slug": "visual-bookmark-manager",
+  "locale": "en",
+  "order": 3,
+  "title": "Personal Visual Bookmark Manager",
+  "subtitle": "Data-Integrity Focused Bookmarking",
+  "statusKey": "in-development",
+  "statusLabel": "In Development / Phase-Wise",
+  "summary": "A planned private visual bookmark manager built around deterministic data integrity: normalized full-URL duplicate detection, user category priority over automation, and a non-AI baseline categorization engine.",
+  "focusArea": "Explainable categorization rules, batch URL imports, and explicit user control over organization.",
+  "technicalChallenge": "Normalizing URLs accurately (preserving meaningful path/query semantics while preventing false domain-only collisions) and keeping visual previews fast.",
+  "nonGoalsOrBoundaries": "Planned phase-wise build; advanced automation and sync features are not presented as shipped.",
+  "relatedTechnologies": ["TypeScript", "URL Normalization", "Deterministic Rules", "Local Persistence"],
+  "repositoryLinks": []
+}

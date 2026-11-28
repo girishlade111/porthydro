@@ -1,0 +1,16 @@
+{
+  "id": "ai-app-builder",
+  "slug": "ai-app-builder",
+  "locale": "en",
+  "order": 1,
+  "title": "AI Website & Application Builder",
+  "subtitle": "build.ladestack.in Concept",
+  "statusKey": "concept",
+  "statusLabel": "Concept / In Development",
+  "summary": "A planned browser-oriented AI website and application builder combining a local-first core, bring-your-own-key (BYOK) AI providers, agentic code editing, Monaco Editor, checkpoints, IndexedDB persistence, and ZIP export.",
+  "focusArea": "Local-first editing paired with user-controlled AI provider keys and no mandatory account wall for baseline work.",
+  "technicalChallenge": "Coordinating in-browser file generation, sandboxed runtime previews, checkpoint rollbacks, and safe client-side handling of external LLM API keys.",
+  "nonGoalsOrBoundaries": "Planned/development concept only; not publicly launched and no universal framework execution or hosted cloud sync is claimed.",
+  "relatedTechnologies": ["Monaco Editor", "BYOK Architecture", "IndexedDB", "Astro", "ZIP Export"],
+  "repositoryLinks": []
+}
