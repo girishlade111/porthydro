@@ -1,0 +1,228 @@
+---
+import type { LocaleCode } from '../config/locales';
+import { blogCategoryUrl, routeUrl } from '../config/routes';
+import { getTranslations } from '../i18n/utils';
+import { getLocaleArticles } from '../lib/articles';
+import { buildBreadcrumbSchema, getDefaultAlternatePathMap } from '../lib/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import SectionHeading from '../components/common/SectionHeading.astro';
+import ArticleCard from '../components/blog/ArticleCard.astro';
+import Icon from '../components/common/Icon.astro';
+
+export interface Props {
+  locale: LocaleCode;
+  filterCategory?: string;
+  filterTag?: string;
+}
+
+const { locale, filterCategory, filterTag } = Astro.props;
+const t = getTranslations(locale);
+const b = t.blog;
+
+const allLocaleArticles = await getLocaleArticles(locale);
+const visibleArticles = allLocaleArticles.filter((entry) => {
+  if (filterCategory && entry.data.category !== filterCategory) return false;
+  if (filterTag && !entry.data.tags.includes(filterTag)) return false;
+  return true;
+});
+
+const availableCategories = Array.from(
+  new Set(allLocaleArticles.map((entry) => entry.data.category)),
+);
+
+const featured =
+  !filterCategory && !filterTag
+    ? visibleArticles.find((a) => a.data.featured) || visibleArticles[0]
+    : undefined;
+const remaining = featured
+  ? visibleArticles.filter((a) => a.data.slug !== featured.data.slug)
+  : visibleArticles;
+
+const canonicalPath = filterCategory
+  ? blogCategoryUrl(locale, filterCategory)
+  : filterTag
+    ? `${routeUrl(locale, 'blog')}tag/${filterTag}/`
+    : routeUrl(locale, 'blog');
+
+const alternatePaths = filterCategory
+  ? getDefaultAlternatePathMap((loc) => blogCategoryUrl(loc, filterCategory))
+  : filterTag
+    ? getDefaultAlternatePathMap((loc) => `${routeUrl(loc, 'blog')}tag/${filterTag}/`)
+    : getDefaultAlternatePathMap((loc) => routeUrl(loc, 'blog'));
+
+const headingText = filterCategory
+  ? `${b.categoryPagePrefix}: ${b.categories[filterCategory as keyof typeof b.categories] || filterCategory}`
+  : filterTag
+    ? `${b.tagPagePrefix}: #${filterTag}`
+    : b.heading;
+
+const breadcrumbs = [
+  { label: t.nav.home, href: routeUrl(locale, 'home') },
+  { label: t.nav.blog, href: filterCategory || filterTag ? routeUrl(locale, 'blog') : undefined },
+  ...(filterCategory || filterTag ? [{ label: headingText }] : []),
+];
+const schemaNodes = [
+  {
+    '@type': 'CollectionPage',
+    name: b.pageTitle,
+    description: b.pageDescription,
+  },
+  buildBreadcrumbSchema(breadcrumbs.map((item) => ({ name: item.label, url: item.href || canonicalPath }))),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={filterCategory || filterTag ? `${headingText} | ${t.nav.blog}` : b.pageTitle}
+  description={b.pageDescription}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  schemaNodes={schemaNodes}
+>
+  <section class="band--dark section--compact">
+    <div class="container stack-md">
+      <Breadcrumbs items={breadcrumbs} ariaLabel={t.a11y.breadcrumbLabel} />
+      <SectionHeading eyebrow={b.eyebrow} heading={headingText} subheading={b.lead} as="h1" size="xl" />
+    </div>
+  </section>
+
+  <section class="band--ivory section" data-journal-index>
+    <div class="container stack-xl">
+      {allLocaleArticles.length === 0 ? (
+        <div class="notice-box">
+          <Icon name="info" size={20} class="notice-box__icon" />
+          <div class="stack-sm">
+            <h2 class="t-h3">{t.home.journal.emptyNoticeTitle}</h2>
+            <p class="t-body">{t.home.journal.emptyNoticeBody}</p>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div class="surface-card stack-md">
+            <div class="journal-controls__top">
+              <div class="search-field">
+                <label for="journal-search" class="sr-only">{b.searchLabel}</label>
+                <Icon name="search" size={16} class="search-field__icon" />
+                <input
+                  id="journal-search"
+                  type="search"
+                  class="search-field__input"
+                  placeholder={b.searchPlaceholder}
+                  data-journal-search
+                />
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="filter-pill" data-journal-sort="newest" aria-pressed="true">
+                  {b.sortNewest}
+                </button>
+                <button type="button" class="filter-pill" data-journal-sort="oldest" aria-pressed="false">
+                  {b.sortOldest}
+                </button>
+              </div>
+            </div>
+
+            {!filterCategory && !filterTag && (
+              <div class="flex flex-wrap gap-2" role="group" aria-label={b.allCategories}>
+                <button type="button" class="filter-pill" data-journal-category="all" aria-pressed="true">
+                  {b.allCategories} ({allLocaleArticles.length})
+                </button>
+                {availableCategories.map((cat) => {
+                  const count = allLocaleArticles.filter((a) => a.data.category === cat).length;
+                  return (
+                    <button type="button" class="filter-pill" data-journal-category={cat} aria-pressed="false">
+                      {b.categories[cat]} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {featured && (
+            <div class="stack-sm">
+              <p class="t-eyebrow" style="color: var(--color-accent);">{b.featuredLabel}</p>
+              <ArticleCard entry={featured} locale={locale} featured={true} />
+            </div>
+          )}
+
+          <div class="grid-2" data-journal-list>
+            {remaining.map((entry) => (
+              <ArticleCard entry={entry} locale={locale} />
+            ))}
+          </div>
+
+          <div class="notice-box" data-journal-empty hidden role="status">
+            <Icon name="info" size={18} class="notice-box__icon" />
+            <div class="stack-sm">
+              <h3 class="t-h4">{b.emptySearchTitle}</h3>
+              <p class="t-body-sm">{b.emptySearchBody}</p>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/search.ts';
+  </script>
+</BaseLayout>
+
+<style>
+  .journal-controls__top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .journal-controls__top {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .search-field {
+    position: relative;
+    flex: 1;
+    max-width: 480px;
+  }
+
+  .search-field__icon {
+    position: absolute;
+    left: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .search-field__input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.625rem 0.875rem 0.625rem 2.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-background);
+  }
+
+  .filter-pill {
+    min-height: 40px;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background);
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+  }
+
+  .filter-pill[aria-pressed='true'] {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+    font-weight: 600;
+  }
+</style>

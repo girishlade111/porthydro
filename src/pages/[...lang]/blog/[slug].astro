@@ -1,0 +1,24 @@
+---
+import { getLocalePrefixParam } from '../../../config/routes';
+import type { LocaleCode } from '../../../config/locales';
+import { getAllBlogEntries } from '../../../lib/articles';
+import ArticleView from '../../../views/ArticleView.astro';
+
+export async function getStaticPaths() {
+  const entries = await getAllBlogEntries();
+  return entries.map((entry) => ({
+    params: {
+      lang: getLocalePrefixParam(entry.data.locale),
+      slug: entry.data.slug,
+    },
+    props: {
+      locale: entry.data.locale as LocaleCode,
+      entry,
+    },
+  }));
+}
+
+const { locale, entry } = Astro.props;
+---
+
+<ArticleView locale={locale} entry={entry} />

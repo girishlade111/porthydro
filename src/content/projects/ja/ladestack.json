@@ -1,0 +1,63 @@
+{
+  "id": "ladestack",
+  "slug": "ladestack",
+  "locale": "ja",
+  "order": 1,
+  "featured": false,
+  "name": "LadeStack",
+  "tagline": "独立系ソフトウェアブランドの拠点であり、ブラウザファーストな開発ツール群の総合ディレクトリ。",
+  "categoryKey": "platform",
+  "categoryLabel": "ブランドプラットフォーム / 製品エコシステム",
+  "role": "創設者、プロダクト方針、設計、開発、運用",
+  "statusKey": "indexed-unverified",
+  "statusLabel": "公開サイト確認済み",
+  "verificationNote": "主要ルート（/apps、/about、/docs、/faq）の検索インデックスは確認済みですが、掲載数値や常時稼働状態は第三者監査を受けていません。",
+  "url": "https://ladestack.in/",
+  "summary": "ブラウザファーストのユーティリティ、ドキュメント、FAQ、技術記事を束ねる独立系製品エコシステムLadeStackの中心プラットフォーム。",
+  "problem": "便利な小規模Webツールは外部サイトに分散し、過度な広告や不要なアカウント登録で使いづらいことが多くあります。",
+  "audience": "ブラウザ上で手軽に使えるツールを求める学生、個人開発者、デザイナー、求職者、一般利用者。",
+  "overview": "LadeStackはGirish Ladeが展開する独立系開発者ツール群の中核ハブです。ブランド理念を示し、各専用アプリケーション、技術ガイド、FAQ、問い合わせ導線を一つに整理しています。",
+  "useCases": [
+    {
+      "title": "目的に合うツールをすぐ見つける",
+      "description": "コード編集、PDF操作、画像圧縮、履歴書作成などを行いたい利用者が、無関係なサイトを探し回らず一つのカタログから目的のアプリへ辿り着けます。",
+      "proposed": false
+    },
+    {
+      "title": "ブラウザファースト設計の仕組みを学ぶ",
+      "description": "技術に関心のある訪問者が、クライアントサイド実行、ローカル保存、ブラウザ制約に関するドキュメントや解説記事を読めます。",
+      "proposed": false
+    },
+    {
+      "title": "開発者と出会い協業の接点を持つ",
+      "description": "協業候補者やOSS貢献者がLadeStackの方針を理解し、関連GitHubリポジトリを確認して公式連絡先へアクセスできます。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "LadeStack各Webアプリを結ぶ中央プロダクトカタログ",
+    "Astroベースの多言語静的ページと構造化ナビゲーション",
+    "製品ドキュメント、FAQ、法務・ポリシーページ"
+  ],
+  "architectureNotes": "セマンティックHTML、多言語ルーティング、canonical/hreflangメタデータ、XMLサイトマップ、高速な静的配信を重視したAstro構成です。",
+  "architectureLayers": [
+    { "layer": "プレゼンテーション", "detail": "Astroコンポーネント、レスポンシブ編集レイアウト、セマンティックHTML5" },
+    { "layer": "コンテンツ・多言語", "detail": "ロケール別静的ルート、製品カタログデータ、技術文書" },
+    { "layer": "検索・発見性", "detail": "canonical、hreflang相互リンク、サイトマップ、構造化メタデータ" }
+  ],
+  "techStack": ["Astro", "TypeScript", "Static HTML", "Technical SEO", "Multilingual Routing"],
+  "designConsiderations": "各ツールの独立性を保ちながら、統一感のあるブランド体験と直感的な導線を両立しています。",
+  "privacyConsiderations": "プラットフォーム自体は静的な案内ページであり、各アプリのデータ処理はそれぞれのドキュメント記載モデルに従います。",
+  "knownLimitations": [
+    "公開サイト上の過去の一部マーケティング数値は未検証のため本ポートフォリオでは除外しています。",
+    "本体の多言語方針は、すべての単体アプリが全言語に対応していることを意味しません。"
+  ],
+  "futureDirections": [
+    "ツール横断でのドキュメント整合性と検証ステータス表示のさらなる強化",
+    "各プロダクトの稼働状況とリポジトリリンクの継続的確認"
+  ],
+  "coverLabel": "LS-01 / PLATFORM",
+  "coverMeta": "ladestack.in · Astro SSG",
+  "accentPalette": "forest",
+  "relatedSlugs": ["gb-coder", "md2pdf", "ls-pdf"]
+}

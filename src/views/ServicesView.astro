@@ -1,0 +1,90 @@
+---
+import type { LocaleCode } from '../config/locales';
+import { routeUrl } from '../config/routes';
+import { getTranslations } from '../i18n/utils';
+import { buildBreadcrumbSchema, getDefaultAlternatePathMap } from '../lib/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import SectionHeading from '../components/common/SectionHeading.astro';
+import Icon from '../components/common/Icon.astro';
+
+export interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const sv = t.services;
+
+const canonicalPath = routeUrl(locale, 'services');
+const alternatePaths = getDefaultAlternatePathMap((loc) => routeUrl(loc, 'services'));
+const breadcrumbs = [
+  { label: t.nav.home, href: routeUrl(locale, 'home') },
+  { label: t.nav.services },
+];
+const schemaNodes = [
+  buildBreadcrumbSchema(breadcrumbs.map((b) => ({ name: b.label, url: b.href || canonicalPath }))),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={sv.pageTitle}
+  description={sv.pageDescription}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  schemaNodes={schemaNodes}
+>
+  <section class="band--dark section--compact">
+    <div class="container stack-md">
+      <Breadcrumbs items={breadcrumbs} ariaLabel={t.a11y.breadcrumbLabel} />
+      <SectionHeading eyebrow={sv.eyebrow} heading={sv.heading} subheading={sv.lead} as="h1" size="xl" />
+    </div>
+  </section>
+
+  <section class="band--ivory section">
+    <div class="container stack-xl">
+      <div class="notice-box">
+        <Icon name="info" size={18} class="notice-box__icon" />
+        <p class="t-body-sm">{sv.boundaryNote}</p>
+      </div>
+
+      <div class="stack-md">
+        {sv.areas.map((area) => (
+          <article class="surface-card stack-md" data-reveal="up">
+            <div class="flex flex-wrap items-baseline gap-4">
+              <span class="t-mono" style="color: var(--color-accent);">{area.num}</span>
+              <h2 class="t-h2">{area.title}</h2>
+            </div>
+            <p class="t-body measure-prose">{area.involves}</p>
+            <div class="grid-3">
+              <div class="stack-sm">
+                <p class="t-eyebrow" style="color: var(--color-accent);">{sv.problemsLabel}</p>
+                <p class="t-body-sm">{area.problems}</p>
+              </div>
+              <div class="stack-sm">
+                <p class="t-eyebrow" style="color: var(--color-accent);">{sv.capabilitiesLabel}</p>
+                <p class="t-body-sm">{area.capabilities}</p>
+              </div>
+              <div class="stack-sm">
+                <p class="t-eyebrow" style="color: var(--color-accent);">{sv.examplesLabel}</p>
+                <p class="t-body-sm">{area.examples}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="band--forest surface-card stack-md">
+        <h2 class="t-h2">{sv.ctaTitle}</h2>
+        <p class="t-body-lg">{sv.ctaBody}</p>
+        <div>
+          <a href={routeUrl(locale, 'contact')} class="btn btn--primary">
+            <span>{sv.ctaButton}</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,62 @@
+{
+  "id": "gamehub",
+  "slug": "gamehub",
+  "locale": "ja",
+  "order": 8,
+  "featured": false,
+  "name": "GameHub",
+  "tagline": "33種類のミニゲームをカタログ化した即時プレイ型ブラウザゲームポータル。",
+  "categoryKey": "interactive",
+  "categoryLabel": "インタラクティブWeb体験",
+  "role": "プロジェクト制作・開発者",
+  "statusKey": "repo-documented",
+  "statusLabel": "リポジトリ記載済み",
+  "verificationNote": "games-ladestackリポジトリには33タイトルとNext.js 15構成が記載されていますが、公開URLでの全タイトル動作確認は未実施です。",
+  "url": "https://games-ladestack.vercel.app/",
+  "repositoryUrl": "https://github.com/girishlade111/games-ladestack",
+  "summary": "Next.js、React、TypeScriptで構築され、アーケード・パズル・アクション・戦略・ワード・カードなど33本の小規模ブラウザゲームを整理したゲームポータル。",
+  "problem": "手軽なブラウザゲームサイトは煩雑なポップアップや重い読み込みに悩まされがちです。",
+  "audience": "短い休憩時間に遊びたいユーザー、および動的分割されたゲームカタログ設計に関心のあるフロントエンド開発者。",
+  "overview": "GameHubは実用ツールとは異なる側面として、インタラクティブなUI設計、コード分割、HTML5 Canvasのアニメーションループを検証したプロジェクトです。",
+  "useCases": [
+    {
+      "title": "ブラウザで短時間ゲームを楽しむ",
+      "description": "SnakeやTetris、2048といった定番ミニゲームを専用アプリ不要で手軽に遊べます。",
+      "proposed": false
+    },
+    {
+      "title": "論理・記憶・反応系のパズルで気分転換する",
+      "description": "パズルやワード系ゲームを通じて軽快な気分転換ができます（科学的認知トレーニングではなく娯楽目的です）。",
+      "proposed": false
+    },
+    {
+      "title": "インタラクティブなWeb構成を参考にする",
+      "description": "33個のミニアプリを遅延読み込み、Canvasループ、状態管理とともに一つのカタログへ束ねる設計例として参照できます。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "6ジャンル・計33ゲームのカタログ構成（リポジトリ記載）",
+    "ゲーム単位の動的コード分割によるオンデマンド読み込み",
+    "HTML5 CanvasおよびrequestAnimationFrameによる描画ループ"
+  ],
+  "architectureNotes": "Next.js 15、React 19、TypeScript、Tailwind CSS、shadcn/uiを用い、各ゲームを動的インポートする構造です。",
+  "architectureLayers": [
+    { "layer": "カタログ基盤", "detail": "Next.js 15 App Router、ジャンル別ナビゲーション" },
+    { "layer": "ゲームランタイム", "detail": "遅延ロードされるReact/Canvasミニアプリ群" }
+  ],
+  "techStack": ["Next.js 15", "React 19", "TypeScript", "HTML5 Canvas", "Dynamic Code Splitting"],
+  "designConsiderations": "一覧の見つけやすさとゲームプレイ領域の集中感を両立しています。",
+  "privacyConsiderations": "ソーシャル追跡や強制アカウント登録を前提としないブラウザカタログ構成です。",
+  "knownLimitations": [
+    "33ゲームはリポジトリ記載数であり、公開URL上で全タイトルを網羅プレイ確認したわけではありません。",
+    "科学的に実証された脳トレーニング効果などを主張するものではありません。"
+  ],
+  "futureDirections": [
+    "公開URLとソースコードの一致確認およびキーボード・モバイル操作性の総点検"
+  ],
+  "coverLabel": "LS-08 / INTERACTIVE",
+  "coverMeta": "games-ladestack · 33タイトル記録",
+  "accentPalette": "gold",
+  "relatedSlugs": ["gb-coder", "ladestack", "bharat-land-converter"]
+}

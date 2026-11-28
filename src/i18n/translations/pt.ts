@@ -29,6 +29,7 @@ export const pt: SiteTranslations = {
     readingProgress: 'Progresso de leitura do artigo',
   },
   nav: {
+    home: 'Início',
     about: 'Sobre',
     ladestack: 'LadeStack',
     projects: 'Projetos',

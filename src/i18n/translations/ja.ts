@@ -29,6 +29,7 @@ export const ja: SiteTranslations = {
     readingProgress: '記事の読了状況',
   },
   nav: {
+    home: 'ホーム',
     about: 'プロフィール',
     ladestack: 'LadeStack',
     projects: 'プロジェクト',

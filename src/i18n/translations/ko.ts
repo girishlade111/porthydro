@@ -29,6 +29,7 @@ export const ko: SiteTranslations = {
     readingProgress: '아티클 읽기 진행률',
   },
   nav: {
+    home: '홈',
     about: '소개',
     ladestack: 'LadeStack',
     projects: '프로젝트',

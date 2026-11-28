@@ -1,0 +1,85 @@
+---
+import { LOCALES, type LocaleCode } from '../config/locales';
+import { routeUrl } from '../config/routes';
+import { getTranslations } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/common/Icon.astro';
+
+export interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const nf = t.notFound;
+
+const localizedCopy = Object.fromEntries(
+  LOCALES.map((code) => {
+    const tr = getTranslations(code);
+    return [
+      code,
+      {
+        eyebrow: tr.notFound.eyebrow,
+        heading: tr.notFound.heading,
+        body: tr.notFound.body,
+        homeLink: tr.notFound.homeLink,
+        projectsLink: tr.notFound.projectsLink,
+        blogLink: tr.notFound.blogLink,
+        homeHref: routeUrl(code, 'home'),
+        projectsHref: routeUrl(code, 'projects'),
+        blogHref: routeUrl(code, 'blog'),
+      },
+    ];
+  }),
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={nf.pageTitle}
+  description={nf.body}
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <section class="band--dark section" data-not-found>
+    <div class="container container--narrow stack-lg">
+      <p class="t-eyebrow" style="color: var(--color-accent);" data-nf-eyebrow>{nf.eyebrow}</p>
+      <h1 class="t-display-l" data-nf-heading>{nf.heading}</h1>
+      <p class="t-body-lg measure-prose" data-nf-body>{nf.body}</p>
+      <div class="flex flex-wrap gap-4 pt-2">
+        <a href={routeUrl(locale, 'home')} class="btn btn--primary" data-nf-home>
+          <span data-nf-home-label>{nf.homeLink}</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a href={routeUrl(locale, 'projects')} class="btn btn--secondary" data-nf-projects>
+          <span data-nf-projects-label>{nf.projectsLink}</span>
+        </a>
+        <a href={routeUrl(locale, 'blog')} class="btn btn--secondary" data-nf-blog>
+          <span data-nf-blog-label>{nf.blogLink}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ localizedCopy }}>
+    (function () {
+      try {
+        var seg = window.location.pathname.split('/').filter(Boolean)[0];
+        if (seg && localizedCopy[seg]) {
+          var copy = localizedCopy[seg];
+          document.documentElement.lang = seg === 'zh' ? 'zh-CN' : seg === 'pt' ? 'pt-BR' : seg;
+          var el = function (s) { return document.querySelector(s); };
+          if (el('[data-nf-eyebrow]')) el('[data-nf-eyebrow]').textContent = copy.eyebrow;
+          if (el('[data-nf-heading]')) el('[data-nf-heading]').textContent = copy.heading;
+          if (el('[data-nf-body]')) el('[data-nf-body]').textContent = copy.body;
+          if (el('[data-nf-home]')) el('[data-nf-home]').setAttribute('href', copy.homeHref);
+          if (el('[data-nf-home-label]')) el('[data-nf-home-label]').textContent = copy.homeLink;
+          if (el('[data-nf-projects]')) el('[data-nf-projects]').setAttribute('href', copy.projectsHref);
+          if (el('[data-nf-projects-label]')) el('[data-nf-projects-label]').textContent = copy.projectsLink;
+          if (el('[data-nf-blog]')) el('[data-nf-blog]').setAttribute('href', copy.blogHref);
+          if (el('[data-nf-blog-label]')) el('[data-nf-blog-label]').textContent = copy.blogLink;
+        }
+      } catch (e) {}
+    })();
+  </script>
+</BaseLayout>

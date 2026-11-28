@@ -1,0 +1,277 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { LOCALE_META, type LocaleCode } from '../config/locales';
+import { blogArticleUrl, blogCategoryUrl, blogTagUrl, routeUrl } from '../config/routes';
+import { getTranslations } from '../i18n/utils';
+import {
+  getAdjacentArticles,
+  getLocaleArticles,
+  getRelatedArticles,
+  getTranslationGroupMap,
+  type BlogEntry,
+} from '../lib/articles';
+import { formatLocalizedDate } from '../lib/dates';
+import { estimateReadingMinutes } from '../lib/reading-time';
+import { buildBreadcrumbSchema, toAbsoluteUrl } from '../lib/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import TableOfContents from '../components/blog/TableOfContents.astro';
+import AuthorCard from '../components/blog/AuthorCard.astro';
+import ShareControls from '../components/blog/ShareControls.astro';
+import ArticleCard from '../components/blog/ArticleCard.astro';
+import Icon from '../components/common/Icon.astro';
+
+export interface Props {
+  locale: LocaleCode;
+  entry: BlogEntry;
+}
+
+const { locale, entry } = Astro.props;
+const t = getTranslations(locale);
+const b = t.blog;
+const d = entry.data;
+
+const { Content, headings } = await render(entry);
+const minutes = estimateReadingMinutes(entry.body || '', locale);
+const localeArticles = await getLocaleArticles(locale);
+const related = getRelatedArticles(entry, localeArticles, 2);
+const { prev, next } = getAdjacentArticles(entry, localeArticles);
+const alternatePaths = await getTranslationGroupMap(d.translationKey);
+
+const canonicalPath = blogArticleUrl(locale, d.slug);
+const absoluteUrl = toAbsoluteUrl(canonicalPath);
+const categoryLabel = b.categories[d.category];
+
+const breadcrumbs = [
+  { label: t.nav.home, href: routeUrl(locale, 'home') },
+  { label: t.nav.blog, href: routeUrl(locale, 'blog') },
+  { label: categoryLabel, href: blogCategoryUrl(locale, d.category) },
+  { label: d.title },
+];
+
+const schemaNodes = [
+  {
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    inLanguage: LOCALE_META[locale].htmlLang,
+    datePublished: d.publishedAt.toISOString(),
+    dateModified: (d.updatedAt || d.publishedAt).toISOString(),
+    mainEntityOfPage: absoluteUrl,
+    author: { '@id': `${toAbsoluteUrl('/')}#person` },
+  },
+  buildBreadcrumbSchema(breadcrumbs.map((item) => ({ name: item.label, url: item.href || canonicalPath }))),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${d.title} | ${t.nav.blog} | Girish Lade`}
+  description={d.description}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  ogType="article"
+  noindex={d.draft}
+  publishedTime={d.publishedAt.toISOString()}
+  modifiedTime={(d.updatedAt || d.publishedAt).toISOString()}
+  schemaNodes={schemaNodes}
+>
+  <div class="reading-progress no-print" aria-hidden="true">
+    <div class="reading-progress__bar" data-reading-progress></div>
+  </div>
+
+  <article>
+    <header class="band--dark section--compact">
+      <div class="container container--narrow stack-md">
+        <Breadcrumbs items={breadcrumbs} ariaLabel={t.a11y.breadcrumbLabel} />
+
+        {d.draft && (
+          <div class="notice-box">
+            <Icon name="info" size={18} class="notice-box__icon" />
+            <div class="stack-sm">
+              <p class="t-body-sm"><strong>{b.draftNoticeTitle}</strong>: {b.draftNoticeBody}</p>
+            </div>
+          </div>
+        )}
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href={blogCategoryUrl(locale, d.category)} class="t-eyebrow" style="color: var(--color-accent);">
+            {categoryLabel}
+          </a>
+          <span class="t-mono" style="color: var(--color-text-muted);">
+            {b.estimatedPrefix} {minutes} {b.readingTimeSuffix}
+          </span>
+        </div>
+
+        <h1 class="t-h1">{d.title}</h1>
+        <p class="t-body-lg">{d.description}</p>
+
+        <div class="t-mono article-dates">
+          <span>
+            {b.publishedLabel}: <time datetime={d.publishedAt.toISOString()}>{formatLocalizedDate(d.publishedAt, locale)}</time>
+          </span>
+          {d.updatedAt && (
+            <span>
+              · {b.updatedLabel}: <time datetime={d.updatedAt.toISOString()}>{formatLocalizedDate(d.updatedAt, locale)}</time>
+            </span>
+          )}
+        </div>
+
+        <figure class="article-cover">
+          <Image src={d.cover.image} alt={d.cover.alt} width={1200} height={675} loading="eager" class="article-cover__img" />
+        </figure>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container article-layout">
+        <div class="article-sidebar">
+          <TableOfContents headings={headings} title={t.a11y.tableOfContents} />
+        </div>
+
+        <div class="stack-xl min-w-0">
+          <div
+            class="prose"
+            data-article-body
+            data-copy-label={t.a11y.copyCode}
+            data-copied-label={t.a11y.copiedCode}
+          >
+            <Content />
+          </div>
+
+          <div class="flex flex-wrap gap-2" aria-label="Tags">
+            {d.tags.map((tag) => (
+              <a href={blogTagUrl(locale, tag)} class="badge">#{tag}</a>
+            ))}
+          </div>
+
+          <ShareControls
+            title={d.title}
+            url={absoluteUrl}
+            shareHeading={b.shareTitle}
+            copyLabel={b.copyLink}
+            copiedLabel={b.copiedLink}
+          />
+
+          <AuthorCard locale={locale} />
+
+          <nav class="article-adjacent" aria-label={t.nav.blog}>
+            <div>
+              {prev && (
+                <a href={blogArticleUrl(locale, prev.data.slug)} class="surface-card article-adjacent__card stack-sm">
+                  <span class="t-mono" style="color: var(--color-accent);">{b.prevArticle}</span>
+                  <span class="t-h4">{prev.data.title}</span>
+                </a>
+              )}
+            </div>
+            <div>
+              {next && (
+                <a href={blogArticleUrl(locale, next.data.slug)} class="surface-card article-adjacent__card stack-sm">
+                  <span class="t-mono" style="color: var(--color-accent);">{b.nextArticle}</span>
+                  <span class="t-h4">{next.data.title}</span>
+                </a>
+              )}
+            </div>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    {related.length > 0 && (
+      <section class="band--ivory section--compact">
+        <div class="container stack-md">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h2 class="t-h3">{b.relatedTitle}</h2>
+            <a href={routeUrl(locale, 'blog')} class="text-link">
+              <span>{b.backToJournal}</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+          <div class="grid-2">
+            {related.map((item) => (
+              <ArticleCard entry={item} locale={locale} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </article>
+
+  <script>
+    import '../scripts/clipboard.ts';
+  </script>
+</BaseLayout>
+
+<style>
+  .reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 95;
+    pointer-events: none;
+  }
+
+  .reading-progress__bar {
+    height: 100%;
+    width: 100%;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .article-dates {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+  }
+
+  .article-cover {
+    margin-top: var(--space-4);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+  }
+
+  .article-cover__img {
+    width: 100%;
+    height: auto;
+  }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+  }
+
+  @media (min-width: 1024px) {
+    .article-layout {
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: var(--space-12);
+      align-items: start;
+    }
+  }
+
+  .article-adjacent {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .article-adjacent {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .article-adjacent__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .article-adjacent__card:hover {
+    border-color: var(--color-accent);
+  }
+</style>

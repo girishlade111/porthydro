@@ -1,0 +1,32 @@
+---
+import { LOCALES, type LocaleCode } from '../../../../config/locales';
+import { getLocalePrefixParam } from '../../../../config/routes';
+import { getLocaleArticles } from '../../../../lib/articles';
+import BlogView from '../../../../views/BlogView.astro';
+
+export async function getStaticPaths() {
+  const paths: Array<{
+    params: { lang: string | undefined; category: string };
+    props: { locale: LocaleCode; category: string };
+  }> = [];
+
+  for (const locale of LOCALES) {
+    const articles = await getLocaleArticles(locale);
+    const categories = Array.from(new Set(articles.map((a) => a.data.category)));
+    for (const category of categories) {
+      paths.push({
+        params: {
+          lang: getLocalePrefixParam(locale),
+          category,
+        },
+        props: { locale, category },
+      });
+    }
+  }
+  return paths;
+}
+
+const { locale, category } = Astro.props;
+---
+
+<BlogView locale={locale} filterCategory={category} />

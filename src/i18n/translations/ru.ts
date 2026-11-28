@@ -29,6 +29,7 @@ export const ru: SiteTranslations = {
     readingProgress: 'Прогресс чтения статьи',
   },
   nav: {
+    home: 'Главная',
     about: 'Обо мне',
     ladestack: 'LadeStack',
     projects: 'Проекты',

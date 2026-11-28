@@ -1,0 +1,61 @@
+{
+  "id": "bharat-land-converter",
+  "slug": "bharat-land-converter",
+  "locale": "en",
+  "order": 5,
+  "featured": false,
+  "name": "Bharat Land Converter",
+  "tagline": "Region-aware Indian land-area converter connecting local units with standard measurements.",
+  "categoryKey": "measurement",
+  "categoryLabel": "Engineering / Regional Measurement",
+  "role": "Product creator",
+  "statusKey": "published-unverified",
+  "statusLabel": "Indexed / Accuracy Unaudited",
+  "verificationNote": "Indexed interface content and page title were inspected; numerical conversion tables have not been audited against official state revenue or district survey records.",
+  "url": "https://land.ladestack.in/",
+  "summary": "A browser-side land-area conversion tool built for India's regional measurement diversity, placing Guntha, Bigha, Biswa, Kattha, Dhur, Kanal, Marla, Cent, and Ground alongside standard units.",
+  "problem": "Indian land discussions mix standard metrics (square feet, square meters, acres, hectares) with traditional regional units whose exact size changes from state to state.",
+  "audience": "Property buyers, students, civil/agricultural learners, and everyday users comparing land measurements across Indian regions.",
+  "overview": "Bharat Land Converter addresses both arithmetic conversion and regional context. Traditional Indian units such as Bigha vary significantly across Maharashtra, Uttar Pradesh, Bihar, Rajasthan, and other regions, so presenting region-aware reference conversions helps users compare figures clearly.",
+  "useCases": [
+    {
+      "title": "Compare Regional and Standard Land Units",
+      "description": "Enter an area in a familiar local unit such as Guntha or Cent and view approximate equivalents in square feet, square meters, acres, or hectares.",
+      "proposed": false
+    },
+    {
+      "title": "Understand Cross-State Measurement Differences",
+      "description": "Explore how identically named units like Bigha represent different reference areas depending on the selected Indian state or region.",
+      "proposed": false
+    },
+    {
+      "title": "Support Preliminary Estimation and Planning",
+      "description": "Use quick browser-based conversions for rough estimation and educational reference before consulting official local survey records.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Standard units: square feet, square meters, square yards, acres, hectares",
+    "Regional units: Guntha, Bigha, Biswa, Kattha, Dhur, Kanal, Marla, Cent, Ground",
+    "Region-aware reference factor selection and browser-side calculation"
+  ],
+  "architectureNotes": "Lightweight client-side arithmetic interface using region-mapped conversion factors in the browser.",
+  "architectureLayers": [
+    { "layer": "Interface", "detail": "Responsive numeric input and unit-selection controls" },
+    { "layer": "Calculation", "detail": "Browser-side region-aware factor mapping" }
+  ],
+  "techStack": ["TypeScript", "Browser Calculation", "Responsive Web UI"],
+  "designConsiderations": "Surfaces regional assumptions explicitly so users do not mistake a state-level convention for a universal constant.",
+  "privacyConsiderations": "Runs arithmetic calculations in the browser without requiring user accounts or personal property document uploads.",
+  "knownLimitations": [
+    "Informational reference only: not an official land record, survey certificate, or legal measurement authority.",
+    "District-level exceptions exist in real revenue records and must be cross-checked before transactions."
+  ],
+  "futureDirections": [
+    "Documenting regional factor citations clearly alongside each state table"
+  ],
+  "coverLabel": "LS-05 / MEASUREMENT",
+  "coverMeta": "land.ladestack.in · Regional Units",
+  "accentPalette": "forest",
+  "relatedSlugs": ["ladestack", "swift-resume", "ls-pdf"]
+}

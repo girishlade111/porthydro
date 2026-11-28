@@ -1,0 +1,13 @@
+---
+import { getStaticLocalePaths } from '../../../config/routes';
+import type { LocaleCode } from '../../../config/locales';
+import ContactView from '../../../views/ContactView.astro';
+
+export function getStaticPaths() {
+  return getStaticLocalePaths();
+}
+
+const { locale } = Astro.props as { locale: LocaleCode };
+---
+
+<ContactView locale={locale} />

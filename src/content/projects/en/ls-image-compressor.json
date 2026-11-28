@@ -1,0 +1,63 @@
+{
+  "id": "ls-image-compressor",
+  "slug": "ls-image-compressor",
+  "locale": "en",
+  "order": 7,
+  "featured": true,
+  "name": "LS Image Compressor",
+  "tagline": "Client-side image optimization, resizing, and format conversion in the browser.",
+  "categoryKey": "image-utilities",
+  "categoryLabel": "Image Utilities / Creative Productivity",
+  "role": "Product creator / repository maintainer",
+  "statusKey": "repo-documented",
+  "statusLabel": "Repository Documented",
+  "verificationNote": "Documented via the Image-Compressor repository README and LadeStack docs; live domain behavior and EXIF-stripping behavior across every format were not manually tested.",
+  "url": "https://img.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/Image-Compressor",
+  "summary": "A browser-based image optimizer designed to reduce file sizes, target output dimensions or KB limits, paste from clipboard, and convert between JPEG, PNG, WebP, and supported inputs locally.",
+  "problem": "Preparing images for websites, forms, and upload size limits often pushes users toward ad-heavy online compressors that require uploading personal photos to remote servers.",
+  "audience": "Frontend developers, students, content creators, and anyone preparing images for upload limits.",
+  "overview": "LS Image Compressor brings quality tuning, dimension caps, target file-size workflows, and format conversion into a browser interface built for direct on-device execution.",
+  "useCases": [
+    {
+      "title": "Optimize Website Images for Faster Pages",
+      "description": "Compress photos and convert assets to lighter formats like WebP before adding them to static sites or web apps.",
+      "proposed": false
+    },
+    {
+      "title": "Prepare Images for Form and Email Limits",
+      "description": "Resize oversized photos or dial in target output sizes to satisfy strict portal or attachment file-size caps.",
+      "proposed": false
+    },
+    {
+      "title": "Process Personal Images Without Server Uploads",
+      "description": "Handle image compression locally in the browser rather than transmitting originals to unrelated conversion servers.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Quality slider, maximum dimension limits, and target file-size tuning",
+    "Format conversion across JPEG, PNG, and WebP",
+    "Clipboard image pasting and PWA offline-oriented design documented in repository"
+  ],
+  "architectureNotes": "Uses browser Canvas APIs and client-side encoding workflows to transform image buffers locally without requiring account sign-in.",
+  "architectureLayers": [
+    { "layer": "Input", "detail": "File picker, drag-and-drop, and clipboard paste" },
+    { "layer": "Processing", "detail": "Browser Canvas resizing, quality encoding, and format conversion" },
+    { "layer": "Delivery", "detail": "Direct client-side file download and PWA caching design" }
+  ],
+  "techStack": ["TypeScript", "Canvas API", "JPEG / PNG / WebP", "Clipboard API", "PWA Design"],
+  "designConsiderations": "Focuses on immediate visual comparison and fast single-screen controls.",
+  "privacyConsiderations": "Repository documents local processing and EXIF stripping concepts; exact deployed privacy guarantees must be verified against the live build per format.",
+  "knownLimitations": [
+    "Live domain runtime behavior was not independently verified during source research.",
+    "Compression ratios and EXIF metadata stripping vary by output format and browser encoder."
+  ],
+  "futureDirections": [
+    "Verifying live deployment parity and batch ZIP export workflows"
+  ],
+  "coverLabel": "LS-07 / IMAGE TOOLS",
+  "coverMeta": "img.ladestack.in · Client-Side Canvas",
+  "accentPalette": "obsidian",
+  "relatedSlugs": ["ls-pdf", "md2pdf", "gb-coder"]
+}

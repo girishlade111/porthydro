@@ -1,0 +1,59 @@
+{
+  "id": "ladestack-drive",
+  "slug": "ladestack-drive",
+  "locale": "ja",
+  "order": 9,
+  "featured": false,
+  "name": "LadeStack Drive",
+  "tagline": "ファイル管理・ストレージ領域の探索プロジェクト（実装・稼働状況は検証保留）。",
+  "categoryKey": "file-management",
+  "categoryLabel": "ファイル管理（実験的）",
+  "role": "Girish Ladeのファイル管理領域探索に関連",
+  "statusKey": "experimental-pending",
+  "statusLabel": "実験的 / 検証保留",
+  "verificationNote": "創設者資料にURLが記載されていますが、調査時に公開HTMLを取得できず単一リポジトリとも確定紐づけできなかったため、暫定・検証保留として掲載しています。",
+  "url": "https://drive.ladestack.in/",
+  "summary": "整理されたデジタルファイル管理・共有インターフェースへの関心を示すプロジェクトURLですが、現在の本番実装と機能は未検証です。",
+  "problem": "複雑な企業向けポータルなしに作業ファイルや成果物を整理・共有できる、親しみやすいブラウザUIの模索。",
+  "audience": "実装検証完了後に学生、個人開発者、協業相手向けとして想定される構想です。",
+  "overview": "LadeStack DriveはDrive型ファイルブラウザの探究に位置づけられます。現時点で公開ドメインの内容確認や単一リポジトリへの特定ができていないため、アップロード、認証、同期、暗号化が稼働中であるとは主張しません。",
+  "useCases": [
+    {
+      "title": "作業文書や成果物を整理する（構想）",
+      "description": "フォルダ階層でノートや書き出しファイルを整理するUI構想です。実際のアップロードや保存機能は未検証です。",
+      "proposed": true
+    },
+    {
+      "title": "ワークフロー間でファイルへアクセスする（構想）",
+      "description": "永続バックエンドと認証制御を伴うセッション横断アクセスの構想ですが、本ドメインでの実装確認は取れていません。",
+      "proposed": true
+    },
+    {
+      "title": "特定のアセットを共有する（構想）",
+      "description": "権限制御や期限付きリンクによる配布構想です。公開リンクや暗号化、共有機能は未検証です。",
+      "proposed": true
+    }
+  ],
+  "documentedFunctionality": [
+    "LadeStackファイル管理探索トラックにおける登録URL",
+    "本番スタック、保存基盤、認証モデルは未確定"
+  ],
+  "architectureNotes": "対象コードベースを直接確認できるまで特定の本番アーキテクチャは主張せず、Labs内のファイル共有デモとは区別しています。",
+  "architectureLayers": [
+    { "layer": "確認状況", "detail": "デプロイ済みコードおよびストレージ層の検証待ち" }
+  ],
+  "techStack": ["検証保留"],
+  "designConsiderations": "技術的誠実さを守るため、意図的に「実験的 / 検証保留」グループに分離して表示しています。",
+  "privacyConsiderations": "監査済みまたは暗号化検証済みのクラウドストレージとしては扱わないでください。アップロード・認証・共有は未確認です。",
+  "knownLimitations": [
+    "調査セッション中にドメインコンテンツを取得できませんでした。",
+    "確定リポジトリ、認証保証、SLAは一切主張していません。"
+  ],
+  "futureDirections": [
+    "公開実装・認証設計・ストレージ構成の本番確認後に掲載区分を再評価"
+  ],
+  "coverLabel": "LS-09 / EXPERIMENTAL",
+  "coverMeta": "drive.ladestack.in · 検証保留",
+  "accentPalette": "slate",
+  "relatedSlugs": ["ladestack", "ls-pdf", "md2pdf"]
+}

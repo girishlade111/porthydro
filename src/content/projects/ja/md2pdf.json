@@ -1,0 +1,64 @@
+{
+  "id": "md2pdf",
+  "slug": "md2pdf",
+  "locale": "ja",
+  "order": 4,
+  "featured": true,
+  "name": "MD2PDF",
+  "tagline": "Markdownノートやリポジトリの章を、整った印刷品質のPDFへ変換。",
+  "categoryKey": "documentation",
+  "categoryLabel": "Markdown出版 / ドキュメント作成",
+  "role": "LadeStackにおける制作者・オーナー",
+  "statusKey": "repo-documented",
+  "statusLabel": "リポジトリ記載済み",
+  "verificationNote": "ReadmePDFリポジトリのREADMEおよびLadeStack資料に基づく記載です。調査時に公開ドメインは502エラーを返したため、現在のオンライン稼働は未確定です。",
+  "url": "https://md2pdf.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/ReadmePDF",
+  "summary": "Markdownテキスト、ローカル.mdファイル、GitHubリポジトリ内の複数ドキュメントを、見やすいPDFや目次付きのドキュメントブックへ変換する出版ツール（旧称ReadmePDF）。",
+  "problem": "表やコードブロック、数式を含む技術Markdownをブラウザの標準印刷だけで綺麗なPDFや複数章ドキュメントにまとめるのは手間がかかります。",
+  "audience": "開発者、テクニカルライター、学生、研究者、OSSメンテナー。",
+  "overview": "MD2PDFはMarkdown原稿やGitHub上の章ファイルを結合し、表紙や目次を備えたドキュメントブックや単一PDFとして出力できるツールです。GFM、KaTeX数式、シンタックスハイライト、IndexedDB下書き履歴を備えます。",
+  "useCases": [
+    {
+      "title": "技術メモやREADMEを共有用PDFにする",
+      "description": "見出し、表、コードを含むGitHub-Flavored Markdownから引き継ぎやオフライン閲覧向けの整ったPDFを作成できます。",
+      "proposed": false
+    },
+    {
+      "title": "複数ファイルのドキュメントブックを編纂する",
+      "description": "リポジトリ内の複数Markdownを選んで章順を並べ、目次を含めたオンボーディング資料や解説書を1冊にまとめられます。",
+      "proposed": false
+    },
+    {
+      "title": "一貫した学術・技術文書を作成する",
+      "description": "KaTeX数式組版、サニタイズ済みHTML出力、印刷用レイアウト設定とローカル下書き保存を組み合わせて体裁を統一できます。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "DOMPurifyサニタイズを伴うGitHub-Flavored Markdown解析",
+    "KaTeX数式レンダリングとコードハイライト",
+    "表紙・目次付きの複数章ドキュメントブック生成",
+    "IndexedDBによるローカル下書き履歴とZIPエクスポート"
+  ],
+  "architectureNotes": "Astro製のWeb基盤に、クライアント側GFM解析、DOMPurify、KaTeX、pdf-lib/印刷CSS、GitHub取得時の明示的通信を組み合わせています。",
+  "architectureLayers": [
+    { "layer": "解析・安全性", "detail": "GFMパーサー、DOMPurifyサニタイズ、KaTeX、構文強調" },
+    { "layer": "PDF・出力", "detail": "印刷CSSレイアウト、pdf-libフォント埋め込み、JSZip" },
+    { "layer": "保存・外部取得", "detail": "IndexedDB下書き保存および明示的なGitHubリポジトリ取得" }
+  ],
+  "techStack": ["Astro", "Markdown / GFM", "DOMPurify", "KaTeX", "pdf-lib", "JSZip", "IndexedDB"],
+  "designConsiderations": "読みやすい印刷タイポグラフィ、自然な改ページ、見切れのないコードブロックを重視しています。",
+  "privacyConsiderations": "手元のMarkdown変換はブラウザ内で動作しますが、GitHubからの章読み込み時は外部APIへのネットワーク通信が発生します。",
+  "knownLimitations": [
+    "ソース確認時にドメインが502エラーを返しており、現在の本番稼働状態は未確認です。",
+    "リポジトリ名は旧称ReadmePDFのままですが、現在の製品名はMD2PDFです。"
+  ],
+  "futureDirections": [
+    "本番デプロイの復旧確認および非ラテン文字フォント埋め込みの検証"
+  ],
+  "coverLabel": "LS-04 / PUBLISHING",
+  "coverMeta": "md2pdf.ladestack.in · GFM + KaTeX + PDF",
+  "accentPalette": "gold",
+  "relatedSlugs": ["ls-pdf", "gb-coder", "ladestack"]
+}

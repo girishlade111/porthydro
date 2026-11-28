@@ -1,0 +1,61 @@
+{
+  "id": "bharat-land-converter",
+  "slug": "bharat-land-converter",
+  "locale": "ja",
+  "order": 5,
+  "featured": false,
+  "name": "Bharat Land Converter",
+  "tagline": "インド各地の伝統的な土地面積単位と標準単位を地域別に比較換算するツール。",
+  "categoryKey": "measurement",
+  "categoryLabel": "工学・計測 / 地域単位変換",
+  "role": "プロダクト制作者",
+  "statusKey": "published-unverified",
+  "statusLabel": "公開情報あり・数値未監査",
+  "verificationNote": "ページタイトルと画面テキストは確認済みですが、各州・地区の公的土地台帳基準に対する換算数値の網羅監査は実施していません。",
+  "url": "https://land.ladestack.in/",
+  "summary": "平方フィート、平方メートル、エーカー、ヘクタールなどの標準単位と、Guntha、Bigha、Biswa、Kattha、Dhur、Kanal、Marla、Cent、Groundなどの地域単位を地域別係数で換算するブラウザツール。",
+  "problem": "インドの土地関連表記では標準単位と地域伝統単位が混在し、しかもBighaのように州や地域によって面積定義が異なる点が混乱を招きます。",
+  "audience": "不動産検討者、学生、測量・農業分野の学習者、インド各地域の単位を比較したい利用者。",
+  "overview": "Bharat Land Converterは単なる掛け算ではなく地域コンテキストを重視し、州や地域ごとの前提条件を明示しながら近似換算値を提示します。",
+  "useCases": [
+    {
+      "title": "地域単位と標準単位を比較する",
+      "description": "GunthaやCentなどの入力値から、平方フィートや平方メートル、エーカー、ヘクタールの概算値を素早く確認できます。",
+      "proposed": false
+    },
+    {
+      "title": "州ごとの単位差を理解する",
+      "description": "マハーラーシュトラ州やウッタル・プラデーシュ州など地域によってBighaの基準面積がどう異なるかを比較学べます。",
+      "proposed": false
+    },
+    {
+      "title": "事前の概算と学習の参考にする",
+      "description": "正式な測量や登記確認の前に、見積りやコミュニケーションの共通基準として参考値を確認できます。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "標準単位（平方フィート、平方メートル、平方ヤード、エーカー、ヘクタール）",
+    "地域単位（Guntha、Bigha、Biswa、Kattha、Dhur、Kanal、Marla、Cent、Ground）",
+    "地域別換算係数の選択とブラウザ内即時計算"
+  ],
+  "architectureNotes": "地域別換算係数テーブルを用いた軽量なクライアントサイド計算インターフェースです。",
+  "architectureLayers": [
+    { "layer": "インターフェース", "detail": "数値入力と地域・単位選択のレスポンシブUI" },
+    { "layer": "計算処理", "detail": "ブラウザ内で完結する地域係数マッピング" }
+  ],
+  "techStack": ["TypeScript", "Browser Calculation", "Responsive Web UI"],
+  "designConsiderations": "地域ごとの前提を明確に示し、州慣習を全国一律の固定値と誤解させない設計としています。",
+  "privacyConsiderations": "アカウント登録や個人書類の送信なしで、ブラウザ上の数値計算のみを行います。",
+  "knownLimitations": [
+    "参考情報提供のみを目的としており、公的な土地記録、測量証明、法的計測機関ではありません。",
+    "実際の商取引前には必ず地区・州の公的土地登記記録と照合する必要があります。"
+  ],
+  "futureDirections": [
+    "各州の係数根拠・出典注記の明示強化"
+  ],
+  "coverLabel": "LS-05 / MEASUREMENT",
+  "coverMeta": "land.ladestack.in · 地域単位変換",
+  "accentPalette": "forest",
+  "relatedSlugs": ["ladestack", "swift-resume", "ls-pdf"]
+}

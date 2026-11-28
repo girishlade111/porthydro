@@ -1,0 +1,132 @@
+---
+import type { LocaleCode } from '../config/locales';
+import { routeUrl } from '../config/routes';
+import { SITE_CONFIG } from '../config/site';
+import { SOCIAL_LINKS } from '../config/social';
+import { getTranslations } from '../i18n/utils';
+import { buildBreadcrumbSchema, getDefaultAlternatePathMap } from '../lib/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import SectionHeading from '../components/common/SectionHeading.astro';
+import ContactComposer from '../components/contact/ContactComposer.astro';
+import Icon from '../components/common/Icon.astro';
+
+export interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const c = t.contact;
+
+const canonicalPath = routeUrl(locale, 'contact');
+const alternatePaths = getDefaultAlternatePathMap((loc) => routeUrl(loc, 'contact'));
+const breadcrumbs = [
+  { label: t.nav.home, href: routeUrl(locale, 'home') },
+  { label: t.nav.contact },
+];
+const schemaNodes = [
+  buildBreadcrumbSchema(breadcrumbs.map((b) => ({ name: b.label, url: b.href || canonicalPath }))),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={c.pageTitle}
+  description={c.pageDescription}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  schemaNodes={schemaNodes}
+>
+  <section class="band--dark section--compact">
+    <div class="container stack-md">
+      <Breadcrumbs items={breadcrumbs} ariaLabel={t.a11y.breadcrumbLabel} />
+      <SectionHeading eyebrow={c.eyebrow} heading={c.heading} subheading={c.lead} as="h1" size="xl" />
+    </div>
+  </section>
+
+  <section class="band--ivory section">
+    <div class="container split-asymmetric">
+      <div class="stack-lg">
+        <div class="surface-card stack-md">
+          <h2 class="t-h3">{c.directHeading}</h2>
+          <div class="stack-sm">
+            <p class="t-mono" style="color: var(--color-text-muted);">{c.emailLabel}</p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href={SOCIAL_LINKS.email.url} class="t-h4">{SITE_CONFIG.email}</a>
+              <button
+                type="button"
+                class="btn btn--secondary"
+                data-copy-text={SITE_CONFIG.email}
+                data-original-label={t.a11y.copyEmail}
+                data-copied-label={t.a11y.copiedEmail}
+              >
+                <Icon name="copy" size={15} />
+                <span>{t.a11y.copyEmail}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <p class="t-mono" style="color: var(--color-text-muted);">{c.locationLabel}</p>
+            <p class="t-body">{SITE_CONFIG.locationPublic}</p>
+          </div>
+        </div>
+
+        <div class="surface-card stack-md">
+          <h2 class="t-h3">{c.profilesHeading}</h2>
+          <ul class="stack-sm">
+            <li>
+              <a href={SOCIAL_LINKS.github.url} target="_blank" rel="noopener noreferrer" class="text-link">
+                <span>GitHub ({SOCIAL_LINKS.github.handle})</span>
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+            </li>
+            <li>
+              <a href={SOCIAL_LINKS.linkedin.url} target="_blank" rel="noopener noreferrer" class="text-link">
+                <span>LinkedIn</span>
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+            </li>
+            <li>
+              <a href={SOCIAL_LINKS.instagram.url} target="_blank" rel="noopener noreferrer" class="text-link">
+                <span>Instagram ({SOCIAL_LINKS.instagram.handle})</span>
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+            </li>
+            <li>
+              <a href={SOCIAL_LINKS.codepen.url} target="_blank" rel="noopener noreferrer" class="text-link">
+                <span>CodePen ({SOCIAL_LINKS.codepen.handle})</span>
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="surface-card stack-sm">
+          <h2 class="t-h4">{c.topicsHeading}</h2>
+          <ul class="bullet-list stack-sm">
+            {c.topics.map((topic) => (
+              <li class="t-body-sm">{topic}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <ContactComposer t={c} />
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/clipboard.ts';
+  </script>
+</BaseLayout>
+
+<style>
+  .bullet-list {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+</style>

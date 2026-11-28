@@ -1,0 +1,62 @@
+{
+  "id": "gamehub",
+  "slug": "gamehub",
+  "locale": "en",
+  "order": 8,
+  "featured": false,
+  "name": "GameHub",
+  "tagline": "Instant-play browser gaming portal documenting a catalog of 33 mini-games.",
+  "categoryKey": "interactive",
+  "categoryLabel": "Interactive Web Experiences",
+  "role": "Project builder and developer",
+  "statusKey": "repo-documented",
+  "statusLabel": "Repository Documented",
+  "verificationNote": "Repository games-ladestack documents 33 browser games and Next.js 15 architecture; live URL gameplay across all 33 titles was not independently tested.",
+  "url": "https://games-ladestack.vercel.app/",
+  "repositoryUrl": "https://github.com/girishlade111/games-ladestack",
+  "summary": "An instant-play browser gaming portal built with Next.js, React, and TypeScript, organizing 33 small arcade, puzzle, action, strategy, word, and card games behind lazy-loaded routes.",
+  "problem": "Casual browser games are frequently cluttered with intrusive popups, heavy downloads, or inconsistent controls.",
+  "audience": "Casual players taking short breaks and frontend developers studying modular interactive game catalogs.",
+  "overview": "GameHub explores interactive UI engineering and state management outside utility software. Its repository catalogs 33 small browser games using dynamic code splitting, responsive layouts, and HTML5 Canvas animation-frame loops.",
+  "useCases": [
+    {
+      "title": "Play Short Sessions in the Browser",
+      "description": "Open classic casual games such as Snake, Tetris, or 2048 directly in the browser without installing dedicated apps.",
+      "proposed": false
+    },
+    {
+      "title": "Casual Logic, Memory, and Reaction Play",
+      "description": "Switch across puzzle, word, memory, and strategy games for lighthearted mental breaks (presented strictly as entertainment, not cognitive training).",
+      "proposed": false
+    },
+    {
+      "title": "Reference Interactive Web Architecture",
+      "description": "Examine how 33 interactive mini-apps are organized behind dynamic imports, Canvas loops, and catalog filtering.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Catalog of 33 games documented across arcade, puzzle, action, strategy, word, and card genres",
+    "Dynamic code splitting so games load on demand",
+    "Canvas and requestAnimationFrame-based game loops"
+  ],
+  "architectureNotes": "Built with Next.js 15, React 19, TypeScript, Tailwind CSS, and shadcn/ui components using dynamic imports per game route.",
+  "architectureLayers": [
+    { "layer": "Catalog Shell", "detail": "Next.js 15 App Router, category navigation, responsive UI" },
+    { "layer": "Game Runtime", "detail": "Lazily loaded React/Canvas mini-apps with requestAnimationFrame loops" }
+  ],
+  "techStack": ["Next.js 15", "React 19", "TypeScript", "HTML5 Canvas", "Dynamic Code Splitting"],
+  "designConsiderations": "Balances a clean discovery catalog with isolated gameplay viewports.",
+  "privacyConsiderations": "Static/client gameplay catalog without claimed social tracking or mandatory accounts.",
+  "knownLimitations": [
+    "33 games are documented in the source repository; individual gameplay availability on the live URL was not tested end to end.",
+    "Not presented as scientifically validated cognitive training."
+  ],
+  "futureDirections": [
+    "Auditing live route parity and keyboard/mobile controls across every documented title"
+  ],
+  "coverLabel": "LS-08 / INTERACTIVE",
+  "coverMeta": "games-ladestack · 33 Documented Games",
+  "accentPalette": "gold",
+  "relatedSlugs": ["gb-coder", "ladestack", "bharat-land-converter"]
+}

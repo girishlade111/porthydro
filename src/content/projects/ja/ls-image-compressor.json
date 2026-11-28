@@ -1,0 +1,63 @@
+{
+  "id": "ls-image-compressor",
+  "slug": "ls-image-compressor",
+  "locale": "ja",
+  "order": 7,
+  "featured": true,
+  "name": "LS Image Compressor",
+  "tagline": "ブラウザ上で完結するクライアントサイド画像圧縮・リサイズ・形式変換。",
+  "categoryKey": "image-utilities",
+  "categoryLabel": "画像ユーティリティ / 制作支援",
+  "role": "プロダクト制作者・リポジトリ管理者",
+  "statusKey": "repo-documented",
+  "statusLabel": "リポジトリ記載済み",
+  "verificationNote": "Image-CompressorリポジトリREADMEおよびLadeStack文書に基づく記載です。公開サイト挙動および全形式でのEXIF削除挙動は未検証です。",
+  "url": "https://img.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/Image-Compressor",
+  "summary": "画質調整、最大サイズ指定、目標容量指定、クリップボード貼り付け、JPEG/PNG/WebP変換を端末内で処理するブラウザ画像最適化ツール。",
+  "problem": "Web用や提出フォーム向けに画像を軽くしたいだけでも、広告の多い外部圧縮サービスへ写真をアップロードしなければならない負担があります。",
+  "audience": "フロントエンド開発者、学生、コンテンツ制作者、提出上限に合わせて画像を整えたい利用者。",
+  "overview": "LS Image CompressorはブラウザのCanvas API等を活用し、外部サーバーへの登録や画像送信を前提とせず軽量化と形式変換を行える設計です。",
+  "useCases": [
+    {
+      "title": "Webサイトの表示速度向けに画像を最適化する",
+      "description": "静的サイトやWebアプリに組み込む前に、写真や図版を適切な解像度とWebP等の軽量形式へ整えられます。",
+      "proposed": false
+    },
+    {
+      "title": "アップロード容量制限に合わせる",
+      "description": "申請フォームやメール添付の上限に合わせて、サイズ縮小や圧縮品質の調整を行えます。",
+      "proposed": false
+    },
+    {
+      "title": "個人画像を端末内で変換する",
+      "description": "外部の無関係なサーバーへ元画像を送らず、ブラウザ上でのローカル処理を優先できます。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "画質スライダー、最大幅・高さ指定、目標ファイルサイズ設定",
+    "JPEG・PNG・WebP間の形式変換",
+    "クリップボード画像貼り付けとPWAオフライン志向設計"
+  ],
+  "architectureNotes": "ブラウザCanvas APIとクライアントエンコードを用い、アカウント不要で画像バッファを変換します。",
+  "architectureLayers": [
+    { "layer": "入力", "detail": "ファイル選択、ドラッグ&ドロップ、クリップボード貼り付け" },
+    { "layer": "変換処理", "detail": "Canvasリサイズ、品質エンコード、形式変換" },
+    { "layer": "出力", "detail": "クライアント側直接ダウンロードとPWA設計" }
+  ],
+  "techStack": ["TypeScript", "Canvas API", "JPEG / PNG / WebP", "Clipboard API", "PWA Design"],
+  "designConsiderations": "単一画面で素早く品質とサイズを比較・調整できる操作性を重視しています。",
+  "privacyConsiderations": "リポジトリではローカル処理とEXIF除去方針が記載されていますが、絶対的なプライバシー保証は公開ビルドの実測検証が必要です。",
+  "knownLimitations": [
+    "ライブドメインの実行挙動は本調査では未検証です。",
+    "圧縮率やEXIF除去の挙動は出力形式とブラウザ実装により異なります。"
+  ],
+  "futureDirections": [
+    "公開版の挙動確認および一括ZIPダウンロード機能の検証"
+  ],
+  "coverLabel": "LS-07 / IMAGE TOOLS",
+  "coverMeta": "img.ladestack.in · Client-Side Canvas",
+  "accentPalette": "obsidian",
+  "relatedSlugs": ["ls-pdf", "md2pdf", "gb-coder"]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "ladestack",
+  "slug": "ladestack",
+  "locale": "en",
+  "order": 1,
+  "featured": false,
+  "name": "LadeStack",
+  "tagline": "Independent software brand hub and browser-first developer tool directory.",
+  "categoryKey": "platform",
+  "categoryLabel": "Brand Platform / Product Ecosystem",
+  "role": "Founder, product direction, design, development and maintenance",
+  "statusKey": "indexed-unverified",
+  "statusLabel": "Public Site Indexed",
+  "verificationNote": "Main site routes (/apps, /about, /docs, /faq) were indexed in source research; individual marketing claims and live uptime are not independently audited.",
+  "url": "https://ladestack.in/",
+  "summary": "Central home of the LadeStack independent product ecosystem, organizing browser-first utilities, product documentation, FAQs, and technical articles.",
+  "problem": "Useful small web tools are often scattered across disconnected sites, wrapped in aggressive ads, or gated behind unnecessary account walls.",
+  "audience": "Students, independent developers, designers, job seekers, and everyday users seeking approachable browser-based tools.",
+  "overview": "LadeStack is the central home of Girish Lade's independent developer-tool ecosystem. It introduces the brand's mission, organizes specialized applications, and routes visitors into product guides, FAQs, and contact channels around a browser-first philosophy.",
+  "useCases": [
+    {
+      "title": "Find the Right Tool for a Specific Task",
+      "description": "Students or developers needing to edit code, process PDFs, compress an image, or build a resume can browse one central catalog instead of searching across unrelated websites.",
+      "proposed": false
+    },
+    {
+      "title": "Learn How Browser-First Tools Work",
+      "description": "Technically curious visitors can read product documentation and guides explaining client-side execution, local persistence, and real browser limitations.",
+      "proposed": false
+    },
+    {
+      "title": "Discover a Product Builder and Collaborate",
+      "description": "Potential collaborators and open-source contributors can understand LadeStack's philosophy, inspect linked repositories, and find the official contact route.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Central product catalog linking standalone LadeStack web apps",
+    "Multilingual Astro-based static pages and structured navigation",
+    "Product documentation, FAQ guides, and legal/policy routes"
+  ],
+  "architectureNotes": "Static-first Astro architecture emphasizing semantic HTML, localized routing, canonical/hreflang metadata, XML sitemaps, and fast page delivery.",
+  "architectureLayers": [
+    { "layer": "Presentation", "detail": "Astro components, responsive editorial layouts, semantic HTML5" },
+    { "layer": "Content & i18n", "detail": "Localized static routes, product catalog entries, technical documentation" },
+    { "layer": "Discovery", "detail": "Canonical links, hreflang alternates, sitemaps, structured metadata" }
+  ],
+  "techStack": ["Astro", "TypeScript", "Static HTML", "Technical SEO", "Multilingual Routing"],
+  "designConsiderations": "Balances a unified brand identity across distinct tools while linking visitors directly to each standalone application.",
+  "privacyConsiderations": "The directory itself presents static informational pages; individual linked products follow their own documented processing models.",
+  "knownLimitations": [
+    "Some historical marketing figures on public pages are unverified and excluded here.",
+    "Multilingual coverage on the main site does not imply every standalone tool is translated into every language."
+  ],
+  "futureDirections": [
+    "Stronger cross-tool documentation parity and verified status reporting",
+    "Consistent verification of individual product deployments and repository links"
+  ],
+  "coverLabel": "LS-01 / PLATFORM",
+  "coverMeta": "ladestack.in · Astro SSG",
+  "accentPalette": "forest",
+  "relatedSlugs": ["gb-coder", "md2pdf", "ls-pdf"]
+}

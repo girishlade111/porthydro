@@ -1,0 +1,127 @@
+---
+import { render } from 'astro:content';
+import type { LocaleCode } from '../config/locales';
+import { routeUrl, type StaticRouteKey } from '../config/routes';
+import { getTranslations } from '../i18n/utils';
+import { getLegalDocument, type LegalKey } from '../lib/legal';
+import { buildBreadcrumbSchema, getDefaultAlternatePathMap } from '../lib/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import SectionHeading from '../components/common/SectionHeading.astro';
+import TableOfContents from '../components/blog/TableOfContents.astro';
+import Icon from '../components/common/Icon.astro';
+
+export interface Props {
+  locale: LocaleCode;
+  legalKey: LegalKey;
+}
+
+const { locale, legalKey } = Astro.props;
+const t = getTranslations(locale);
+const entry = await getLegalDocument(locale, legalKey);
+
+if (!entry) {
+  throw new Error(`Missing legal document for locale=${locale} key=${legalKey}`);
+}
+
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const routeKey = legalKey as StaticRouteKey;
+const canonicalPath = routeUrl(locale, routeKey);
+const alternatePaths = getDefaultAlternatePathMap((loc) => routeUrl(loc, routeKey));
+
+const allLegalKeys: LegalKey[] = [
+  'privacy',
+  'terms',
+  'license',
+  'cookies',
+  'accessibility',
+  'disclaimer',
+];
+
+const breadcrumbs = [
+  { label: t.nav.home, href: routeUrl(locale, 'home') },
+  { label: d.title },
+];
+const schemaNodes = [
+  buildBreadcrumbSchema(breadcrumbs.map((b) => ({ name: b.label, url: b.href || canonicalPath }))),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${d.title} | ${t.meta.siteName}`}
+  description={d.description}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  schemaNodes={schemaNodes}
+>
+  <section class="band--dark section--compact">
+    <div class="container container--narrow stack-md">
+      <Breadcrumbs items={breadcrumbs} ariaLabel={t.a11y.breadcrumbLabel} />
+      <SectionHeading eyebrow={t.legal.eyebrow} heading={d.title} subheading={d.description} as="h1" size="xl" />
+      <div class="t-mono flex flex-wrap gap-4" style="color: var(--color-text-muted); font-size: 0.8125rem;">
+        <span>{t.legal.effectiveLabel}: {d.effectiveDate}</span>
+        <span>·</span>
+        <span>{t.legal.updatedLabel}: {d.updatedDate}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container article-layout">
+      <div class="stack-md">
+        <TableOfContents headings={headings} title={t.a11y.tableOfContents} />
+
+        <nav class="surface-card stack-sm no-print" aria-label={t.legal.relatedHeading}>
+          <p class="t-eyebrow" style="color: var(--color-accent);">{t.legal.relatedHeading}</p>
+          <ul class="stack-sm">
+            {allLegalKeys.map((key) => (
+              <li>
+                <a
+                  href={routeUrl(locale, key)}
+                  class="t-body-sm"
+                  aria-current={key === legalKey ? 'page' : undefined}
+                >
+                  {t.footer.legalLinks[key]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      <div class="stack-lg min-w-0">
+        {d.reviewRequired && (
+          <div class="notice-box">
+            <Icon name="info" size={18} class="notice-box__icon" />
+            <div class="stack-sm">
+              <h2 class="t-h4">{t.legal.reviewBannerTitle}</h2>
+              <p class="t-body-sm">{d.reviewNotice}</p>
+            </div>
+          </div>
+        )}
+
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+  }
+
+  @media (min-width: 1024px) {
+    .article-layout {
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: var(--space-12);
+      align-items: start;
+    }
+  }
+</style>

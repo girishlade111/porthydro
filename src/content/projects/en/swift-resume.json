@@ -1,0 +1,63 @@
+{
+  "id": "swift-resume",
+  "slug": "swift-resume",
+  "locale": "en",
+  "order": 6,
+  "featured": false,
+  "name": "Swift Resume",
+  "tagline": "Structured browser resume builder with A4 live preview, local drafts, and PDF export.",
+  "categoryKey": "career",
+  "categoryLabel": "Career Productivity",
+  "role": "Product creator",
+  "statusKey": "repo-documented",
+  "statusLabel": "Repository Documented",
+  "verificationNote": "Documented via the swift-resume-builder repository README and LadeStack docs; live domain behavior and template counts were not manually verified.",
+  "url": "https://resume.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/swift-resume-builder",
+  "summary": "A free browser-based resume builder featuring structured section forms, template selection, an A4 live preview, PDF export, and browser-local draft persistence.",
+  "problem": "Students and early-career applicants often struggle with fragile word-processor formatting or paywalled resume builders that lock PDF downloads behind subscriptions.",
+  "audience": "Students, recent graduates, and job seekers preparing structured resumes.",
+  "overview": "Swift Resume combines structured data entry for education, experience, skills, and projects with a live A4 preview and PDF export. Its design goal is clean, readable formatting without forcing users to fight page margins.",
+  "useCases": [
+    {
+      "title": "Build a First Professional Resume",
+      "description": "Organize education, technical skills, projects, and contact links into a consistent layout without learning desktop publishing tools.",
+      "proposed": false
+    },
+    {
+      "title": "Tailor a Resume for Different Opportunities",
+      "description": "Update summaries, reorder skills, and highlight relevant projects while watching changes update in the live A4 preview.",
+      "proposed": false
+    },
+    {
+      "title": "Export a Portable Application Document",
+      "description": "Generate a print-ready PDF while keeping draft details in browser storage rather than a mandatory hosted account.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Structured resume input forms for personal, education, experience, and project sections",
+    "Template selection with live A4 visual preview",
+    "Browser-local draft persistence and PDF export"
+  ],
+  "architectureNotes": "React and TypeScript client application pairing controlled form state with print/PDF layout rendering and local browser storage.",
+  "architectureLayers": [
+    { "layer": "Editor Form", "detail": "Structured React + TypeScript sections with live state sync" },
+    { "layer": "Preview & Export", "detail": "A4 live preview canvas and print-ready PDF export" },
+    { "layer": "Persistence", "detail": "Browser local storage for draft continuity" }
+  ],
+  "techStack": ["React", "TypeScript", "A4 Print Layout", "PDF Export", "Local Persistence"],
+  "designConsiderations": "Aims for clean, recruiter-readable typography and ATS-conscious structure as a design objective.",
+  "privacyConsiderations": "Draft storage stays in the user's browser; users should export PDFs regularly since clearing browser data removes saved drafts.",
+  "knownLimitations": [
+    "Live deployment and exact template counts were not manually tested in source research.",
+    "ATS-friendly formatting is a design objective, not a guarantee of automated screening outcomes or job placement."
+  ],
+  "futureDirections": [
+    "JSON import/export for portable resume backups alongside PDF output"
+  ],
+  "coverLabel": "LS-06 / CAREER",
+  "coverMeta": "resume.ladestack.in · A4 Live Preview",
+  "accentPalette": "slate",
+  "relatedSlugs": ["md2pdf", "ls-pdf", "ladestack"]
+}

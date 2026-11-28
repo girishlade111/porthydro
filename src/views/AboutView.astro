@@ -51,7 +51,7 @@ const pageMetaMap = {
 
 const currentMeta = pageMetaMap[mode];
 const breadcrumbs = [
-  { label: 'Home', href: routeUrl(locale, 'home') },
+  { label: t.nav.home, href: routeUrl(locale, 'home') },
   { label: t.nav.about, href: routeUrl(locale, 'about') },
   ...(mode !== 'profile'
     ? [{ label: a.subNav.find((item) => item.routeKey === activeRouteKey)?.label || '' }]

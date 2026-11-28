@@ -1,0 +1,66 @@
+{
+  "id": "ls-pdf",
+  "slug": "ls-pdf",
+  "locale": "en",
+  "order": 3,
+  "featured": true,
+  "name": "LS PDF",
+  "tagline": "Browser-oriented PDF utility suite designed to minimize unnecessary server uploads.",
+  "categoryKey": "documents",
+  "categoryLabel": "Document Productivity / PDF Processing",
+  "role": "Product creator and maintainer",
+  "statusKey": "repo-documented",
+  "statusLabel": "Repository Documented",
+  "verificationNote": "Documented via the LS-PDF repository README and LadeStack docs; live domain availability was not independently confirmed during source research. Password/encryption features have been flagged for separate security remediation.",
+  "url": "https://pdf.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/LS-PDF",
+  "summary": "A browser-oriented PDF toolkit documenting 17 operations including merging, splitting, compression, rotation, page reordering, image conversion, text extraction, and repair attempts.",
+  "problem": "Everyday PDF tasks often force users to upload personal contracts, receipts, or study materials to unfamiliar third-party servers just to merge or rotate pages.",
+  "audience": "Students, freelancers, office workers, and privacy-conscious users handling everyday PDFs.",
+  "overview": "LS PDF is a browser-oriented PDF utility suite built to perform common document tasks locally using client-side libraries and Web Workers. Its repository also documents a Capacitor-based Android integration path alongside the web app.",
+  "useCases": [
+    {
+      "title": "Organize Everyday PDFs",
+      "description": "Combine multiple documents into one PDF, remove unneeded pages, reorder sections, add page numbers, or rotate scanned pages cleanly.",
+      "proposed": false
+    },
+    {
+      "title": "Prepare Documents for Sharing and Archiving",
+      "description": "Reduce file size for attachment limits, convert scanned images into PDFs, export pages as images, or extract text where supported by the source document.",
+      "proposed": false
+    },
+    {
+      "title": "Handle Sensitive Drafts Locally",
+      "description": "Run common PDF operations inside browser memory instead of uploading files to external conversion services. Local processing reduces exposure, though cryptographic features require per-operation audit.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "17 documented PDF tools including merge, split, compress, rotate, and reorder",
+    "Image-to-PDF and PDF-to-image conversions plus text/image extraction",
+    "Watermarking, metadata handling, and repair attempts for damaged PDFs",
+    "PWA support and Capacitor-based Android packaging documented in repository"
+  ],
+  "architectureNotes": "Client-side React and TypeScript application offloading heavy PDF binary manipulation to PDF.js, pdf-lib, JSZip, and Web Workers.",
+  "architectureLayers": [
+    { "layer": "Interface", "detail": "React, TypeScript, Vite, Tailwind CSS" },
+    { "layer": "Document Engine", "detail": "PDF.js, pdf-lib, JSZip running in browser memory and Web Workers" },
+    { "layer": "Storage & Packaging", "detail": "IndexedDB persistence, PWA tooling, Capacitor Android integration" }
+  ],
+  "techStack": ["React", "TypeScript", "Vite", "PDF.js", "pdf-lib", "JSZip", "Web Workers", "IndexedDB"],
+  "designConsiderations": "Focuses on single-purpose workflows with direct download outputs and minimal setup.",
+  "privacyConsiderations": "Architected around client-side browser processing; however, local execution is not a substitute for an independent security audit, and password/encryption routines require separate remediation verification.",
+  "knownLimitations": [
+    "Live domain operation was not independently confirmed during source research.",
+    "Password/encryption workflows have undergone separate security remediation and must not be claimed as cryptographically audited.",
+    "OCR accuracy and repair results depend heavily on the source PDF structure."
+  ],
+  "futureDirections": [
+    "Completing independent verification of encryption/password operations",
+    "Validating live web deployment and Capacitor build parity"
+  ],
+  "coverLabel": "LS-03 / PDF TOOLKIT",
+  "coverMeta": "pdf.ladestack.in · PDF.js + pdf-lib",
+  "accentPalette": "slate",
+  "relatedSlugs": ["md2pdf", "ls-image-compressor", "gb-coder"]
+}

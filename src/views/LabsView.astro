@@ -1,0 +1,107 @@
+---
+import type { LocaleCode } from '../config/locales';
+import { labUrl, routeUrl } from '../config/routes';
+import { getTranslations } from '../i18n/utils';
+import { getLocaleLabs } from '../lib/projects';
+import { buildBreadcrumbSchema, getDefaultAlternatePathMap } from '../lib/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import SectionHeading from '../components/common/SectionHeading.astro';
+import Icon from '../components/common/Icon.astro';
+
+export interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const l = t.labs;
+const labs = await getLocaleLabs(locale);
+
+const canonicalPath = routeUrl(locale, 'labs');
+const alternatePaths = getDefaultAlternatePathMap((loc) => routeUrl(loc, 'labs'));
+const breadcrumbs = [
+  { label: t.nav.home, href: routeUrl(locale, 'home') },
+  { label: t.nav.labs },
+];
+const schemaNodes = [
+  buildBreadcrumbSchema(breadcrumbs.map((b) => ({ name: b.label, url: b.href || canonicalPath }))),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={l.pageTitle}
+  description={l.pageDescription}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  schemaNodes={schemaNodes}
+>
+  <section class="band--dark section--compact">
+    <div class="container stack-md">
+      <Breadcrumbs items={breadcrumbs} ariaLabel={t.a11y.breadcrumbLabel} />
+      <SectionHeading eyebrow={l.eyebrow} heading={l.heading} subheading={l.lead} as="h1" size="xl" />
+    </div>
+  </section>
+
+  <section class="band--ivory section">
+    <div class="container stack-xl">
+      <div class="notice-box">
+        <Icon name="info" size={18} class="notice-box__icon" />
+        <p class="t-body-sm">{l.boundaryBanner}</p>
+      </div>
+
+      <div class="stack-md">
+        {labs.map((entry, idx) => {
+          const d = entry.data;
+          return (
+            <article id={d.slug} class="surface-card stack-md" data-reveal="up">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="t-mono">LAB {String(idx + 1).padStart(2, '0')} · {d.subtitle}</span>
+                <span class="badge badge--warn">{d.statusLabel}</span>
+              </div>
+
+              <h2 class="t-h2">
+                <a href={labUrl(locale, d.slug)}>{d.title}</a>
+              </h2>
+              <p class="t-body measure-prose">{d.summary}</p>
+
+              <div class="grid-3 pt-2">
+                <div class="stack-sm">
+                  <p class="t-eyebrow" style="color: var(--color-accent);">{l.focusLabel}</p>
+                  <p class="t-body-sm">{d.focusArea}</p>
+                </div>
+                <div class="stack-sm">
+                  <p class="t-eyebrow" style="color: var(--color-accent);">{l.challengeLabel}</p>
+                  <p class="t-body-sm">{d.technicalChallenge}</p>
+                </div>
+                <div class="stack-sm">
+                  <p class="t-eyebrow" style="color: var(--color-accent);">{l.boundariesLabel}</p>
+                  <p class="t-body-sm">{d.nonGoalsOrBoundaries}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-4" style="border-top: 1px solid var(--color-border);">
+                <div class="flex flex-wrap gap-2" aria-label={l.techLabel}>
+                  {d.relatedTechnologies.map((tech) => (
+                    <span class="badge">{tech}</span>
+                  ))}
+                </div>
+                {d.repositoryLinks.length > 0 && (
+                  <div class="flex flex-wrap gap-3">
+                    {d.repositoryLinks.map((repo) => (
+                      <a href={repo.url} target="_blank" rel="noopener noreferrer" class="text-link">
+                        <span>{repo.label}</span>
+                        <Icon name="arrow-up-right" size={14} />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

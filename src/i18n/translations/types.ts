@@ -32,6 +32,7 @@ export interface SiteTranslations {
     readingProgress: string;
   };
   nav: {
+    home: string;
     about: string;
     ladestack: string;
     projects: string;

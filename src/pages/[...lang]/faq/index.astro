@@ -1,0 +1,13 @@
+---
+import { getStaticLocalePaths } from '../../../config/routes';
+import type { LocaleCode } from '../../../config/locales';
+import FaqView from '../../../views/FaqView.astro';
+
+export function getStaticPaths() {
+  return getStaticLocalePaths();
+}
+
+const { locale } = Astro.props as { locale: LocaleCode };
+---
+
+<FaqView locale={locale} />

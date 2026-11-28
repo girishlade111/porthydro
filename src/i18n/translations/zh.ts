@@ -28,6 +28,7 @@ export const zh: SiteTranslations = {
     readingProgress: '文章阅读进度',
   },
   nav: {
+    home: '首页',
     about: '关于',
     ladestack: 'LadeStack',
     projects: '项目',

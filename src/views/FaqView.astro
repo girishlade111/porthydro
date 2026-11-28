@@ -1,0 +1,70 @@
+---
+import type { LocaleCode } from '../config/locales';
+import { routeUrl } from '../config/routes';
+import { getTranslations } from '../i18n/utils';
+import { buildBreadcrumbSchema, getDefaultAlternatePathMap } from '../lib/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import SectionHeading from '../components/common/SectionHeading.astro';
+
+export interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const f = t.faq;
+
+const canonicalPath = routeUrl(locale, 'faq');
+const alternatePaths = getDefaultAlternatePathMap((loc) => routeUrl(loc, 'faq'));
+const breadcrumbs = [
+  { label: t.nav.home, href: routeUrl(locale, 'home') },
+  { label: t.nav.faq },
+];
+const schemaNodes = [
+  buildBreadcrumbSchema(breadcrumbs.map((b) => ({ name: b.label, url: b.href || canonicalPath }))),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={f.pageTitle}
+  description={f.pageDescription}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  schemaNodes={schemaNodes}
+>
+  <section class="band--dark section--compact">
+    <div class="container stack-md">
+      <Breadcrumbs items={breadcrumbs} ariaLabel={t.a11y.breadcrumbLabel} />
+      <SectionHeading eyebrow={f.eyebrow} heading={f.heading} subheading={f.lead} as="h1" size="xl" />
+    </div>
+  </section>
+
+  <section class="band--ivory section">
+    <div class="container container--narrow stack-sm">
+      {f.items.map((item, idx) => (
+        <details class="surface-card faq-item" open={idx === 0}>
+          <summary class="t-h4 faq-item__q">{item.question}</summary>
+          <p class="t-body faq-item__a">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-item__q {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .faq-item__a {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+  }
+</style>

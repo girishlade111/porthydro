@@ -1,0 +1,59 @@
+{
+  "id": "ladestack-drive",
+  "slug": "ladestack-drive",
+  "locale": "en",
+  "order": 9,
+  "featured": false,
+  "name": "LadeStack Drive",
+  "tagline": "File-management exploration (deployment and exact capabilities pending verification).",
+  "categoryKey": "file-management",
+  "categoryLabel": "File Management (Experimental)",
+  "role": "Associated with Girish Lade's file-management explorations",
+  "statusKey": "experimental-pending",
+  "statusLabel": "Experimental / Verification Pending",
+  "verificationNote": "Domain URL was supplied by the founder, but inspectable content could not be retrieved and no single repository was unambiguously matched to this deployment. Listed as provisional only.",
+  "url": "https://drive.ladestack.in/",
+  "summary": "A founder-listed file-management project reflecting ongoing exploration of organized digital storage and asset sharing; exact live capabilities remain unverified.",
+  "problem": "Exploring approachable browser interfaces for organizing working documents and sharing selected deliverables without overly complex enterprise portals.",
+  "audience": "Provisional concept intended for students, solo developers, and collaborators once implementation is verified.",
+  "overview": "LadeStack Drive sits within Girish Lade's broader exploration of Drive-style file organization and storage interfaces. Because the live domain did not yield inspectable HTML during source research and cannot yet be tied unambiguously to one repository, no upload, authentication, sync, or encryption capability is claimed as live.",
+  "useCases": [
+    {
+      "title": "Organize Working Documents and Assets (Proposed)",
+      "description": "Potential folder-based browsing for notes, exports, and project files. Live upload, folder, and persistence support are not yet verified.",
+      "proposed": true
+    },
+    {
+      "title": "Access Files Across Workflows (Proposed)",
+      "description": "Conceptual cross-session file access requiring durable backend storage and explicit authentication controls not yet confirmed on this domain.",
+      "proposed": true
+    },
+    {
+      "title": "Share Scoped Assets With Others (Proposed)",
+      "description": "Potential link-based asset sharing with permissions. Public links, access rules, and encryption are unverified and not claimed as live.",
+      "proposed": true
+    }
+  ],
+  "documentedFunctionality": [
+    "Founder-listed domain within the LadeStack file-management exploration track",
+    "Exact production stack, storage backend, and auth model remain unverified"
+  ],
+  "architectureNotes": "No specific production architecture is asserted for drive.ladestack.in until personally inspected; distinct from separate file-sharing demo repositories in Labs.",
+  "architectureLayers": [
+    { "layer": "Status", "detail": "Provisional / pending verification of deployed codebase and storage layer" }
+  ],
+  "techStack": ["Verification Pending"],
+  "designConsiderations": "Kept explicitly labeled under Experimental / Verification Pending to uphold technical honesty.",
+  "privacyConsiderations": "Do not treat this entry as an audited or verified encrypted cloud storage service. Upload, auth, sync, and sharing behavior have not been verified.",
+  "knownLimitations": [
+    "Domain content was inaccessible during source research.",
+    "No confirmed repository match, authentication guarantee, or storage SLA is claimed."
+  ],
+  "futureDirections": [
+    "Confirming active repository, authentication rules, and storage model before any promotion to core products"
+  ],
+  "coverLabel": "LS-09 / EXPERIMENTAL",
+  "coverMeta": "drive.ladestack.in · Verification Pending",
+  "accentPalette": "slate",
+  "relatedSlugs": ["ladestack", "ls-pdf", "md2pdf"]
+}

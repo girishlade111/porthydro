@@ -1,0 +1,63 @@
+{
+  "id": "swift-resume",
+  "slug": "swift-resume",
+  "locale": "ja",
+  "order": 6,
+  "featured": false,
+  "name": "Swift Resume",
+  "tagline": "A4リアルタイムプレビュー・ローカル保存・PDF出力を備えた構造化履歴書ビルダー。",
+  "categoryKey": "career",
+  "categoryLabel": "キャリア生産性",
+  "role": "プロダクト制作者",
+  "statusKey": "repo-documented",
+  "statusLabel": "リポジトリ記載済み",
+  "verificationNote": "swift-resume-builderリポジトリREADMEおよびLadeStack文書に基づく記載です。公開URL上の実機動作とテンプレート数は未検証です。",
+  "url": "https://resume.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/swift-resume-builder",
+  "summary": "学歴、職歴、スキル、プロジェクトを構造化フォームに入力し、A4ライブプレビューを確認しながらPDF出力できる無料のブラウザ履歴書ツール。",
+  "problem": "学生や求職者が文書ソフトで余白調整に苦労したり、PDFダウンロード直前で有料課金を求められるケースが多く見られます。",
+  "audience": "学生、新卒者、転職・就職活動中の応募者。",
+  "overview": "Swift Resumeはフォーム入力とA4プレビュー、PDF出力、ブラウザローカルの下書き保存をまとめ、体裁の整った読みやすい履歴書づくりを支援します。",
+  "useCases": [
+    {
+      "title": "初めての履歴書を整った体裁で作成する",
+      "description": "学歴、スキル、制作実績、連絡先を決められたセクションに入力するだけで見栄えの崩れを防げます。",
+      "proposed": false
+    },
+    {
+      "title": "応募先に合わせて内容を調整する",
+      "description": "サマリーや関連プロジェクトを書き換えながら、A4レイアウトへの反映を即座に確認できます。",
+      "proposed": false
+    },
+    {
+      "title": "持ち運び可能なPDFを出力する",
+      "description": "サーバーにアカウントを作らずローカル保存の下書きから印刷品質のPDFを書き出せます。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "個人情報・学歴・職歴・プロジェクト用の構造化フォーム",
+    "テンプレート選択とA4ライブプレビュー",
+    "ブラウザローカル下書き保存とPDF出力"
+  ],
+  "architectureNotes": "ReactとTypeScriptによる入力フォーム状態を印刷・PDFレイアウトおよびローカルストレージと連動させています。",
+  "architectureLayers": [
+    { "layer": "入力フォーム", "detail": "React + TypeScriptによる構造化セクション管理" },
+    { "layer": "プレビュー・出力", "detail": "A4プレビュー表示とPDF出力" },
+    { "layer": "保存", "detail": "ブラウザローカルストレージでの下書き保持" }
+  ],
+  "techStack": ["React", "TypeScript", "A4 Print Layout", "PDF Export", "Local Persistence"],
+  "designConsiderations": "採用担当者が読みやすい組版とATSに配慮した構造を設計目標としています。",
+  "privacyConsiderations": "下書きデータは利用者のブラウザ内に保持されますが、ブラウザデータ消去に備えPDF書き出しを推奨します。",
+  "knownLimitations": [
+    "ライブサイトの動作およびテンプレート総数は実測確認されていません。",
+    "ATS配慮の書式は設計目標であり、採用選考や自動スクリーニング通過を保証するものではありません。"
+  ],
+  "futureDirections": [
+    "PDF出力と併用できるJSONバックアップのインポート・エクスポート"
+  ],
+  "coverLabel": "LS-06 / CAREER",
+  "coverMeta": "resume.ladestack.in · A4ライブプレビュー",
+  "accentPalette": "slate",
+  "relatedSlugs": ["md2pdf", "ls-pdf", "ladestack"]
+}

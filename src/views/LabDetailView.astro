@@ -1,0 +1,108 @@
+---
+import type { LocaleCode } from '../config/locales';
+import { labUrl, routeUrl } from '../config/routes';
+import { getTranslations } from '../i18n/utils';
+import type { LabEntry } from '../lib/projects';
+import { buildBreadcrumbSchema, getDefaultAlternatePathMap } from '../lib/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import SectionHeading from '../components/common/SectionHeading.astro';
+import Icon from '../components/common/Icon.astro';
+
+export interface Props {
+  locale: LocaleCode;
+  lab: LabEntry;
+}
+
+const { locale, lab } = Astro.props;
+const t = getTranslations(locale);
+const l = t.labs;
+const d = lab.data;
+
+const canonicalPath = labUrl(locale, d.slug);
+const alternatePaths = getDefaultAlternatePathMap((loc) => labUrl(loc, d.slug));
+const breadcrumbs = [
+  { label: t.nav.home, href: routeUrl(locale, 'home') },
+  { label: t.nav.labs, href: routeUrl(locale, 'labs') },
+  { label: d.title },
+];
+const schemaNodes = [
+  buildBreadcrumbSchema(breadcrumbs.map((b) => ({ name: b.label, url: b.href || canonicalPath }))),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${d.title} | ${t.nav.labs} | Girish Lade`}
+  description={d.summary}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  schemaNodes={schemaNodes}
+>
+  <section class="band--dark section--compact">
+    <div class="container stack-md">
+      <Breadcrumbs items={breadcrumbs} ariaLabel={t.a11y.breadcrumbLabel} />
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="badge badge--warn">{d.statusLabel}</span>
+        <span class="t-mono" style="color: var(--color-text-muted);">{d.subtitle}</span>
+      </div>
+      <SectionHeading eyebrow={l.eyebrow} heading={d.title} subheading={d.summary} as="h1" size="xl" />
+    </div>
+  </section>
+
+  <section class="band--ivory section">
+    <div class="container container--narrow stack-lg">
+      <div class="notice-box">
+        <Icon name="info" size={18} class="notice-box__icon" />
+        <p class="t-body-sm">{l.boundaryBanner}</p>
+      </div>
+
+      <div class="surface-card stack-md">
+        <div class="stack-sm">
+          <h2 class="t-h4">{l.focusLabel}</h2>
+          <p class="t-body">{d.focusArea}</p>
+        </div>
+        <hr />
+        <div class="stack-sm">
+          <h2 class="t-h4">{l.challengeLabel}</h2>
+          <p class="t-body">{d.technicalChallenge}</p>
+        </div>
+        <hr />
+        <div class="stack-sm">
+          <h2 class="t-h4">{l.boundariesLabel}</h2>
+          <p class="t-body">{d.nonGoalsOrBoundaries}</p>
+        </div>
+      </div>
+
+      <div class="surface-card stack-sm">
+        <h2 class="t-h4">{l.techLabel}</h2>
+        <div class="flex flex-wrap gap-2">
+          {d.relatedTechnologies.map((tech) => (
+            <span class="badge">{tech}</span>
+          ))}
+        </div>
+      </div>
+
+      {d.repositoryLinks.length > 0 && (
+        <div class="surface-card stack-sm">
+          <h2 class="t-h4">{l.repoLabel}</h2>
+          <div class="flex flex-wrap gap-4">
+            {d.repositoryLinks.map((repo) => (
+              <a href={repo.url} target="_blank" rel="noopener noreferrer" class="text-link">
+                <span>{repo.label}</span>
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div>
+        <a href={routeUrl(locale, 'labs')} class="btn btn--secondary">
+          <Icon name="arrow-left" size={16} />
+          <span>{t.nav.labs}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

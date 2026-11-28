@@ -1,0 +1,66 @@
+{
+  "id": "ls-pdf",
+  "slug": "ls-pdf",
+  "locale": "ja",
+  "order": 3,
+  "featured": true,
+  "name": "LS PDF",
+  "tagline": "不要なサーバーアップロードを抑えるブラウザ指向PDFユーティリティスイート。",
+  "categoryKey": "documents",
+  "categoryLabel": "ドキュメント生産性 / PDF処理",
+  "role": "プロダクト制作・メンテナー",
+  "statusKey": "repo-documented",
+  "statusLabel": "リポジトリ記載済み",
+  "verificationNote": "LS-PDFリポジトリREADMEおよびLadeStack文書に基づく記載です。公開ドメインのライブ稼働は未確認であり、パスワード・暗号化機能は別途セキュリティ改修対象となっています。",
+  "url": "https://pdf.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/LS-PDF",
+  "summary": "結合、分割、圧縮、回転、ページ並べ替え、画像変換、テキスト抽出、破損PDFの修復試行など17機能を文書化したブラウザ向けPDFツールキット。",
+  "problem": "ページの結合や回転のような日常的なPDF操作でも、個人書類や契約書を外部サーバーへアップロードさせるサイトが多いのが現状です。",
+  "audience": "日常的にPDFを扱う学生、フリーランス、事務担当者、プライバシーを重視する利用者。",
+  "overview": "LS PDFはクライアント側ライブラリとWeb Workersを用いてブラウザ内で一般的なPDF操作を行うツール群です。リポジトリにはCapacitorによるAndroid向けパッケージング方針も含まれています。",
+  "useCases": [
+    {
+      "title": "日常的なPDFの整理",
+      "description": "複数のPDFを1つにまとめたり、不要ページ削除、順序入れ替え、ページ番号付与、スキャンページの回転を素早く行えます。",
+      "proposed": false
+    },
+    {
+      "title": "共有・保管用の書類最適化",
+      "description": "添付サイズ制限に合わせて圧縮したり、画像をPDFへ変換、各ページの画像書き出しやテキスト抽出を行えます（OCRや抽出精度は元PDFに依存します）。",
+      "proposed": false
+    },
+    {
+      "title": "機密下書きのローカル処理",
+      "description": "外部変換サイトへ送信する代わりにブラウザメモリ上で操作を行います。ローカル処理は露出を減らしますが、暗号学的安全性の保証とは別問題です。",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "結合・分割・圧縮・回転・並べ替えを含む17のPDF機能",
+    "画像からPDF、PDFから画像への変換およびテキスト・画像抽出",
+    "透かし追加、メタデータ操作、破損PDF修復の試行",
+    "PWA対応およびCapacitorベースのAndroid連携構成"
+  ],
+  "architectureNotes": "ReactとTypeScriptによるUIからPDF.js、pdf-lib、JSZip、Web WorkersへバイナリPDF処理を委譲するクライアント中心構成です。",
+  "architectureLayers": [
+    { "layer": "UI層", "detail": "React、TypeScript、Vite、Tailwind CSS" },
+    { "layer": "文書エンジン", "detail": "ブラウザメモリおよびWeb Workers上で動作するPDF.js・pdf-lib・JSZip" },
+    { "layer": "保存・配布", "detail": "IndexedDB永続化、PWA対応、Capacitor Android連携" }
+  ],
+  "techStack": ["React", "TypeScript", "Vite", "PDF.js", "pdf-lib", "JSZip", "Web Workers", "IndexedDB"],
+  "designConsiderations": "単機能ごとに分かりやすいワークフローと即時ダウンロード体験を重視しています。",
+  "privacyConsiderations": "クライアント側処理を軸に設計されていますが、ローカル処理は第三者セキュリティ監査の代替ではなく、暗号化・パスワード機能は別途改修検証が必要です。",
+  "knownLimitations": [
+    "ライブドメインでの実働テストは本調査で未確認です。",
+    "パスワード・暗号化処理はセキュリティ改修段階にあり、暗号学的監査済みとは主張しません。",
+    "テキスト抽出や修復結果は対象PDFの構造に大きく依存します。"
+  ],
+  "futureDirections": [
+    "パスワード・暗号化機能の独立検証完了",
+    "Web公開版とCapacitorビルドの動作一致確認"
+  ],
+  "coverLabel": "LS-03 / PDF TOOLKIT",
+  "coverMeta": "pdf.ladestack.in · PDF.js + pdf-lib",
+  "accentPalette": "slate",
+  "relatedSlugs": ["md2pdf", "ls-image-compressor", "gb-coder"]
+}

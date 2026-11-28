@@ -1,0 +1,13 @@
+---
+import { getStaticLocalePaths } from '../../../config/routes';
+import type { LocaleCode } from '../../../config/locales';
+import AboutView from '../../../views/AboutView.astro';
+
+export function getStaticPaths() {
+  return getStaticLocalePaths();
+}
+
+const { locale } = Astro.props as { locale: LocaleCode };
+---
+
+<AboutView locale={locale} mode="profile" />

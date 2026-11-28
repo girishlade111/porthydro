@@ -1,0 +1,64 @@
+{
+  "id": "md2pdf",
+  "slug": "md2pdf",
+  "locale": "en",
+  "order": 4,
+  "featured": true,
+  "name": "MD2PDF",
+  "tagline": "Turn Markdown notes and repository chapters into structured, print-ready PDFs.",
+  "categoryKey": "documentation",
+  "categoryLabel": "Markdown Publishing / Documentation",
+  "role": "Creator and product owner under LadeStack",
+  "statusKey": "repo-documented",
+  "statusLabel": "Repository Documented",
+  "verificationNote": "Documented via the ReadmePDF repository README and LadeStack catalog; direct live domain returned a 502 gateway error during source inspection and is not asserted as currently reachable.",
+  "url": "https://md2pdf.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/ReadmePDF",
+  "summary": "A developer-friendly Markdown publishing tool (historically developed as ReadmePDF) for converting Markdown text, local .md files, and compatible GitHub repository documentation into clean PDFs and multi-chapter books.",
+  "problem": "Converting technical Markdown containing tables, syntax-highlighted code blocks, and math expressions into cleanly paginated PDFs or multi-file documentation books is tedious with generic print dialogs.",
+  "audience": "Developers, technical writers, students, researchers, and open-source maintainers.",
+  "overview": "MD2PDF transforms raw Markdown, local .md files, and GitHub repository chapters into readable PDFs. Beyond single-file conversion, its repository documents a multi-chapter book workflow with cover generation, tables of contents, KaTeX math rendering, and local draft history.",
+  "useCases": [
+    {
+      "title": "Convert Technical Notes and READMEs Into Shareable PDFs",
+      "description": "Write or paste GitHub-Flavored Markdown with headings, tables, and code blocks and export a clean PDF for project handoffs or offline reading.",
+      "proposed": false
+    },
+    {
+      "title": "Assemble Multi-File Documentation Books",
+      "description": "Select multiple Markdown files from a repository, arrange chapter order, generate a contents page, and package a unified onboarding or training guide.",
+      "proposed": false
+    },
+    {
+      "title": "Create Consistent Academic and Technical Deliverables",
+      "description": "Combine KaTeX mathematical typesetting, sanitized HTML output, syntax highlighting, and print layout controls with browser-local draft persistence.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "GitHub-Flavored Markdown parsing with DOMPurify sanitization",
+    "KaTeX mathematical typesetting and code syntax highlighting",
+    "Multi-chapter documentation book assembly with cover and TOC",
+    "Local IndexedDB draft history and ZIP export options"
+  ],
+  "architectureNotes": "Astro-based web presence paired with client-side Markdown/GFM parsing, DOMPurify sanitization, KaTeX rendering, pdf-lib/print CSS export, and explicit GitHub API fetches when importing remote repositories.",
+  "architectureLayers": [
+    { "layer": "Parsing & Safety", "detail": "GFM parser, DOMPurify sanitization, KaTeX, syntax highlighting" },
+    { "layer": "PDF & Export", "detail": "Print CSS layouts, pdf-lib/font embedding, JSZip packaging" },
+    { "layer": "Persistence & Remote Fetch", "detail": "IndexedDB local drafts and explicit GitHub repository fetches" }
+  ],
+  "techStack": ["Astro", "Markdown / GFM", "DOMPurify", "KaTeX", "pdf-lib", "JSZip", "IndexedDB"],
+  "designConsiderations": "Prioritizes clean editorial print typography, predictable page breaks, and readable code blocks.",
+  "privacyConsiderations": "Local Markdown conversion stays in the browser, while importing chapters from GitHub makes explicit network requests to fetch repository contents.",
+  "knownLimitations": [
+    "Direct domain returned a gateway error (502) during source research; live deployment health is unconfirmed.",
+    "Repository retains its historical ReadmePDF name while the current product identity is MD2PDF."
+  ],
+  "futureDirections": [
+    "Verifying live deployment uptime and font-embedding edge cases for non-Latin scripts"
+  ],
+  "coverLabel": "LS-04 / PUBLISHING",
+  "coverMeta": "md2pdf.ladestack.in · GFM + KaTeX + PDF",
+  "accentPalette": "gold",
+  "relatedSlugs": ["ls-pdf", "gb-coder", "ladestack"]
+}

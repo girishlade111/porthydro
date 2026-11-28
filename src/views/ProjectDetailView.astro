@@ -30,7 +30,7 @@ const nextProject = allProjects[(currentIndex + 1) % allProjects.length];
 const canonicalPath = projectUrl(locale, d.slug);
 const alternatePaths = getDefaultAlternatePathMap((loc) => projectUrl(loc, d.slug));
 const breadcrumbs = [
-  { label: 'Home', href: routeUrl(locale, 'home') },
+  { label: t.nav.home, href: routeUrl(locale, 'home') },
   { label: t.nav.projects, href: routeUrl(locale, 'projects') },
   { label: d.name },
 ];

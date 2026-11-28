@@ -55,7 +55,7 @@ const metaMap = {
 
 const current = metaMap[mode];
 const breadcrumbs = [
-  { label: 'Home', href: routeUrl(locale, 'home') },
+  { label: t.nav.home, href: routeUrl(locale, 'home') },
   { label: t.nav.ladestack, href: routeUrl(locale, 'ladestack') },
   ...(mode !== 'overview'
     ? [{ label: b.subNav.find((item) => item.routeKey === activeRouteKey)?.label || '' }]

@@ -34,7 +34,7 @@ const statuses = Array.from(
 const canonicalPath = routeUrl(locale, 'projects');
 const alternatePaths = getDefaultAlternatePathMap((loc) => routeUrl(loc, 'projects'));
 const breadcrumbs = [
-  { label: 'Home', href: routeUrl(locale, 'home') },
+  { label: t.nav.home, href: routeUrl(locale, 'home') },
   { label: t.nav.projects },
 ];
 const schemaNodes = [

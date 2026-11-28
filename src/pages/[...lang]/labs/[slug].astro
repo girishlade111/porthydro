@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import { getLocalePrefixParam } from '../../../config/routes';
+import type { LocaleCode } from '../../../config/locales';
+import LabDetailView from '../../../views/LabDetailView.astro';
+
+export async function getStaticPaths() {
+  const labs = await getCollection('labs');
+  return labs.map((lab) => ({
+    params: {
+      lang: getLocalePrefixParam(lab.data.locale),
+      slug: lab.data.slug,
+    },
+    props: {
+      locale: lab.data.locale as LocaleCode,
+      lab,
+    },
+  }));
+}
+
+const { locale, lab } = Astro.props;
+---
+
+<LabDetailView locale={locale} lab={lab} />

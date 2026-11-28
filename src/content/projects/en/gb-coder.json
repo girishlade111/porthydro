@@ -1,0 +1,66 @@
+{
+  "id": "gb-coder",
+  "slug": "gb-coder",
+  "locale": "en",
+  "order": 2,
+  "featured": true,
+  "name": "GB Coder",
+  "tagline": "Monaco-based browser IDE for static web prototyping and compatible WebContainer workflows.",
+  "categoryKey": "developer-tools",
+  "categoryLabel": "Developer Tools / Browser IDE",
+  "role": "Founder and product creator",
+  "statusKey": "landing-readable",
+  "statusLabel": "Landing Inspected / Repo Documented",
+  "verificationNote": "Standalone public landing page and GB-CODER-PUBLIC-ALPHA repository were inspected; full end-to-end WebContainer runtime behavior was not manually tested across all browsers.",
+  "url": "https://code.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/GB-CODER-PUBLIC-ALPHA",
+  "summary": "A browser-based development studio pairing Monaco Editor with static HTML/CSS/JS previews, WebContainer-oriented workflows on supported browsers, and local-first IndexedDB persistence.",
+  "problem": "Opening a local editor, installing dependencies, and configuring a dev server creates high friction when someone simply wants to test an interface or try a small web project.",
+  "audience": "Frontend developers, students learning web development, UI designers testing interactive components, and educators.",
+  "overview": "GB Coder reduces the gap between opening a browser and writing code. It offers a lightweight static-editor workflow for HTML, CSS, and JavaScript alongside an advanced WebContainer environment for Node.js-oriented workflows in compatible browsers, backed by Monaco Editor and local browser persistence.",
+  "useCases": [
+    {
+      "title": "Prototype Interfaces Without Local Setup",
+      "description": "Sketch an HTML, CSS, or JavaScript component, inspect the live preview immediately, and iterate on styling without initializing a local dev server.",
+      "proposed": false
+    },
+    {
+      "title": "Experiment With Framework Starters in Supported Browsers",
+      "description": "Use the WebContainer environment in compatible browsers to explore Node.js-oriented project trees and package scripts, subject to browser isolation and runtime limits.",
+      "proposed": false
+    },
+    {
+      "title": "Maintain and Export Portable Learning Projects",
+      "description": "Save exercises in browser storage and export a ZIP archive to continue work in a local IDE or Git repository. Regular exports are advised since clearing browser site data removes local workspaces.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Monaco Editor code editing with syntax highlighting and diagnostics",
+    "Static HTML/CSS/JavaScript live sandbox preview",
+    "WebContainer-oriented Node.js execution mode on compatible browsers",
+    "IndexedDB workspace persistence and ZIP project export"
+  ],
+  "architectureNotes": "Combines Monaco Editor in the browser UI with sandboxed iframe previews for static code, WebContainers for compatible Node.js runtimes, and IndexedDB for local workspace state.",
+  "architectureLayers": [
+    { "layer": "Editor Core", "detail": "Monaco Editor providing autocomplete, syntax highlighting, and file tree editing" },
+    { "layer": "Execution", "detail": "Sandboxed iframe preview (static) and WebContainers (Node.js in supported browsers)" },
+    { "layer": "Persistence & Export", "detail": "IndexedDB browser storage and downloadable ZIP project archives" }
+  ],
+  "techStack": ["Monaco Editor", "TypeScript", "WebContainers", "IndexedDB", "Sandboxed Iframes", "ZIP Export"],
+  "designConsiderations": "Focuses on familiar IDE ergonomics and zero mandatory cloud sign-in for basic coding tasks.",
+  "privacyConsiderations": "Workspaces persist locally in browser storage by default; no cloud account is required for baseline editing, though browser storage can be cleared by the user or OS.",
+  "knownLimitations": [
+    "WebContainer execution depends on browser support, cross-origin isolation headers, and memory limits.",
+    "Universal desktop framework or native binary compatibility is not claimed.",
+    "Planned GitHub OAuth, team collaboration, and hosted sync are roadmap concepts, not verified shipped features."
+  ],
+  "futureDirections": [
+    "Evaluating verified GitHub export/sync workflows and optional AI coding assistance",
+    "Graceful fallback messaging when browser isolation headers are unavailable"
+  ],
+  "coverLabel": "LS-02 / BROWSER IDE",
+  "coverMeta": "code.ladestack.in · Monaco + WebContainers",
+  "accentPalette": "obsidian",
+  "relatedSlugs": ["md2pdf", "ladestack", "ls-pdf"]
+}
