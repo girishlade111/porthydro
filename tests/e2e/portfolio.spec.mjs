@@ -34,11 +34,11 @@ const port = await getFreePort();
 const BASE_URL = `http://127.0.0.1:${port}`;
 
 const server = spawn(
-  process.platform === "win32" ? "npx.cmd" : "npx",
-  ["astro", "preview", "--host", "127.0.0.1", "--port", String(port)],
+  process.execPath,
+  ["./node_modules/astro/astro.js", "preview", "--host", "127.0.0.1", "--port", String(port)],
   {
-    stdio: ["ignore", "pipe", "pipe"],
-    shell: process.platform === "win32",
+    stdio: ["ignore", "ignore", "ignore"],
+    shell: false,
   },
 );
 
@@ -207,5 +207,5 @@ try {
   );
 } finally {
   await browser.close();
-  server.kill("SIGTERM");
+  server.kill();
 }
