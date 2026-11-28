@@ -1,0 +1,297 @@
+---
+import type { LocaleCode } from '../../config/locales';
+import { routeUrl } from '../../config/routes';
+import { getTranslations } from '../../i18n/utils';
+import Icon from '../common/Icon.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeSwitcher from './ThemeSwitcher.astro';
+
+export interface Props {
+  locale: LocaleCode;
+  currentPath: string;
+  alternatePaths?: Partial<Record<LocaleCode, string>>;
+}
+
+const { locale, currentPath, alternatePaths } = Astro.props;
+const t = getTranslations(locale);
+
+const primaryLinks = [
+  { href: routeUrl(locale, 'about'), label: t.nav.about },
+  { href: routeUrl(locale, 'ladestack'), label: t.nav.ladestack },
+  { href: routeUrl(locale, 'projects'), label: t.nav.projects },
+  { href: routeUrl(locale, 'skills'), label: t.nav.skills },
+  { href: routeUrl(locale, 'blog'), label: t.nav.blog },
+];
+
+const drawerLinks = [
+  ...primaryLinks,
+  { href: routeUrl(locale, 'labs'), label: t.nav.labs },
+  { href: routeUrl(locale, 'services'), label: t.nav.services },
+  { href: routeUrl(locale, 'process'), label: t.nav.process },
+  { href: routeUrl(locale, 'faq'), label: t.nav.faq },
+  { href: routeUrl(locale, 'contact'), label: t.nav.contact },
+];
+
+function isActive(href: string): boolean {
+  if (href === routeUrl(locale, 'home')) return currentPath === href;
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="site-header" data-site-header>
+  <div class="container site-header__inner">
+    <a href={routeUrl(locale, 'home')} class="wordmark" aria-label="Girish Lade | LadeStack">
+      <span class="wordmark__name">Girish Lade</span>
+      <span class="wordmark__sep" aria-hidden="true">/</span>
+      <span class="wordmark__brand">LadeStack</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label={t.a11y.mainNavLabel}>
+      <ul class="desktop-nav__list">
+        {primaryLinks.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="desktop-nav__link"
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <ThemeSwitcher
+        label={t.a11y.themeSelectorLabel}
+        lightLabel={t.a11y.themeLight}
+        darkLabel={t.a11y.themeDark}
+        systemLabel={t.a11y.themeSystem}
+      />
+      <LanguageSwitcher
+        locale={locale}
+        label={t.a11y.languageSelectorLabel}
+        alternatePaths={alternatePaths}
+      />
+      <a href={routeUrl(locale, 'contact')} class="btn btn--primary header-cta">
+        {t.nav.contact}
+      </a>
+
+      <button
+        type="button"
+        class="mobile-trigger"
+        data-mobile-open
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label={t.a11y.openMenu}
+      >
+        <Icon name="menu" size={20} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav-drawer" class="mobile-drawer" data-mobile-drawer hidden>
+  <div class="container mobile-drawer__inner">
+    <div class="mobile-drawer__top">
+      <a href={routeUrl(locale, 'home')} class="wordmark">
+        <span class="wordmark__name">Girish Lade</span>
+        <span class="wordmark__sep" aria-hidden="true">/</span>
+        <span class="wordmark__brand">LadeStack</span>
+      </a>
+      <button
+        type="button"
+        class="mobile-trigger"
+        data-mobile-close
+        aria-label={t.a11y.closeMenu}
+      >
+        <Icon name="close" size={20} />
+      </button>
+    </div>
+
+    <nav aria-label={t.a11y.mobileNavLabel} class="mobile-drawer__nav">
+      <ul class="mobile-drawer__list">
+        {drawerLinks.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="mobile-drawer__link"
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              <span>{item.label}</span>
+              <Icon name="arrow-right" size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    background-color: color-mix(in srgb, var(--color-background) 90%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+    transition: height var(--duration-micro) ease, background-color var(--duration-standard) ease;
+  }
+
+  .site-header.is-scrolled {
+    height: 4.125rem;
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding-block: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .wordmark__name {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 1rem;
+  }
+
+  .wordmark__sep {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .wordmark__brand {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--color-accent);
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .desktop-nav {
+      display: block;
+    }
+  }
+
+  .desktop-nav__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  }
+
+  .desktop-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    border-bottom: 2px solid transparent;
+    transition: color var(--duration-micro) ease, border-color var(--duration-micro) ease;
+    white-space: nowrap;
+  }
+
+  .desktop-nav__link:hover,
+  .desktop-nav__link[aria-current='page'] {
+    color: var(--color-text-primary);
+  }
+
+  .desktop-nav__link[aria-current='page'] {
+    border-bottom-color: var(--color-accent);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .header-cta {
+      display: inline-flex;
+    }
+  }
+
+  .mobile-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-trigger {
+      display: none;
+    }
+  }
+
+  .mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background-color: var(--color-background);
+    overflow-y: auto;
+    padding-block: var(--space-4) var(--space-12);
+  }
+
+  .mobile-drawer[hidden] {
+    display: none;
+  }
+
+  .mobile-drawer__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mobile-drawer__list {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-drawer__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 54px;
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .mobile-drawer__link[aria-current='page'] {
+    color: var(--color-accent);
+  }
+</style>

@@ -1,0 +1,219 @@
+---
+import type { LocaleCode } from '../../config/locales';
+import { projectUrl, routeUrl, rssUrl } from '../../config/routes';
+import { SOCIAL_LINKS } from '../../config/social';
+import { getTranslations } from '../../i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+export interface Props {
+  locale: LocaleCode;
+  alternatePaths?: Partial<Record<LocaleCode, string>>;
+}
+
+const { locale, alternatePaths } = Astro.props;
+const t = getTranslations(locale);
+const currentYear = new Date().getFullYear();
+
+const navLinks = [
+  { label: t.nav.about, href: routeUrl(locale, 'about') },
+  { label: t.nav.ladestack, href: routeUrl(locale, 'ladestack') },
+  { label: t.nav.projects, href: routeUrl(locale, 'projects') },
+  { label: t.nav.labs, href: routeUrl(locale, 'labs') },
+  { label: t.nav.skills, href: routeUrl(locale, 'skills') },
+  { label: t.nav.services, href: routeUrl(locale, 'services') },
+  { label: t.nav.process, href: routeUrl(locale, 'process') },
+  { label: t.nav.blog, href: routeUrl(locale, 'blog') },
+  { label: t.nav.faq, href: routeUrl(locale, 'faq') },
+  { label: t.nav.contact, href: routeUrl(locale, 'contact') },
+];
+
+const productLinks = [
+  { label: 'GB Coder', href: projectUrl(locale, 'gb-coder') },
+  { label: 'LS PDF', href: projectUrl(locale, 'ls-pdf') },
+  { label: 'MD2PDF', href: projectUrl(locale, 'md2pdf') },
+  { label: 'LS Image Compressor', href: projectUrl(locale, 'ls-image-compressor') },
+  { label: 'Swift Resume', href: projectUrl(locale, 'swift-resume') },
+  { label: 'Bharat Land Converter', href: projectUrl(locale, 'bharat-land-converter') },
+  { label: 'GameHub', href: projectUrl(locale, 'gamehub') },
+  { label: 'LadeStack Drive', href: projectUrl(locale, 'ladestack-drive') },
+];
+
+const legalLinks = [
+  { label: t.footer.legalLinks.privacy, href: routeUrl(locale, 'privacy') },
+  { label: t.footer.legalLinks.terms, href: routeUrl(locale, 'terms') },
+  { label: t.footer.legalLinks.license, href: routeUrl(locale, 'license') },
+  { label: t.footer.legalLinks.cookies, href: routeUrl(locale, 'cookies') },
+  { label: t.footer.legalLinks.accessibility, href: routeUrl(locale, 'accessibility') },
+  { label: t.footer.legalLinks.disclaimer, href: routeUrl(locale, 'disclaimer') },
+];
+---
+
+<footer class="band--dark site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="stack-sm">
+        <p class="t-eyebrow site-footer__eyebrow">{t.footer.personalHeading}</p>
+        <p class="t-body-sm site-footer__bio">{t.footer.personalBio}</p>
+      </div>
+      <div class="stack-sm">
+        <p class="t-eyebrow site-footer__eyebrow">{t.footer.brandHeading}</p>
+        <p class="t-body-sm site-footer__bio">{t.footer.brandBio}</p>
+      </div>
+      <div class="site-footer__controls">
+        <LanguageSwitcher
+          locale={locale}
+          label={t.a11y.languageSelectorLabel}
+          alternatePaths={alternatePaths}
+        />
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="site-footer__columns">
+      <div class="stack-sm">
+        <p class="t-eyebrow site-footer__col-title">{t.footer.navigationHeading}</p>
+        <ul class="site-footer__list">
+          {navLinks.map((item) => (
+            <li><a href={item.href} class="site-footer__link">{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="stack-sm">
+        <p class="t-eyebrow site-footer__col-title">{t.footer.productsHeading}</p>
+        <ul class="site-footer__list">
+          {productLinks.map((item) => (
+            <li><a href={item.href} class="site-footer__link">{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="stack-sm">
+        <p class="t-eyebrow site-footer__col-title">{t.footer.legalHeading}</p>
+        <ul class="site-footer__list">
+          {legalLinks.map((item) => (
+            <li><a href={item.href} class="site-footer__link">{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="stack-sm">
+        <p class="t-eyebrow site-footer__col-title">{t.footer.connectHeading}</p>
+        <ul class="site-footer__list">
+          <li>
+            <a href={SOCIAL_LINKS.email.url} class="site-footer__link">{SOCIAL_LINKS.email.label}</a>
+          </li>
+          <li>
+            <a href={SOCIAL_LINKS.github.url} target="_blank" rel="noopener noreferrer" class="site-footer__link">
+              GitHub ({SOCIAL_LINKS.github.handle})
+            </a>
+          </li>
+          <li>
+            <a href={SOCIAL_LINKS.linkedin.url} target="_blank" rel="noopener noreferrer" class="site-footer__link">
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href={SOCIAL_LINKS.instagram.url} target="_blank" rel="noopener noreferrer" class="site-footer__link">
+              Instagram ({SOCIAL_LINKS.instagram.handle})
+            </a>
+          </li>
+          <li>
+            <a href={SOCIAL_LINKS.codepen.url} target="_blank" rel="noopener noreferrer" class="site-footer__link">
+              CodePen
+            </a>
+          </li>
+          <li>
+            <a href={rssUrl(locale)} class="site-footer__link">RSS Feed</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="site-footer__bottom">
+      <p class="t-caption">&copy; {currentYear} {t.footer.copyrightNote}</p>
+      <p class="t-caption">{t.footer.editorialNote}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: clamp(3.5rem, 6vw, 6rem) var(--space-10);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    padding-bottom: var(--space-10);
+  }
+
+  @media (min-width: 900px) {
+    .site-footer__top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      align-items: start;
+    }
+  }
+
+  .site-footer__eyebrow,
+  .site-footer__col-title {
+    color: var(--color-accent);
+  }
+
+  .site-footer__bio {
+    color: var(--color-text-secondary);
+    max-width: 44ch;
+  }
+
+  .site-footer__columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+    padding-block: var(--space-10);
+  }
+
+  @media (min-width: 900px) {
+    .site-footer__columns {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .site-footer__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .site-footer__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    transition: color var(--duration-micro) ease;
+  }
+
+  .site-footer__link:hover {
+    color: var(--color-text-primary);
+  }
+
+  .site-footer__bottom {
+    padding-top: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 900px) {
+    .site-footer__bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+</style>
