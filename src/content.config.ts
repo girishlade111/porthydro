@@ -15,8 +15,10 @@ export const BLOG_CATEGORIES = [
   'internationalization',
 ] as const;
 
+const makeEntryId = ({ entry }: { entry: string }) => entry.replace(/\.[^.]+$/, '');
+
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog', generateId: makeEntryId }),
   schema: ({ image }) =>
     z.object({
       title: z.string().min(4),
@@ -42,7 +44,7 @@ const blog = defineCollection({
 });
 
 const legal = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/legal', generateId: makeEntryId }),
   schema: z.object({
     title: z.string().min(2),
     description: z.string().min(10),
@@ -63,7 +65,7 @@ const legal = defineCollection({
 });
 
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/projects' }),
+  loader: glob({ pattern: '**/*.json', base: './src/content/projects', generateId: makeEntryId }),
   schema: z.object({
     id: z.string().min(2),
     slug: z.string().min(2),
@@ -76,6 +78,7 @@ const projects = defineCollection({
       'platform',
       'developer-tools',
       'documents',
+      'documentation',
       'measurement',
       'career',
       'image-utilities',
@@ -129,7 +132,7 @@ const projects = defineCollection({
 });
 
 const labs = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/labs' }),
+  loader: glob({ pattern: '**/*.json', base: './src/content/labs', generateId: makeEntryId }),
   schema: z.object({
     id: z.string().min(2),
     slug: z.string().min(2),
