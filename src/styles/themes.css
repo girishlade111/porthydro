@@ -1,0 +1,33 @@
+/* Explicit Light and Dark Theme Tokens (Applied on html[data-theme]) */
+html[data-theme='dark'] {
+  --color-background: var(--palette-obsidian);
+  --color-surface: var(--palette-obsidian-surface);
+  --color-surface-elevated: var(--palette-obsidian-elevated);
+  --color-surface-subtle: var(--palette-obsidian-secondary);
+  --color-text-primary: var(--palette-obsidian-text);
+  --color-text-secondary: var(--palette-obsidian-text-secondary);
+  --color-text-muted: var(--palette-obsidian-text-muted);
+  --color-border: var(--palette-obsidian-border);
+  --color-border-strong: #414d44;
+
+  --color-accent: var(--palette-gold);
+  --color-accent-hover: var(--palette-gold-bright);
+  --color-accent-text: var(--palette-obsidian);
+  --color-gold-accent: var(--palette-gold);
+  --color-focus: var(--palette-gold-bright);
+
+  --color-success: var(--palette-success-dark);
+  --color-warning: var(--palette-warn-dark);
+  --color-error: var(--palette-danger-dark);
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px rgba(0, 0, 0, 0.35);
+  --shadow-elevated: 0 6px 18px rgba(0, 0, 0, 0.35), 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}

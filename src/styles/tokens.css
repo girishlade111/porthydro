@@ -1,0 +1,147 @@
+/* Bespoke Design Tokens: Obsidian Black, Warm Ivory, Champagne Gold, Restrained Emerald */
+:root {
+  /* Core Surfaces & Palette (Primitives) */
+  --palette-obsidian: #0b0d0c;
+  --palette-obsidian-surface: #101310;
+  --palette-obsidian-elevated: #161a17;
+  --palette-obsidian-secondary: #202620;
+  --palette-obsidian-border: #2c342e;
+  --palette-obsidian-text: #f3f0e8;
+  --palette-obsidian-text-secondary: #a9aea5;
+  --palette-obsidian-text-muted: #7f877d;
+
+  --palette-ivory: #f5f2ea;
+  --palette-paper: #fcfaf5;
+  --palette-stone: #e8e5dc;
+  --palette-ink: #171b18;
+  --palette-ink-secondary: #4e564e;
+  --palette-ink-muted: #677067;
+  --palette-ivory-border: #d7dcd2;
+
+  --palette-gold: #c6a66b;
+  --palette-gold-deep: #91703c;
+  --palette-gold-bright: #d9be89;
+  --palette-forest: #163e32;
+  --palette-emerald: #34785e;
+  --palette-emerald-light: #77b69a;
+  --palette-emerald-deep: #0f2c23;
+
+  --palette-danger-light: #9e2a2b;
+  --palette-danger-dark: #e06c6e;
+  --palette-warn-light: #8a5a00;
+  --palette-warn-dark: #e2b04a;
+  --palette-success-light: #1e6247;
+  --palette-success-dark: #77b69a;
+
+  /* Default Semantic Tokens (Light Theme: Warm Ivory & Paper) */
+  --color-background: var(--palette-ivory);
+  --color-surface: var(--palette-paper);
+  --color-surface-elevated: #ffffff;
+  --color-surface-subtle: var(--palette-stone);
+  --color-text-primary: var(--palette-ink);
+  --color-text-secondary: var(--palette-ink-secondary);
+  --color-text-muted: var(--palette-ink-muted);
+  --color-border: var(--palette-ivory-border);
+  --color-border-strong: #b8c0b2;
+
+  --color-accent: var(--palette-forest);
+  --color-accent-hover: #0e2d24;
+  --color-accent-text: #fcfaf5;
+  --color-gold-accent: var(--palette-gold-deep);
+  --color-focus: var(--palette-forest);
+
+  --color-success: var(--palette-success-light);
+  --color-warning: var(--palette-warn-light);
+  --color-error: var(--palette-danger-light);
+
+  /* Contrast Section Overrides (For editorial dark/forest bands in any theme) */
+  --band-dark-bg: var(--palette-obsidian);
+  --band-dark-surface: var(--palette-obsidian-elevated);
+  --band-dark-surface-2: var(--palette-obsidian-secondary);
+  --band-dark-text: var(--palette-obsidian-text);
+  --band-dark-text-secondary: var(--palette-obsidian-text-secondary);
+  --band-dark-border: var(--palette-obsidian-border);
+  --band-dark-accent: var(--palette-gold);
+
+  --band-forest-bg: var(--palette-forest);
+  --band-forest-surface: #1d4c3e;
+  --band-forest-text: #f3f0e8;
+  --band-forest-text-secondary: #cde0d8;
+  --band-forest-border: #2c5e4e;
+
+  --band-ivory-bg: var(--palette-ivory);
+  --band-ivory-surface: var(--palette-paper);
+  --band-ivory-text: var(--palette-ink);
+  --band-ivory-text-secondary: var(--palette-ink-secondary);
+  --band-ivory-border: var(--palette-ivory-border);
+
+  /* Typography Families */
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid Typographic Scale */
+  --text-display-xl: clamp(2.75rem, 6.2vw, 7.25rem);
+  --text-display-l: clamp(2.25rem, 4.6vw, 5.25rem);
+  --text-display-m: clamp(1.85rem, 3.4vw, 3.75rem);
+  --text-h1: clamp(2.125rem, 4.5vw, 4.75rem);
+  --text-h2: clamp(1.75rem, 3.2vw, 3.25rem);
+  --text-h3: clamp(1.375rem, 2.2vw, 2.125rem);
+  --text-h4: clamp(1.125rem, 1.5vw, 1.5rem);
+  --text-body-lg: clamp(1.125rem, 1.35vw, 1.375rem);
+  --text-body: clamp(1rem, 1.05vw, 1.125rem);
+  --text-body-sm: 0.9375rem;
+  --text-caption: 0.875rem;
+  --text-eyebrow: 0.75rem;
+  --text-mono: 0.8125rem;
+
+  /* Line Heights */
+  --leading-display: 1.02;
+  --leading-heading: 1.14;
+  --leading-subhead: 1.32;
+  --leading-body: 1.68;
+  --leading-tight: 1.4;
+
+  /* Spacing System */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-30: 7.5rem;   /* 120px */
+  --space-40: 10rem;    /* 160px */
+
+  --section-py: clamp(4.5rem, 8vw, 9rem);
+  --section-py-compact: clamp(3rem, 5vw, 5.5rem);
+
+  /* Layout & Grid */
+  --container-max: 1480px;
+  --container-narrow: 960px;
+  --measure-prose: 68ch;
+  --measure-display: 20ch;
+  --gutter: clamp(1rem, 2.5vw, 2rem);
+  --header-height: 4.75rem;
+
+  /* Radii (Restrained) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-frame: 16px;
+
+  /* Borders & Elevation */
+  --border-hairline: 1px solid var(--color-border);
+  --shadow-subtle: 0 1px 2px rgba(11, 13, 12, 0.04), 0 8px 24px rgba(11, 13, 12, 0.06);
+  --shadow-elevated: 0 4px 12px rgba(11, 13, 12, 0.08), 0 20px 44px rgba(11, 13, 12, 0.12);
+
+  /* Motion Timing */
+  --duration-micro: 180ms;
+  --duration-standard: 320ms;
+  --duration-reveal: 650ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
