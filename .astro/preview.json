@@ -1,14 +1,14 @@
 {
-	"pid": 11496,
-	"port": 49009,
-	"url": "http://127.0.0.1:49009",
+	"pid": 22624,
+	"port": 2131,
+	"url": "http://127.0.0.1:2131",
 	"urls": {
 		"local": [
-			"http://127.0.0.1:49009/"
+			"http://127.0.0.1:2131/"
 		],
 		"network": [],
 		"networkInterfaceNames": []
 	},
 	"background": false,
-	"startedAt": "2026-11-28T08:35:54.827Z"
+	"startedAt": "2026-11-28T08:37:23.815Z"
 }
