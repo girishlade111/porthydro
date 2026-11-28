@@ -1,0 +1,161 @@
+/* Locale-Aware Typography & Editorial Typographic Scale */
+:root:lang(ja) {
+  --font-sans: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif;
+  --font-serif: 'Noto Sans JP', 'Yu Mincho', serif;
+  --leading-display: 1.18;
+  --leading-heading: 1.28;
+  --leading-body: 1.82;
+}
+
+:root:lang(zh-CN),
+:root:lang(zh) {
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-serif: 'Noto Sans SC', 'Songti SC', serif;
+  --leading-display: 1.18;
+  --leading-heading: 1.28;
+  --leading-body: 1.82;
+}
+
+:root:lang(ko) {
+  --font-sans: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-serif: 'Noto Sans KR', 'Batang', serif;
+  --leading-display: 1.16;
+  --leading-heading: 1.26;
+  --leading-body: 1.78;
+}
+
+:root:lang(ru) {
+  --font-sans: 'Noto Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Noto Sans', Georgia, serif;
+}
+
+.t-display-xl {
+  font-size: var(--text-display-xl);
+  line-height: var(--leading-display);
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+.t-display-l {
+  font-size: var(--text-display-l);
+  line-height: var(--leading-display);
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+.t-display-m {
+  font-size: var(--text-display-m);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.t-h1 {
+  font-size: var(--text-h1);
+  line-height: var(--leading-display);
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+.t-h2 {
+  font-size: var(--text-h2);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.t-h3 {
+  font-size: var(--text-h3);
+  line-height: var(--leading-subhead);
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+
+.t-h4 {
+  font-size: var(--text-h4);
+  line-height: var(--leading-subhead);
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.t-serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.t-body-lg {
+  font-size: var(--text-body-lg);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.t-body {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.t-body-sm {
+  font-size: var(--text-body-sm);
+  line-height: 1.6;
+}
+
+.t-caption {
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.t-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  line-height: 1.5;
+}
+
+/* CJK / Cyrillic typography adjustments: never apply wide tracking or forced uppercase */
+:lang(ja) .t-display-xl,
+:lang(ja) .t-display-l,
+:lang(ja) .t-h1,
+:lang(ja) .t-h2,
+:lang(zh-CN) .t-display-xl,
+:lang(zh-CN) .t-display-l,
+:lang(zh-CN) .t-h1,
+:lang(zh-CN) .t-h2,
+:lang(ko) .t-display-xl,
+:lang(ko) .t-display-l,
+:lang(ko) .t-h1,
+:lang(ko) .t-h2 {
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:lang(ja) .t-eyebrow,
+:lang(zh-CN) .t-eyebrow,
+:lang(ko) .t-eyebrow {
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+:lang(ja) .t-serif-italic,
+:lang(zh-CN) .t-serif-italic,
+:lang(ko) .t-serif-italic {
+  font-style: normal;
+  font-weight: 600;
+}
+
+:lang(ru) .t-eyebrow,
+:lang(fr) .t-eyebrow,
+:lang(pt-BR) .t-eyebrow {
+  letter-spacing: 0.08em;
+}

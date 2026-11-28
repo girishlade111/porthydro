@@ -1,0 +1,154 @@
+/* Editorial 12 / 8 / 4 Column Grid & Layout Primitives */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.125rem, 3.5vw, 3.5rem);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.container--prose {
+  max-width: 78ch;
+}
+
+.section {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+.section--compact {
+  padding-block: var(--section-py-compact);
+}
+
+/* Band Contrast Treatments for Editorial Rhythm */
+.band--dark {
+  background-color: var(--band-dark-bg);
+  color: var(--band-dark-text);
+  --color-background: var(--band-dark-bg);
+  --color-surface: var(--band-dark-surface);
+  --color-surface-elevated: var(--band-dark-surface-2);
+  --color-surface-subtle: var(--band-dark-surface-2);
+  --color-text-primary: var(--band-dark-text);
+  --color-text-secondary: var(--band-dark-text-secondary);
+  --color-text-muted: #8a9187;
+  --color-border: var(--band-dark-border);
+  --color-border-strong: #414d44;
+  --color-accent: var(--band-dark-accent);
+  --color-accent-hover: var(--palette-gold-bright);
+  --color-accent-text: var(--palette-obsidian);
+  --color-focus: var(--palette-gold-bright);
+}
+
+.band--forest {
+  background-color: var(--band-forest-bg);
+  color: var(--band-forest-text);
+  --color-background: var(--band-forest-bg);
+  --color-surface: var(--band-forest-surface);
+  --color-surface-elevated: #235949;
+  --color-surface-subtle: #123329;
+  --color-text-primary: var(--band-forest-text);
+  --color-text-secondary: var(--band-forest-text-secondary);
+  --color-text-muted: #a6c4b8;
+  --color-border: var(--band-forest-border);
+  --color-border-strong: #437c69;
+  --color-accent: var(--palette-gold);
+  --color-accent-hover: var(--palette-gold-bright);
+  --color-accent-text: var(--palette-obsidian);
+  --color-focus: var(--palette-gold-bright);
+}
+
+.band--ivory {
+  background-color: var(--band-ivory-bg);
+  color: var(--band-ivory-text);
+  --color-background: var(--band-ivory-bg);
+  --color-surface: var(--band-ivory-surface);
+  --color-surface-elevated: #ffffff;
+  --color-surface-subtle: var(--palette-stone);
+  --color-text-primary: var(--band-ivory-text);
+  --color-text-secondary: var(--band-ivory-text-secondary);
+  --color-text-muted: var(--palette-ink-muted);
+  --color-border: var(--band-ivory-border);
+  --color-border-strong: #b8c0b2;
+  --color-accent: var(--palette-forest);
+  --color-accent-hover: #0e2d24;
+  --color-accent-text: #fcfaf5;
+  --color-focus: var(--palette-forest);
+}
+
+/* Mobile-first 4 -> 8 -> 12 Column Grid */
+.grid-editorial {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.split-asymmetric {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .grid-editorial {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-editorial {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .split-asymmetric {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-12);
+  }
+
+  .split-asymmetric--reverse {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+.stack-sm > * + * {
+  margin-top: var(--space-3);
+}
+
+.stack-md > * + * {
+  margin-top: var(--space-6);
+}
+
+.stack-lg > * + * {
+  margin-top: var(--space-10);
+}
+
+.stack-xl > * + * {
+  margin-top: var(--space-16);
+}
