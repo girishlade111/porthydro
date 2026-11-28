@@ -1,0 +1,16 @@
+{
+  "id": "notes-document-intelligence",
+  "slug": "notes-document-intelligence",
+  "locale": "en",
+  "order": 7,
+  "title": "Notes & Document Intelligence",
+  "subtitle": "Citation-Aware Retrieval Exploration",
+  "statusKey": "research",
+  "statusLabel": "Research",
+  "summary": "Explorations around organizing, searching, and summarizing personal notes and technical documents with clear boundaries between source facts and generated summaries.",
+  "focusArea": "Source fidelity, citation traceability, and privacy-conscious document indexing.",
+  "technicalChallenge": "Preventing model hallucinations from blending invisibly with extracted facts from user documents.",
+  "nonGoalsOrBoundaries": "Exploratory research notes; not a released knowledge-base product.",
+  "relatedTechnologies": ["Markdown", "Local Indexing", "Citation Grounding", "TypeScript"],
+  "repositoryLinks": []
+}

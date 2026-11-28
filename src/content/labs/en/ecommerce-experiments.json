@@ -1,0 +1,16 @@
+{
+  "id": "ecommerce-experiments",
+  "slug": "ecommerce-experiments",
+  "locale": "en",
+  "order": 4,
+  "title": "E-Commerce Application Experiments",
+  "subtitle": "Full-Stack Commerce Architecture",
+  "statusKey": "prototype",
+  "statusLabel": "Prototype",
+  "summary": "Full-stack commerce prototypes exploring product catalogs, faceted filters, wishlists, shopping carts, order lifecycles, payment workflows, and admin dashboards.",
+  "focusArea": "Connecting clean storefront UX with structured relational inventory, cart state, and order validation.",
+  "technicalChallenge": "Maintaining consistent inventory/order state, secure checkout boundaries, and responsive catalog filtering.",
+  "nonGoalsOrBoundaries": "Prototype engineering work; production commercial readiness and live payment compliance are not claimed.",
+  "relatedTechnologies": ["Next.js", "React", "TypeScript", "Supabase", "Relational Modeling"],
+  "repositoryLinks": []
+}

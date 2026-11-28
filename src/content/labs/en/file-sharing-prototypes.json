@@ -1,0 +1,25 @@
+{
+  "id": "file-sharing-prototypes",
+  "slug": "file-sharing-prototypes",
+  "locale": "en",
+  "order": 8,
+  "title": "File-Sharing & Storage Prototypes",
+  "subtitle": "Supabase Upload & Link-Sharing Demos",
+  "statusKey": "prototype",
+  "statusLabel": "Prototype",
+  "summary": "Repository-backed experiments exploring file upload dashboards, access rules, expiring share links, and storage data modeling.",
+  "focusArea": "Understanding authentication boundaries, signed URLs, and link expiration mechanics.",
+  "technicalChallenge": "Securing object access policies and preventing unauthorized enumeration of shared links.",
+  "nonGoalsOrBoundaries": "Demo repositories only; kept strictly distinct from unverified production claims at drive.ladestack.in.",
+  "relatedTechnologies": ["Supabase", "TypeScript", "Storage Policies", "Expiring Links"],
+  "repositoryLinks": [
+    {
+      "label": "File-Sharing Webapp Demo",
+      "url": "https://github.com/girishlade111/File-Sharing-Webapp-Demo"
+    },
+    {
+      "label": "Secure File Share Link",
+      "url": "https://github.com/girishlade111/secure-file-share-link"
+    }
+  ]
+}

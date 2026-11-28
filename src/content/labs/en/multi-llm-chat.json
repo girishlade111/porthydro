@@ -1,0 +1,16 @@
+{
+  "id": "multi-llm-chat",
+  "slug": "multi-llm-chat",
+  "locale": "en",
+  "order": 5,
+  "title": "Multi-LLM Chat & AI Agent Experiments",
+  "subtitle": "Provider-Agnostic AI Interfaces",
+  "statusKey": "prototype",
+  "statusLabel": "Prototype / Research",
+  "summary": "Experimental interfaces and architecture studies for switching across AI model providers (such as Gemini and OpenRouter) with BYOK settings, tool calling, and failure handling.",
+  "focusArea": "Keeping users in control of model selection, prompts, cost visibility, and provider API keys.",
+  "technicalChallenge": "Normalizing streaming responses, tool-call schemas, rate-limit errors, and token budgets across heterogeneous model providers.",
+  "nonGoalsOrBoundaries": "Research and prototype stage; third-party model APIs always involve external network calls rather than offline execution.",
+  "relatedTechnologies": ["TypeScript", "Gemini API", "OpenRouter", "BYOK", "Tool Calling"],
+  "repositoryLinks": []
+}

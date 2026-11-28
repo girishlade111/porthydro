@@ -1,0 +1,16 @@
+{
+  "id": "api-testing-docs",
+  "slug": "api-testing-docs",
+  "locale": "en",
+  "order": 6,
+  "title": "API Testing & Documentation Tools",
+  "subtitle": "HTTP Workflow Concept",
+  "statusKey": "concept",
+  "statusLabel": "Concept",
+  "summary": "Product ideas aimed at simplifying HTTP request composition, request collections, response inspection, and readable technical API documentation.",
+  "focusArea": "Bridging interactive request debugging with clean, shareable API reference outputs.",
+  "technicalChallenge": "Browser CORS restrictions when inspecting arbitrary third-party HTTP endpoints without a local proxy.",
+  "nonGoalsOrBoundaries": "Concept stage only; no live HTTP test runner or automated AI test generation is claimed as shipped.",
+  "relatedTechnologies": ["REST / HTTP", "OpenAPI", "TypeScript", "Markdown Export"],
+  "repositoryLinks": []
+}

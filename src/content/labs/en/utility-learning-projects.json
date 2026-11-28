@@ -1,0 +1,16 @@
+{
+  "id": "utility-learning-projects",
+  "slug": "utility-learning-projects",
+  "locale": "en",
+  "order": 9,
+  "title": "Selected Learning & Utility Explorations",
+  "subtitle": "Experiments & Cross-Platform Studies",
+  "statusKey": "research",
+  "statusLabel": "Research / Learning",
+  "summary": "Focused prototypes and learning exercises spanning spreadsheet-backed directories, world-radio streaming, expense tracking, documentation utilities, and Android file-management studies.",
+  "focusArea": "Hands-on exploration of unfamiliar APIs, data models, and cross-platform packaging.",
+  "technicalChallenge": "Evaluating trade-offs across web and mobile toolchains while keeping scope manageable.",
+  "nonGoalsOrBoundaries": "Learning and utility explorations; not presented as finished or actively maintained production products.",
+  "relatedTechnologies": ["TypeScript", "Capacitor / Android", "REST APIs", "Web Audio"],
+  "repositoryLinks": []
+}
