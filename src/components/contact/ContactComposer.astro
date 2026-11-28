@@ -1,0 +1,122 @@
+---
+import { SITE_CONFIG } from '../../config/site';
+import type { SiteTranslations } from '../../i18n/translations/types';
+import Icon from '../common/Icon.astro';
+
+export interface Props {
+  t: SiteTranslations['contact'];
+}
+
+const { t } = Astro.props;
+---
+
+<form class="composer surface-card stack-md" data-contact-composer novalidate>
+  <div class="stack-sm">
+    <h2 class="t-h3">{t.composerHeading}</h2>
+    <div class="notice-box">
+      <Icon name="info" size={18} class="notice-box__icon" />
+      <p class="t-body-sm">{t.composerDisclaimer}</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field">
+      <label for="contact-name" class="t-body-sm field__label">{t.nameField}</label>
+      <input id="contact-name" name="name" type="text" class="field__input" autocomplete="name" />
+    </div>
+    <div class="field">
+      <label for="contact-topic" class="t-body-sm field__label">{t.topicField}</label>
+      <input
+        id="contact-topic"
+        name="topic"
+        type="text"
+        class="field__input"
+        list="contact-topic-suggestions"
+        value={t.topics[0] || ''}
+      />
+      <datalist id="contact-topic-suggestions">
+        {t.topics.map((topic) => <option value={topic} />)}
+      </datalist>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="contact-subject" class="t-body-sm field__label">{t.subjectField} *</label>
+    <input id="contact-subject" name="subject" type="text" required class="field__input" />
+  </div>
+
+  <div class="field">
+    <label for="contact-message" class="t-body-sm field__label">{t.messageField} *</label>
+    <textarea id="contact-message" name="message" rows={5} required class="field__input field__textarea"></textarea>
+  </div>
+
+  <p class="t-body-sm field__error" data-composer-error hidden role="alert">
+    {t.composerValidationError}
+  </p>
+
+  <div class="flex flex-wrap items-center gap-4">
+    <button type="submit" class="btn btn--primary">
+      <Icon name="mail" size={16} />
+      <span>{t.openEmailClient}</span>
+    </button>
+    <a href={`mailto:${SITE_CONFIG.email}`} class="text-link">{SITE_CONFIG.email}</a>
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-composer]');
+  if (form) {
+    const errorEl = form.querySelector<HTMLElement>('[data-composer-error]');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const topic = String(data.get('topic') || '').trim();
+      const subject = String(data.get('subject') || '').trim();
+      const message = String(data.get('message') || '').trim();
+
+      if (!subject || !message) {
+        if (errorEl) errorEl.hidden = false;
+        return;
+      }
+      if (errorEl) errorEl.hidden = true;
+
+      const fullSubject = topic ? `[${topic}] ${subject}` : subject;
+      const bodyLines = [name ? `From: ${name}` : '', '', message].filter((line, idx) => idx > 0 || line);
+      const mailto = `mailto:admin@ladestack.in?subject=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+      window.location.href = mailto;
+    });
+  }
+</script>
+
+<style>
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .field__label {
+    font-weight: 600;
+  }
+
+  .field__input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.65rem 0.875rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  .field__textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+
+  .field__error {
+    color: var(--color-error);
+    font-weight: 600;
+  }
+</style>
