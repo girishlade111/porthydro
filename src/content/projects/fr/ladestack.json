@@ -1,0 +1,63 @@
+{
+  "id": "ladestack",
+  "slug": "ladestack",
+  "locale": "fr",
+  "order": 1,
+  "featured": false,
+  "name": "LadeStack",
+  "tagline": "Plateforme centrale d'une marque logicielle indépendante et répertoire d'outils navigateur.",
+  "categoryKey": "platform",
+  "categoryLabel": "Plateforme de Marque / Écosystème",
+  "role": "Fondateur, direction produit, design, développement et maintenance",
+  "statusKey": "indexed-unverified",
+  "statusLabel": "Site Public Indexé",
+  "verificationNote": "Les routes principales (/apps, /about, /docs, /faq) ont été indexées lors de l'étude source ; les chiffres promotionnels et la disponibilité continue ne sont pas audités.",
+  "url": "https://ladestack.in/",
+  "summary": "Maison mère de l'écosystème indépendant LadeStack, regroupant utilitaires orientés navigateur, documentation technique, FAQ et articles.",
+  "problem": "Les petits outils web utiles sont souvent dispersés sur des sites sans lien entre eux, encombrés de publicités ou bloqués par des inscriptions forcées.",
+  "audience": "Étudiants, développeurs indépendants, designers, candidats à l'emploi et utilisateurs quotidiens cherchant des outils web sobres.",
+  "overview": "LadeStack est le point d'ancrage de l'écosystème d'outils créé par Girish Lade. Il présente la mission de la marque, classe les applications spécialisées et oriente vers les guides et canaux de contact.",
+  "useCases": [
+    {
+      "title": "Trouver le Bon Outil pour une Tâche Précise",
+      "description": "Un étudiant ou développeur souhaitant éditer du code, traiter un PDF, compresser une image ou préparer un CV consulte un catalogue unique au lieu de chercher sur de multiples sites.",
+      "proposed": false
+    },
+    {
+      "title": "Comprendre le Fonctionnement des Outils Navigateur",
+      "description": "Les visiteurs curieux explorent la documentation expliquant l'exécution côté client, la persistance locale et les contraintes réelles des navigateurs.",
+      "proposed": false
+    },
+    {
+      "title": "Découvrir un Créateur Produit et Collaborer",
+      "description": "Collaborateurs potentiels et contributeurs open-source comprennent la philosophie de LadeStack, inspectent les dépôts GitHub et trouvent le contact officiel.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Catalogue central reliant les applications web autonomes LadeStack",
+    "Pages statiques multilingues sous Astro avec navigation structurée",
+    "Documentation produit, guides FAQ et pages juridiques"
+  ],
+  "architectureNotes": "Architecture Astro orientée statique privilégiant HTML sémantique, routage localisé, métadonnées canonical/hreflang et sitemaps XML.",
+  "architectureLayers": [
+    { "layer": "Présentation", "detail": "Composants Astro, mises en page éditoriales responsives, HTML5 sémantique" },
+    { "layer": "Contenu & i18n", "detail": "Routes statiques localisées, entrées du catalogue et documentation" },
+    { "layer": "Indexation", "detail": "Liens canoniques, balises hreflang, sitemaps et données structurées" }
+  ],
+  "techStack": ["Astro", "TypeScript", "Static HTML", "Technical SEO", "Multilingual Routing"],
+  "designConsiderations": "Maintient une identité cohérente tout en orientant directement vers l'interface dédiée de chaque outil.",
+  "privacyConsiderations": "Le répertoire lui-même ne sert que des pages informatives statiques ; chaque outil lié suit son propre modèle documenté.",
+  "knownLimitations": [
+    "Certains chiffres marketing historiques des pages publiques ne sont pas vérifiés et sont écartés ici.",
+    "La stratégie multilingue du site principal n'implique pas que chaque application autonome soit traduite dans toutes les langues."
+  ],
+  "futureDirections": [
+    "Renforcer la cohérence documentaire entre outils et la transparence des statuts",
+    "Vérifier régulièrement les déploiements individuels et les liens de dépôts"
+  ],
+  "coverLabel": "LS-01 / PLATFORM",
+  "coverMeta": "ladestack.in · Astro SSG",
+  "accentPalette": "forest",
+  "relatedSlugs": ["gb-coder", "md2pdf", "ls-pdf"]
+}

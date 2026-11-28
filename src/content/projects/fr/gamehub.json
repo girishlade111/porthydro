@@ -1,0 +1,62 @@
+{
+  "id": "gamehub",
+  "slug": "gamehub",
+  "locale": "fr",
+  "order": 8,
+  "featured": false,
+  "name": "GameHub",
+  "tagline": "Portail de jeux instantanés dans le navigateur documentant un catalogue de 33 mini-jeux.",
+  "categoryKey": "interactive",
+  "categoryLabel": "Expériences Web Interactives",
+  "role": "Constructeur et développeur du projet",
+  "statusKey": "repo-documented",
+  "statusLabel": "Documenté dans le Dépôt",
+  "verificationNote": "Le dépôt games-ladestack documente 33 jeux navigateur et une architecture Next.js 15 ; la jouabilité de chaque titre sur l'URL publique n'a pas été testée bout en bout.",
+  "url": "https://games-ladestack.vercel.app/",
+  "repositoryUrl": "https://github.com/girishlade111/games-ladestack",
+  "summary": "Portail de jeu immédiat construit avec Next.js, React et TypeScript, organisant 33 petits jeux d'arcade, réflexion, action, stratégie, mots et cartes via chargement paresseux.",
+  "problem": "Les portails de jeux navigateur occasionnels sont souvent encombrés de fenêtres intrusives, de téléchargements lourds ou de contrôles disparates.",
+  "audience": "Joueurs occasionnels faisant une courte pause et développeurs frontend étudiant des catalogues interactifs modulaires.",
+  "overview": "GameHub explore l'ingénierie d'interfaces interactives et la gestion d'état hors des utilitaires classiques, grâce au découpage dynamique du code et aux boucles HTML5 Canvas.",
+  "useCases": [
+    {
+      "title": "Jouer à de Courtes Sessions dans le Navigateur",
+      "description": "Lancez des classiques comme Snake, Tetris ou 2048 directement dans le navigateur sans installer d'application.",
+      "proposed": false
+    },
+    {
+      "title": "Jeux de Logique, Mémoire et Réflexes pour Se Détendre",
+      "description": "Alternez entre casse-têtes, jeux de lettres et stratégie pour une pause légère (strictement présenté comme divertissement, non comme entraînement cognitif scientifique).",
+      "proposed": false
+    },
+    {
+      "title": "Référence d'Architecture Web Interactive",
+      "description": "Examinez comment 33 mini-applications s'organisent derrière des imports dynamiques, des boucles Canvas et des filtres de catalogue.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Catalogue de 33 jeux documenté sur six catégories dans le dépôt",
+    "Découpage dynamique de code pour charger chaque jeu à la demande",
+    "Boucles de jeu HTML5 Canvas et requestAnimationFrame"
+  ],
+  "architectureNotes": "Réalisé avec Next.js 15, React 19, TypeScript, Tailwind CSS et shadcn/ui avec import dynamique par route de jeu.",
+  "architectureLayers": [
+    { "layer": "Enveloppe Catalogue", "detail": "Next.js 15 App Router, navigation par catégorie, UI responsive" },
+    { "layer": "Runtime de Jeu", "detail": "Mini-applications React/Canvas chargées à la demande" }
+  ],
+  "techStack": ["Next.js 15", "React 19", "TypeScript", "HTML5 Canvas", "Dynamic Code Splitting"],
+  "designConsiderations": "Équilibre un répertoire clair de découverte avec des fenêtres de jeu épurées.",
+  "privacyConsiderations": "Catalogue client/statique sans pistage social revendiqué ni compte obligatoire.",
+  "knownLimitations": [
+    "Les 33 jeux sont documentés dans le dépôt source ; la disponibilité effective sur l'URL publique n'a pas été testée pour chacun.",
+    "Ne se présente pas comme un entraînement cognitif validé scientifiquement."
+  ],
+  "futureDirections": [
+    "Auditer la parité des routes en direct et les contrôles clavier/mobiles sur chaque titre"
+  ],
+  "coverLabel": "LS-08 / INTERACTIVE",
+  "coverMeta": "games-ladestack · 33 Jeux Documentés",
+  "accentPalette": "gold",
+  "relatedSlugs": ["gb-coder", "ladestack", "bharat-land-converter"]
+}

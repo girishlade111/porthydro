@@ -1,0 +1,66 @@
+{
+  "id": "ls-pdf",
+  "slug": "ls-pdf",
+  "locale": "pt",
+  "order": 3,
+  "featured": true,
+  "name": "LS PDF",
+  "tagline": "Conjunto de utilitários PDF no navegador projetado para reduzir envios desnecessários a servidores.",
+  "categoryKey": "documents",
+  "categoryLabel": "Produtividade Documental / PDF",
+  "role": "Criador e mantenedor do produto",
+  "statusKey": "repo-documented",
+  "statusLabel": "Documentado no Repositório",
+  "verificationNote": "Documentado via README do repositório LS-PDF e guias da LadeStack; disponibilidade ao vivo não confirmada independentemente. Recursos de senha/criptografia passaram por remediação de segurança separada.",
+  "url": "https://pdf.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/LS-PDF",
+  "summary": "Suíte PDF voltada ao navegador com 17 funções documentadas: unir, dividir, comprimir, girar, reordenar páginas, converter imagens, extrair texto e tentar reparar arquivos.",
+  "problem": "Operações simples do dia a dia como juntar ou girar páginas frequentemente exigem enviar contratos e documentos pessoais para servidores desconhecidos.",
+  "audience": "Estudantes, freelancers, profissionais de escritório e usuários atentos à privacidade documental.",
+  "overview": "O LS PDF utiliza bibliotecas front-end e Web Workers para processar PDFs localmente no navegador; o repositório também documenta empacotamento Android via Capacitor.",
+  "useCases": [
+    {
+      "title": "Organizar PDFs do Cotidiano",
+      "description": "Una vários arquivos em um só PDF, remova páginas sobressalentes, reordene seções, adicione numeração ou gire folhas digitalizadas.",
+      "proposed": false
+    },
+    {
+      "title": "Preparar Documentos para Envio e Arquivo",
+      "description": "Reduza o tamanho de PDFs para caber em anexos, converta fotos em PDF ou extraia imagens e texto quando suportado pelo arquivo.",
+      "proposed": false
+    },
+    {
+      "title": "Lidar com Rascunhos Sensíveis Localmente",
+      "description": "Execute manipulações comuns na memória do navegador em vez de subir arquivos para sites externos. Processamento local reduz exposição, mas não equivale a auditoria criptográfica.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "17 ferramentas PDF documentadas entre união, divisão, compressão, rotação e reordenação",
+    "Conversão imagem-PDF e PDF-imagem além de extração de texto e figuras",
+    "Marcas d'água, metadados e tentativas de reparo de PDFs danificados",
+    "Suporte PWA e integração Android via Capacitor no repositório"
+  ],
+  "architectureNotes": "Aplicação React e TypeScript no cliente delegando manipulação binária pesada ao PDF.js, pdf-lib, JSZip e Web Workers.",
+  "architectureLayers": [
+    { "layer": "Interface", "detail": "React, TypeScript, Vite, Tailwind CSS" },
+    { "layer": "Motor Documental", "detail": "PDF.js, pdf-lib e JSZip em memória do navegador e Web Workers" },
+    { "layer": "Armazenamento e Empacotamento", "detail": "Persistência IndexedDB, PWA e integração Android Capacitor" }
+  ],
+  "techStack": ["React", "TypeScript", "Vite", "PDF.js", "pdf-lib", "JSZip", "Web Workers", "IndexedDB"],
+  "designConsiderations": "Fluxos diretos focados em uma tarefa por vez com download imediato.",
+  "privacyConsiderations": "Arquitetado para processamento no cliente; entretanto, execução local não substitui auditoria de segurança independente, e rotinas de senha/criptografia exigem verificação própria.",
+  "knownLimitations": [
+    "Funcionamento ao vivo do domínio não foi confirmado independentemente durante a pesquisa.",
+    "Fluxos de senha/criptografia passaram por remediação separada e não devem ser anunciados como auditados criptograficamente.",
+    "A qualidade de OCR e reparo depende muito da estrutura do PDF de origem."
+  ],
+  "futureDirections": [
+    "Concluir verificação independente das operações de senha e proteção",
+    "Confirmar paridade entre a versão web ao vivo e a compilação Capacitor"
+  ],
+  "coverLabel": "LS-03 / PDF TOOLKIT",
+  "coverMeta": "pdf.ladestack.in · PDF.js + pdf-lib",
+  "accentPalette": "slate",
+  "relatedSlugs": ["md2pdf", "ls-image-compressor", "gb-coder"]
+}

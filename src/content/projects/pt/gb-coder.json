@@ -1,0 +1,66 @@
+{
+  "id": "gb-coder",
+  "slug": "gb-coder",
+  "locale": "pt",
+  "order": 2,
+  "featured": true,
+  "name": "GB Coder",
+  "tagline": "IDE no navegador baseada em Monaco para prototipação estática e fluxos compatíveis com WebContainer.",
+  "categoryKey": "developer-tools",
+  "categoryLabel": "Ferramentas Dev / IDE no Navegador",
+  "role": "Fundador e criador do produto",
+  "statusKey": "landing-readable",
+  "statusLabel": "Landing Lida / Repo Documentado",
+  "verificationNote": "Página inicial pública e repositório GB-CODER-PUBLIC-ALPHA inspecionados; execução completa de WebContainer não foi testada manualmente em todos os navegadores.",
+  "url": "https://code.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/GB-CODER-PUBLIC-ALPHA",
+  "summary": "Estúdio de desenvolvimento no navegador unindo Monaco Editor, pré-visualização estática de HTML/CSS/JS, fluxo WebContainer em navegadores compatíveis e persistência local em IndexedDB.",
+  "problem": "Abrir um editor local, instalar dependências e configurar servidor de desenvolvimento gera atrito excessivo quando alguém quer apenas testar uma interface ou exercício.",
+  "audience": "Desenvolvedores frontend, estudantes de programação web, designers de UI testando componentes e educadores.",
+  "overview": "O GB Coder reduz a distância entre abrir o navegador e escrever código. Oferece edição estática leve para HTML, CSS e JavaScript junto a um ambiente WebContainer para fluxos Node.js em navegadores suportados.",
+  "useCases": [
+    {
+      "title": "Prototipar Interfaces Sem Configuração Local",
+      "description": "Esboce componentes HTML, CSS e JavaScript, veja a pré-visualização imediata e refine estilos sem iniciar um servidor local.",
+      "proposed": false
+    },
+    {
+      "title": "Experimentar Projetos de Frameworks em Navegadores Suportados",
+      "description": "Use o ambiente WebContainer em navegadores compatíveis para testar estruturas Node.js e scripts de pacotes, respeitando os limites de isolamento do navegador.",
+      "proposed": false
+    },
+    {
+      "title": "Manter e Exportar Projetos Portáteis de Estudo",
+      "description": "Salve exercícios no armazenamento local do navegador e exporte um arquivo ZIP para continuar em uma IDE local ou repositório Git. Recomenda-se exportar regularmente, pois limpar dados do site apaga os espaços locais.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Edição de código com Monaco Editor, destaque de sintaxe e diagnósticos",
+    "Pré-visualização isolada em tempo real para HTML/CSS/JavaScript",
+    "Modo de execução Node.js via WebContainer em navegadores compatíveis",
+    "Persistência de workspace no IndexedDB e exportação ZIP"
+  ],
+  "architectureNotes": "Combina Monaco Editor na interface com iframes isolados para código estático, WebContainers para runtimes Node.js compatíveis e IndexedDB para estado local.",
+  "architectureLayers": [
+    { "layer": "Núcleo de Edição", "detail": "Monaco Editor com autocompletar, sintaxe e árvore de arquivos" },
+    { "layer": "Execução", "detail": "Iframe isolado (estático) e WebContainers (Node.js em navegadores suportados)" },
+    { "layer": "Persistência e Exportação", "detail": "IndexedDB no navegador e pacotes ZIP para download" }
+  ],
+  "techStack": ["Monaco Editor", "TypeScript", "WebContainers", "IndexedDB", "Sandboxed Iframes", "ZIP Export"],
+  "designConsiderations": "Prioriza ergonomia familiar de IDE sem exigir conta em nuvem para codificação básica.",
+  "privacyConsiderations": "Os projetos são salvos localmente no navegador por padrão; não exige login inicial, embora a limpeza de dados do navegador remova os workspaces locais.",
+  "knownLimitations": [
+    "O suporte ao WebContainer depende do navegador, cabeçalhos de isolamento cross-origin e limites de memória.",
+    "Não se garante compatibilidade universal com qualquer framework desktop ou binário nativo.",
+    "GitHub OAuth, colaboração em equipe e sincronização em nuvem são ideias futuras, não recursos lançados verificados."
+  ],
+  "futureDirections": [
+    "Avaliar fluxos verificados de exportação para GitHub e assistência opcional por IA",
+    "Aprimorar avisos de fallback quando cabeçalhos de isolamento não estiverem disponíveis"
+  ],
+  "coverLabel": "LS-02 / BROWSER IDE",
+  "coverMeta": "code.ladestack.in · Monaco + WebContainers",
+  "accentPalette": "obsidian",
+  "relatedSlugs": ["md2pdf", "ladestack", "ls-pdf"]
+}

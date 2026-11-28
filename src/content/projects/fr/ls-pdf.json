@@ -1,0 +1,66 @@
+{
+  "id": "ls-pdf",
+  "slug": "ls-pdf",
+  "locale": "fr",
+  "order": 3,
+  "featured": true,
+  "name": "LS PDF",
+  "tagline": "Suite d'utilitaires PDF navigateur conçue pour éviter les envois inutiles vers des serveurs.",
+  "categoryKey": "documents",
+  "categoryLabel": "Productivité Documentaire / PDF",
+  "role": "Créateur et mainteneur du produit",
+  "statusKey": "repo-documented",
+  "statusLabel": "Documenté dans le Dépôt",
+  "verificationNote": "Documenté via le README du dépôt LS-PDF et les guides LadeStack ; la disponibilité en ligne n'a pas été confirmée indépendamment. Les fonctions de mot de passe/chiffrement font l'objet d'une remédiation distincte.",
+  "url": "https://pdf.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/LS-PDF",
+  "summary": "Boîte à outils PDF navigateur documentant 17 opérations dont fusion, découpage, compression, rotation, réorganisation, conversion d'images, extraction de texte et tentatives de réparation.",
+  "problem": "Les opérations PDF courantes comme fusionner ou pivoter des pages poussent souvent à téléverser des contrats ou justificatifs personnels vers des serveurs tiers inconnus.",
+  "audience": "Étudiants, indépendants, personnels de bureau et utilisateurs soucieux de la confidentialité de leurs fichiers.",
+  "overview": "LS PDF s'appuie sur des bibliothèques client et des Web Workers pour traiter les PDF localement dans le navigateur ; le dépôt décrit aussi une piste Android via Capacitor.",
+  "useCases": [
+    {
+      "title": "Organiser les PDF du Quotidien",
+      "description": "Fusionnez plusieurs PDF en un seul fichier, retirez les pages inutiles, réordonnez les sections, numérotez ou pivotez des pages numérisées.",
+      "proposed": false
+    },
+    {
+      "title": "Préparer des Documents pour Partage et Archivage",
+      "description": "Réduisez le poids d'un PDF pour les limites d'e-mail, convertissez des images en PDF ou extrayez pages et texte selon la structure source.",
+      "proposed": false
+    },
+    {
+      "title": "Traiter des Brouillons Sensibles Localement",
+      "description": "Exécutez les opérations courantes en mémoire navigateur au lieu d'envoyer vos fichiers ailleurs. Le traitement local réduit l'exposition sans constituer un audit cryptographique.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "17 outils PDF documentés incluant fusion, division, compression, rotation et tri",
+    "Conversions image-PDF et PDF-image ainsi qu'extraction de texte et d'images",
+    "Filigrane, métadonnées et tentatives de réparation de fichiers endommagés",
+    "Support PWA et intégration Android Capacitor documentée dans le dépôt"
+  ],
+  "architectureNotes": "Application React et TypeScript déléguant les manipulations binaires lourdes à PDF.js, pdf-lib, JSZip et aux Web Workers.",
+  "architectureLayers": [
+    { "layer": "Interface", "detail": "React, TypeScript, Vite, Tailwind CSS" },
+    { "layer": "Moteur Documentaire", "detail": "PDF.js, pdf-lib et JSZip en mémoire navigateur et Web Workers" },
+    { "layer": "Stockage & Packaging", "detail": "Persistance IndexedDB, outillage PWA et intégration Capacitor Android" }
+  ],
+  "techStack": ["React", "TypeScript", "Vite", "PDF.js", "pdf-lib", "JSZip", "Web Workers", "IndexedDB"],
+  "designConsiderations": "Privilégie des parcours directs mono-tâche avec téléchargement immédiat.",
+  "privacyConsiderations": "Conçu autour du traitement client ; toutefois, l'exécution locale ne remplace pas un audit de sécurité indépendant et les fonctions de mot de passe nécessitent une validation dédiée.",
+  "knownLimitations": [
+    "Le fonctionnement en direct du domaine n'a pas été confirmé indépendamment.",
+    "Les fonctions de protection par mot de passe/chiffrement ont subi une remédiation distincte et ne sont pas présentées comme auditées.",
+    "La qualité d'OCR et de réparation dépend fortement du PDF d'origine."
+  ],
+  "futureDirections": [
+    "Achever la vérification indépendante des fonctions de chiffrement et mot de passe",
+    "Valider la parité entre déploiement web et build Capacitor"
+  ],
+  "coverLabel": "LS-03 / PDF TOOLKIT",
+  "coverMeta": "pdf.ladestack.in · PDF.js + pdf-lib",
+  "accentPalette": "slate",
+  "relatedSlugs": ["md2pdf", "ls-image-compressor", "gb-coder"]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "ladestack",
+  "slug": "ladestack",
+  "locale": "pt",
+  "order": 1,
+  "featured": false,
+  "name": "LadeStack",
+  "tagline": "Hub da marca independente de software e diretório de ferramentas centradas no navegador.",
+  "categoryKey": "platform",
+  "categoryLabel": "Plataforma de Marca / Ecossistema",
+  "role": "Fundador, direção de produto, design, desenvolvimento e manutenção",
+  "statusKey": "indexed-unverified",
+  "statusLabel": "Site Público Indexado",
+  "verificationNote": "Rotas principais (/apps, /about, /docs, /faq) recuperadas na pesquisa de origem; métricas comerciais e disponibilidade contínua não foram auditadas independentemente.",
+  "url": "https://ladestack.in/",
+  "summary": "Casa central do ecossistema independente LadeStack, organizando utilitários no navegador, documentação de produtos, perguntas frequentes e artigos técnicos.",
+  "problem": "Ferramentas web úteis frequentemente ficam espalhadas em sites desconexos, cercadas de anúncios ou exigindo cadastros desnecessários.",
+  "audience": "Estudantes, desenvolvedores independentes, designers, candidatos a vagas e usuários em geral que buscam ferramentas acessíveis no navegador.",
+  "overview": "A LadeStack é o ponto central do ecossistema de ferramentas criado por Girish Lade. Ela apresenta a missão da marca, organiza os aplicativos especializados e direciona visitantes para guias técnicos, FAQs e canais de contato.",
+  "useCases": [
+    {
+      "title": "Encontrar a Ferramenta Certa para Cada Tarefa",
+      "description": "Estudantes ou desenvolvedores que precisam editar código, lidar com PDFs, comprimir imagens ou montar um currículo consultam um catálogo único em vez de buscar em vários sites.",
+      "proposed": false
+    },
+    {
+      "title": "Entender Como Funcionam Ferramentas no Navegador",
+      "description": "Visitantes curiosos exploram documentação e textos explicando execução no cliente, persistência local e limites reais do navegador.",
+      "proposed": false
+    },
+    {
+      "title": "Conhecer o Construtor e Colaborar",
+      "description": "Possíveis colaboradores e contribuidores de código aberto conhecem os princípios da LadeStack, inspecionam repositórios no GitHub e acessam o contato oficial.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Catálogo central conectando os aplicativos web independentes da LadeStack",
+    "Páginas estáticas multilíngues em Astro com navegação estruturada",
+    "Documentação de produtos, guias de FAQ e rotas institucionais"
+  ],
+  "architectureNotes": "Arquitetura Astro orientada a conteúdo estático com foco em HTML semântico, roteamento multilíngue, metadados canonical/hreflang e sitemaps XML.",
+  "architectureLayers": [
+    { "layer": "Apresentação", "detail": "Componentes Astro, layouts editoriais responsivos, HTML5 semântico" },
+    { "layer": "Conteúdo & i18n", "detail": "Rotas estáticas localizadas, catálogo de produtos e documentação técnica" },
+    { "layer": "Descoberta", "detail": "Links canônicos, alternates hreflang, sitemaps e dados estruturados" }
+  ],
+  "techStack": ["Astro", "TypeScript", "Static HTML", "Technical SEO", "Multilingual Routing"],
+  "designConsiderations": "Equilibra identidade unificada de marca enquanto direciona o visitante diretamente para a experiência própria de cada ferramenta.",
+  "privacyConsiderations": "O diretório apresenta páginas informativas estáticas; cada aplicativo vinculado segue o próprio modelo de processamento documentado.",
+  "knownLimitations": [
+    "Números históricos de marketing exibidos em páginas públicas não foram verificados e foram omitidos aqui.",
+    "A estratégia multilíngue do site principal não implica que cada produto isolado esteja traduzido em todos os idiomas."
+  ],
+  "futureDirections": [
+    "Maior alinhamento de documentação entre ferramentas e transparência de status",
+    "Verificação recorrente das implantações individuais e links de repositórios"
+  ],
+  "coverLabel": "LS-01 / PLATFORM",
+  "coverMeta": "ladestack.in · Astro SSG",
+  "accentPalette": "forest",
+  "relatedSlugs": ["gb-coder", "md2pdf", "ls-pdf"]
+}

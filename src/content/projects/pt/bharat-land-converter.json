@@ -1,0 +1,61 @@
+{
+  "id": "bharat-land-converter",
+  "slug": "bharat-land-converter",
+  "locale": "pt",
+  "order": 5,
+  "featured": false,
+  "name": "Bharat Land Converter",
+  "tagline": "Conversor regional de áreas de terra indianas ligando unidades locais às medidas padrão.",
+  "categoryKey": "measurement",
+  "categoryLabel": "Engenharia / Medição Regional",
+  "role": "Criador do produto",
+  "statusKey": "published-unverified",
+  "statusLabel": "Indexado / Precisão Não Auditada",
+  "verificationNote": "Título da página e interface indexada foram verificados; tabelas numéricas não passaram por auditoria contra registros oficiais estaduais ou distritais.",
+  "url": "https://land.ladestack.in/",
+  "summary": "Ferramenta no navegador feita para a diversidade de medidas fundiárias da Índia, reunindo Guntha, Bigha, Biswa, Kattha, Dhur, Kanal, Marla, Cent e Ground junto a unidades padrão.",
+  "problem": "Negociações de terra na Índia misturam medidas padrão (pés quadrados, metros quadrados, acres, hectares) com unidades tradicionais cujo valor exato varia de estado para estado.",
+  "audience": "Compradores, estudantes, aprendizes de agrimensura ou agricultura e usuários comparando medidas regionais indianas.",
+  "overview": "O Bharat Land Converter aborda não só a aritmética, mas o contexto regional: unidades como Bigha mudam significativamente entre Maharashtra, Uttar Pradesh, Bihar e Rajastão.",
+  "useCases": [
+    {
+      "title": "Comparar Unidades Regionais e Padrão",
+      "description": "Informe uma área em unidade local como Guntha ou Cent e visualize equivalentes aproximados em pés quadrados, metros quadrados, acres ou hectares.",
+      "proposed": false
+    },
+    {
+      "title": "Compreender Diferenças Entre Estados",
+      "description": "Explore como um mesmo nome, especialmente Bigha, representa áreas de referência distintas conforme o estado indiano selecionado.",
+      "proposed": false
+    },
+    {
+      "title": "Apoiar Estimativas Preliminares e Estudos",
+      "description": "Use conversões rápidas no navegador para estimativas iniciais e referência educativa antes de consultar registros oficiais locais.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Unidades padrão: pés quadrados, metros quadrados, jardas quadradas, acres, hectares",
+    "Unidades regionais: Guntha, Bigha, Biswa, Kattha, Dhur, Kanal, Marla, Cent, Ground",
+    "Seleção de fatores por região com cálculo imediato no navegador"
+  ],
+  "architectureNotes": "Interface leve de cálculo no cliente utilizando fatores mapeados por região no navegador.",
+  "architectureLayers": [
+    { "layer": "Interface", "detail": "Entrada numérica responsiva e seleção de unidade e região" },
+    { "layer": "Cálculo", "detail": "Mapeamento client-side de fatores regionais" }
+  ],
+  "techStack": ["TypeScript", "Browser Calculation", "Responsive Web UI"],
+  "designConsiderations": "Deixa explícitas as premissas regionais para que convenções estaduais não pareçam constantes universais.",
+  "privacyConsiderations": "Realiza cálculos aritméticos no navegador sem exigir contas nem envio de escrituras pessoais.",
+  "knownLimitations": [
+    "Apenas referência informativa: não constitui registro fundiário oficial, certidão topográfica ou autoridade legal.",
+    "Existem exceções distritais reais que devem ser conferidas com órgãos oficiais antes de transações."
+  ],
+  "futureDirections": [
+    "Documentar fontes de referência dos fatores regionais junto a cada tabela estadual"
+  ],
+  "coverLabel": "LS-05 / MEASUREMENT",
+  "coverMeta": "land.ladestack.in · Unidades Regionais",
+  "accentPalette": "forest",
+  "relatedSlugs": ["ladestack", "swift-resume", "ls-pdf"]
+}

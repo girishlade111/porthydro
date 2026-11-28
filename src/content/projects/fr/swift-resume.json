@@ -1,0 +1,63 @@
+{
+  "id": "swift-resume",
+  "slug": "swift-resume",
+  "locale": "fr",
+  "order": 6,
+  "featured": false,
+  "name": "Swift Resume",
+  "tagline": "Créateur de CV structuré dans le navigateur avec aperçu A4 en direct, brouillons locaux et export PDF.",
+  "categoryKey": "career",
+  "categoryLabel": "Productivité Carrière",
+  "role": "Créateur du produit",
+  "statusKey": "repo-documented",
+  "statusLabel": "Documenté dans le Dépôt",
+  "verificationNote": "Documenté via le README du dépôt swift-resume-builder et les guides LadeStack ; le comportement en direct et le nombre de modèles n'ont pas été vérifiés manuellement.",
+  "url": "https://resume.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/swift-resume-builder",
+  "summary": "Outil gratuit de création de CV dans le navigateur offrant formulaires structurés, choix de modèle, aperçu A4 en direct, export PDF et sauvegarde locale.",
+  "problem": "Étudiants et jeunes diplômés perdent souvent du temps sur la mise en page fragile de traitements de texte ou se heurtent à des générateurs payants au moment du téléchargement PDF.",
+  "audience": "Étudiants, jeunes diplômés et candidats préparant un CV structuré.",
+  "overview": "Swift Resume associe une saisie structurée (formation, expérience, compétences, projets) à un aperçu A4 immédiat et un export PDF sans lutte avec les marges.",
+  "useCases": [
+    {
+      "title": "Construire un Premier CV Professionnel",
+      "description": "Organisez formation, compétences techniques, projets et coordonnées dans une mise en page cohérente sans outil de PAO complexe.",
+      "proposed": false
+    },
+    {
+      "title": "Adapter son CV Selon les Opportunités",
+      "description": "Ajustez le résumé et réordonnez les projets clés tout en observant l'impact direct sur l'aperçu A4.",
+      "proposed": false
+    },
+    {
+      "title": "Exporter un Document de Candidature Portable",
+      "description": "Générez un PDF prêt pour l'impression en gardant les brouillons dans le navigateur plutôt que sur un compte hébergé obligatoire.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Formulaires structurés pour état civil, formation, expérience et projets",
+    "Sélection de modèle avec aperçu visuel A4 en direct",
+    "Persistance locale du brouillon dans le navigateur et export PDF"
+  ],
+  "architectureNotes": "Application client React et TypeScript reliant l'état contrôlé des formulaires au rendu d'impression A4 et au stockage local.",
+  "architectureLayers": [
+    { "layer": "Formulaire", "detail": "Sections React + TypeScript synchronisées en direct" },
+    { "layer": "Aperçu & Export", "detail": "Canevas d'aperçu A4 et export PDF imprimable" },
+    { "layer": "Persistance", "detail": "Stockage local navigateur pour la continuité des brouillons" }
+  ],
+  "techStack": ["React", "TypeScript", "A4 Print Layout", "PDF Export", "Local Persistence"],
+  "designConsiderations": "Vise une typographie claire pour les recruteurs et une structure compatible ATS comme objectif de conception.",
+  "privacyConsiderations": "Les brouillons restent dans le navigateur de l'utilisateur ; il est recommandé d'exporter le PDF régulièrement car vider les données navigateur efface les brouillons.",
+  "knownLimitations": [
+    "Le déploiement en ligne et le nombre exact de modèles n'ont pas été testés manuellement.",
+    "La compatibilité ATS est un objectif de mise en forme, jamais une garantie de sélection automatisée ou d'embauche."
+  ],
+  "futureDirections": [
+    "Import/export JSON pour sauvegarder facilement ses données de CV"
+  ],
+  "coverLabel": "LS-06 / CAREER",
+  "coverMeta": "resume.ladestack.in · Aperçu A4 en Direct",
+  "accentPalette": "slate",
+  "relatedSlugs": ["md2pdf", "ls-pdf", "ladestack"]
+}

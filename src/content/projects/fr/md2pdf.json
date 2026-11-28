@@ -1,0 +1,64 @@
+{
+  "id": "md2pdf",
+  "slug": "md2pdf",
+  "locale": "fr",
+  "order": 4,
+  "featured": true,
+  "name": "MD2PDF",
+  "tagline": "Transformez notes Markdown et chapitres de dépôts en PDF structurés prêts à imprimer.",
+  "categoryKey": "documentation",
+  "categoryLabel": "Publication Markdown / Documentation",
+  "role": "Créateur et responsable du produit sous LadeStack",
+  "statusKey": "repo-documented",
+  "statusLabel": "Documenté dans le Dépôt",
+  "verificationNote": "Documenté via le README du dépôt ReadmePDF et le catalogue LadeStack ; le domaine direct a renvoyé une erreur 502 lors de l'inspection et n'est pas affirmé comme joignable.",
+  "url": "https://md2pdf.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/ReadmePDF",
+  "summary": "Outil d'édition Markdown pour développeurs (anciennement ReadmePDF) convertissant du texte Markdown, des fichiers .md locaux et des chapitres GitHub en PDF propres et livres de documentation.",
+  "problem": "Convertir un Markdown technique contenant tableaux, blocs de code colorés et formules mathématiques en PDF bien paginé via l'impression standard du navigateur est fastidieux.",
+  "audience": "Développeurs, rédacteurs techniques, étudiants, chercheurs et mainteneurs open-source.",
+  "overview": "MD2PDF transforme Markdown brut et guides de dépôts en PDF lisibles. Le dépôt décrit aussi l'assemblage multi-chapitres avec couverture, table des matières, formules KaTeX et historique local.",
+  "useCases": [
+    {
+      "title": "Convertir Notes Techniques et README en PDF Partageables",
+      "description": "Rédigez ou collez du Markdown GitHub-Flavored avec titres, tableaux et code puis exportez un PDF propre pour lecture hors ligne ou transmission.",
+      "proposed": false
+    },
+    {
+      "title": "Assembler des Livres de Documentation Multi-Fichiers",
+      "description": "Sélectionnez plusieurs fichiers Markdown d'un dépôt, ordonnez les chapitres, générez une table des matières et compilez un guide cohérent.",
+      "proposed": false
+    },
+    {
+      "title": "Produire des Livrables Académiques et Techniques Uniformes",
+      "description": "Associez formules KaTeX, HTML assaini, coloration syntaxique et réglages d'impression avec sauvegarde locale des brouillons.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Analyse GitHub-Flavored Markdown avec assainissement DOMPurify",
+    "Typographie mathématique KaTeX et coloration syntaxique du code",
+    "Assemblage de livres de documentation multi-chapitres avec couverture et sommaire",
+    "Historique local IndexedDB et options d'export ZIP"
+  ],
+  "architectureNotes": "Présence web sous Astro associée au parsing GFM côté client, DOMPurify, KaTeX, export pdf-lib/CSS d'impression et requêtes GitHub explicites lors d'imports de dépôts.",
+  "architectureLayers": [
+    { "layer": "Analyse & Sécurité", "detail": "Parseur GFM, assainissement DOMPurify, KaTeX et coloration" },
+    { "layer": "PDF & Export", "detail": "Mises en page CSS d'impression, pdf-lib, empaquetage JSZip" },
+    { "layer": "Persistance & Import", "detail": "Brouillons IndexedDB et requêtes explicites vers GitHub" }
+  ],
+  "techStack": ["Astro", "Markdown / GFM", "DOMPurify", "KaTeX", "pdf-lib", "JSZip", "IndexedDB"],
+  "designConsiderations": "Privilégie une typographie d'impression nette, des sauts de page prévisibles et des blocs de code lisibles.",
+  "privacyConsiderations": "La conversion Markdown locale reste dans le navigateur, tandis que l'import depuis GitHub effectue des requêtes réseau explicites.",
+  "knownLimitations": [
+    "Le domaine direct a renvoyé une erreur 502 lors de l'étude source ; l'état actuel du déploiement reste à confirmer.",
+    "Le dépôt conserve son nom historique ReadmePDF alors que l'identité actuelle du produit est MD2PDF."
+  ],
+  "futureDirections": [
+    "Vérifier la disponibilité en ligne et l'incorporation des polices non latines"
+  ],
+  "coverLabel": "LS-04 / PUBLISHING",
+  "coverMeta": "md2pdf.ladestack.in · GFM + KaTeX + PDF",
+  "accentPalette": "gold",
+  "relatedSlugs": ["ls-pdf", "gb-coder", "ladestack"]
+}

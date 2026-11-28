@@ -1,0 +1,63 @@
+{
+  "id": "ls-image-compressor",
+  "slug": "ls-image-compressor",
+  "locale": "fr",
+  "order": 7,
+  "featured": true,
+  "name": "LS Image Compressor",
+  "tagline": "Optimisation, redimensionnement et conversion d'images côté client dans le navigateur.",
+  "categoryKey": "image-utilities",
+  "categoryLabel": "Utilitaires Image / Productivité",
+  "role": "Créateur du produit / mainteneur du dépôt",
+  "statusKey": "repo-documented",
+  "statusLabel": "Documenté dans le Dépôt",
+  "verificationNote": "Documenté via le README du dépôt Image-Compressor et les guides LadeStack ; le comportement en direct et la suppression EXIF selon chaque format n'ont pas été vérifiés manuellement.",
+  "url": "https://img.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/Image-Compressor",
+  "summary": "Optimiseur d'images navigateur conçu pour alléger les fichiers, viser un poids ou des dimensions maximales, coller depuis le presse-papiers et convertir entre JPEG, PNG et WebP localement.",
+  "problem": "Préparer des images pour le web ou des formulaires pousse souvent vers des compresseurs saturés de publicités qui exigent l'envoi de photos personnelles à des serveurs distants.",
+  "audience": "Développeurs frontend, étudiants, créateurs de contenu et toute personne préparant des fichiers selon des plafonds d'envoi.",
+  "overview": "LS Image Compressor réunit réglage de qualité, limites dimensionnelles et conversion de format dans une interface prévue pour tourner sur l'appareil.",
+  "useCases": [
+    {
+      "title": "Optimiser les Images pour des Pages Plus Rapides",
+      "description": "Allégez vos photos et convertissez des visuels vers des formats légers comme WebP avant intégration dans un site statique ou une application.",
+      "proposed": false
+    },
+    {
+      "title": "Adapter les Images aux Limites de Formulaires et Courriels",
+      "description": "Redimensionnez les visuels trop lourds ou ajustez la compression pour respecter des plafonds stricts de pièces jointes ou portails.",
+      "proposed": false
+    },
+    {
+      "title": "Traiter des Images Personnelles Sans Téléversement",
+      "description": "Effectuez compression et conversion localement dans le navigateur sans transmettre les originaux à des serveurs externes.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Curseur de qualité, dimensions maximales et ciblage de taille de fichier",
+    "Conversion entre formats JPEG, PNG et WebP",
+    "Collage depuis le presse-papiers et architecture PWA orientée hors ligne documentée"
+  ],
+  "architectureNotes": "Exploite l'API Canvas du navigateur et l'encodage côté client pour transformer les tampons d'image localement sans compte.",
+  "architectureLayers": [
+    { "layer": "Entrée", "detail": "Sélecteur de fichiers, glisser-déposer et collage presse-papiers" },
+    { "layer": "Traitement", "detail": "Redimensionnement Canvas, réglage qualité et ré-encodage" },
+    { "layer": "Livraison", "detail": "Téléchargement direct client et mise en cache PWA" }
+  ],
+  "techStack": ["TypeScript", "Canvas API", "JPEG / PNG / WebP", "Clipboard API", "PWA Design"],
+  "designConsiderations": "Privilégie la comparaison visuelle immédiate et des contrôles directs sur un seul écran.",
+  "privacyConsiderations": "Le dépôt mentionne le traitement local et le retrait des métadonnées EXIF ; des garanties strictes requièrent une vérification par format sur le build déployé.",
+  "knownLimitations": [
+    "Le comportement en ligne du domaine n'a pas été vérifié indépendamment.",
+    "Les taux de compression et le retrait EXIF varient selon le format de sortie et l'encodeur du navigateur."
+  ],
+  "futureDirections": [
+    "Vérifier la parité du déploiement en direct et l'export groupé en ZIP"
+  ],
+  "coverLabel": "LS-07 / IMAGE TOOLS",
+  "coverMeta": "img.ladestack.in · Canvas Côté Client",
+  "accentPalette": "obsidian",
+  "relatedSlugs": ["ls-pdf", "md2pdf", "gb-coder"]
+}

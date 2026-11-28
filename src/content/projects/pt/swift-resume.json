@@ -1,0 +1,63 @@
+{
+  "id": "swift-resume",
+  "slug": "swift-resume",
+  "locale": "pt",
+  "order": 6,
+  "featured": false,
+  "name": "Swift Resume",
+  "tagline": "Construtor estruturado de currículos no navegador com prévia A4 ao vivo, rascunhos locais e exportação PDF.",
+  "categoryKey": "career",
+  "categoryLabel": "Produtividade de Carreira",
+  "role": "Criador do produto",
+  "statusKey": "repo-documented",
+  "statusLabel": "Documentado no Repositório",
+  "verificationNote": "Documentado via README do repositório swift-resume-builder e documentos da LadeStack; comportamento ao vivo e contagem exata de modelos não foram verificados manualmente.",
+  "url": "https://resume.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/swift-resume-builder",
+  "summary": "Criador gratuito de currículos no navegador com formulários estruturados, escolha de modelos, pré-visualização A4 em tempo real, exportação para PDF e salvamento local.",
+  "problem": "Estudantes e iniciantes frequentemente perdem tempo com formatação frágil em editores de texto ou encontram geradores pagos apenas na hora de baixar o PDF.",
+  "audience": "Estudantes, recém-formados e candidatos preparando currículos estruturados.",
+  "overview": "O Swift Resume combina preenchimento estruturado de formação, experiência, habilidades e projetos com visualização A4 ao vivo e geração de PDF.",
+  "useCases": [
+    {
+      "title": "Montar o Primeiro Currículo Profissional",
+      "description": "Organize formação, habilidades técnicas, projetos e contatos em um layout consistente sem precisar aprender diagramação avançada.",
+      "proposed": false
+    },
+    {
+      "title": "Adaptar o Currículo para Vagas Diferentes",
+      "description": "Atualize o resumo e reorganize projetos em destaque acompanhando o resultado imediato na prévia A4.",
+      "proposed": false
+    },
+    {
+      "title": "Exportar um Documento Portátil de Candidatura",
+      "description": "Gere um PDF pronto para impressão mantendo os rascunhos no navegador, sem obrigar cadastro em nuvem.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Formulários estruturados para dados pessoais, educação, experiência e projetos",
+    "Seleção de modelo com prévia visual em formato A4",
+    "Persistência local de rascunhos no navegador e exportação em PDF"
+  ],
+  "architectureNotes": "Aplicação React e TypeScript integrando estado de formulário controlado com layout de impressão A4 e armazenamento local.",
+  "architectureLayers": [
+    { "layer": "Formulário de Edição", "detail": "Seções React + TypeScript com sincronização imediata" },
+    { "layer": "Prévia e Exportação", "detail": "Tela de prévia A4 e exportação PDF pronta para impressão" },
+    { "layer": "Persistência", "detail": "Armazenamento local do navegador para continuidade" }
+  ],
+  "techStack": ["React", "TypeScript", "A4 Print Layout", "PDF Export", "Local Persistence"],
+  "designConsiderations": "Busca tipografia legível por recrutadores e estrutura compatível com sistemas ATS como objetivo de design.",
+  "privacyConsiderations": "Os rascunhos permanecem no navegador do usuário; recomenda-se exportar PDFs regularmente pois limpar dados do navegador remove rascunhos.",
+  "knownLimitations": [
+    "Implantação ao vivo e número exato de modelos não foram testados manualmente na pesquisa.",
+    "Formatação amigável a ATS é um objetivo de design, nunca uma garantia de aprovação automática ou contratação."
+  ],
+  "futureDirections": [
+    "Importação e exportação em JSON para cópia de segurança do currículo"
+  ],
+  "coverLabel": "LS-06 / CAREER",
+  "coverMeta": "resume.ladestack.in · Prévia A4 ao Vivo",
+  "accentPalette": "slate",
+  "relatedSlugs": ["md2pdf", "ls-pdf", "ladestack"]
+}

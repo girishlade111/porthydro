@@ -1,0 +1,63 @@
+{
+  "id": "ls-image-compressor",
+  "slug": "ls-image-compressor",
+  "locale": "pt",
+  "order": 7,
+  "featured": true,
+  "name": "LS Image Compressor",
+  "tagline": "Otimização, redimensionamento e conversão de imagens no cliente diretamente pelo navegador.",
+  "categoryKey": "image-utilities",
+  "categoryLabel": "Utilitários de Imagem / Produtividade",
+  "role": "Criador do produto / mantenedor do repositório",
+  "statusKey": "repo-documented",
+  "statusLabel": "Documentado no Repositório",
+  "verificationNote": "Documentado pelo README do repositório Image-Compressor e guias da LadeStack; comportamento ao vivo e remoção de EXIF em todos os formatos não foram testados manualmente.",
+  "url": "https://img.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/Image-Compressor",
+  "summary": "Otimizador de imagens no navegador para reduzir peso de arquivos, atingir limites em KB ou dimensões máximas, colar da área de transferência e converter entre JPEG, PNG e WebP localmente.",
+  "problem": "Ajustar imagens para sites e formulários muitas vezes empurra o usuário para compressores cheios de anúncios que exigem envio de fotos pessoais para servidores remotos.",
+  "audience": "Desenvolvedores frontend, estudantes, criadores de conteúdo e qualquer pessoa ajustando arquivos para limites de envio.",
+  "overview": "O LS Image Compressor reúne ajuste de qualidade, limite dimensional e conversão de formato em uma interface pensada para rodar no dispositivo.",
+  "useCases": [
+    {
+      "title": "Otimizar Imagens para Páginas Mais Rápidas",
+      "description": "Comprima fotos e converta ativos para formatos mais leves como WebP antes de publicar em sites estáticos ou aplicações.",
+      "proposed": false
+    },
+    {
+      "title": "Ajustar Arquivos a Limites de Formulários e E-mails",
+      "description": "Redimensione imagens grandes ou ajuste a compressão para atender limites rígidos de portais e anexos.",
+      "proposed": false
+    },
+    {
+      "title": "Processar Imagens Pessoais Sem Upload",
+      "description": "Realize conversões localmente no navegador em vez de transmitir originais a servidores externos.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "Controle de qualidade, dimensões máximas e meta de tamanho de arquivo",
+    "Conversão entre JPEG, PNG e WebP",
+    "Colagem via área de transferência e design PWA voltado ao uso offline documentado no repositório"
+  ],
+  "architectureNotes": "Usa Canvas API do navegador e codificação no cliente para transformar buffers de imagem localmente sem login.",
+  "architectureLayers": [
+    { "layer": "Entrada", "detail": "Seletor de arquivos, arrastar e soltar e colagem da área de transferência" },
+    { "layer": "Processamento", "detail": "Redimensionamento Canvas, controle de qualidade e conversão de formato" },
+    { "layer": "Entrega", "detail": "Download direto no cliente e cache PWA" }
+  ],
+  "techStack": ["TypeScript", "Canvas API", "JPEG / PNG / WebP", "Clipboard API", "PWA Design"],
+  "designConsiderations": "Foco em comparação visual imediata e controles rápidos em tela única.",
+  "privacyConsiderations": "O repositório cita processamento local e remoção de EXIF; garantias absolutas dependem de verificação na compilação ao vivo por formato.",
+  "knownLimitations": [
+    "O comportamento em execução no domínio público não foi verificado independentemente.",
+    "Taxas de compressão e remoção de EXIF variam conforme o formato de saída e codificador do navegador."
+  ],
+  "futureDirections": [
+    "Verificar paridade da implantação ao vivo e fluxo em lote com exportação ZIP"
+  ],
+  "coverLabel": "LS-07 / IMAGE TOOLS",
+  "coverMeta": "img.ladestack.in · Canvas no Cliente",
+  "accentPalette": "obsidian",
+  "relatedSlugs": ["ls-pdf", "md2pdf", "gb-coder"]
+}
