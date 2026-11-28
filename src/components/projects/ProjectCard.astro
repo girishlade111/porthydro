@@ -1,0 +1,151 @@
+---
+import type { LocaleCode } from '../../config/locales';
+import { projectUrl } from '../../config/routes';
+import type { ProjectEntry } from '../../lib/projects';
+import { getTranslations } from '../../i18n/utils';
+import Icon from '../common/Icon.astro';
+import ProjectCover from '../common/ProjectCover.astro';
+
+export interface Props {
+  project: ProjectEntry;
+  locale: LocaleCode;
+  showCover?: boolean;
+}
+
+const { project, locale, showCover = true } = Astro.props;
+const t = getTranslations(locale);
+const d = project.data;
+const badgeTone = d.statusKey === 'experimental-pending' ? 'badge--warn' : 'badge--accent';
+const searchBlob = `${d.name} ${d.tagline} ${d.categoryLabel} ${d.summary} ${d.techStack.join(' ')}`;
+---
+
+<article
+  class="project-card surface-card surface-card--interactive"
+  data-project-card
+  data-category={d.categoryKey}
+  data-status={d.statusKey}
+  data-search-text={searchBlob}
+  data-reveal="up"
+>
+  {showCover && (
+    <a href={projectUrl(locale, d.slug)} class="project-card__cover-link" tabindex="-1" aria-hidden="true">
+      <ProjectCover
+        name={d.name}
+        category={d.categoryLabel}
+        coverLabel={d.coverLabel}
+        coverMeta={d.coverMeta}
+        statusLabel={d.statusLabel}
+        palette={d.accentPalette}
+        compact={true}
+      />
+    </a>
+  )}
+
+  <div class="project-card__body stack-sm">
+    <div class="project-card__meta">
+      <span class="t-eyebrow project-card__cat">{d.categoryLabel}</span>
+      <span class={`badge ${badgeTone}`}>{d.statusLabel}</span>
+    </div>
+
+    <h3 class="t-h3">
+      <a href={projectUrl(locale, d.slug)} class="project-card__title-link">{d.name}</a>
+    </h3>
+
+    <p class="t-body-sm project-card__summary">{d.summary}</p>
+
+    <ul class="project-card__stack" aria-label={t.projects.detail.stackTitle}>
+      {d.techStack.slice(0, 4).map((tech) => (
+        <li class="badge">{tech}</li>
+      ))}
+    </ul>
+
+    <div class="project-card__actions">
+      <a href={projectUrl(locale, d.slug)} class="text-link">
+        <span>{t.projects.viewCaseStudy}</span>
+        <Icon name="arrow-right" size={15} />
+      </a>
+      <a href={d.url} target="_blank" rel="noopener noreferrer" class="t-mono project-card__ext">
+        <span>{d.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    height: 100%;
+  }
+
+  .project-card[hidden] {
+    display: none;
+  }
+
+  .project-card__cover-link {
+    display: block;
+    transition: transform var(--duration-standard) var(--ease-standard);
+  }
+
+  .project-card:hover .project-card__cover-link {
+    transform: translateY(-2px);
+  }
+
+  .project-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .project-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .project-card__cat {
+    color: var(--color-accent);
+  }
+
+  .project-card__title-link:hover {
+    color: var(--color-accent);
+  }
+
+  .project-card__summary {
+    color: var(--color-text-secondary);
+    flex: 1;
+  }
+
+  .project-card__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    padding-top: var(--space-2);
+  }
+
+  .project-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .project-card__ext {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--color-text-muted);
+    min-height: 36px;
+  }
+
+  .project-card__ext:hover {
+    color: var(--color-text-primary);
+  }
+</style>

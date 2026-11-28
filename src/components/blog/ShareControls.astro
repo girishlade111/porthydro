@@ -1,0 +1,51 @@
+---
+import Icon from '../common/Icon.astro';
+
+export interface Props {
+  title: string;
+  url: string;
+  shareHeading: string;
+  copyLabel: string;
+  copiedLabel: string;
+}
+
+const { title, url, shareHeading, copyLabel, copiedLabel } = Astro.props;
+---
+
+<div class="share-controls surface-card">
+  <p class="t-eyebrow share-controls__heading">{shareHeading}</p>
+  <div class="flex flex-wrap items-center gap-3 mt-4">
+    <button
+      type="button"
+      class="btn btn--secondary"
+      data-copy-text={url}
+      data-original-label={copyLabel}
+      data-copied-label={copiedLabel}
+    >
+      <Icon name="copy" size={15} />
+      <span>{copyLabel}</span>
+    </button>
+    <a
+      href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn--ghost"
+    >
+      <span>LinkedIn</span>
+      <Icon name="arrow-up-right" size={14} />
+    </a>
+    <a
+      href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`}
+      class="btn btn--ghost"
+    >
+      <Icon name="mail" size={15} />
+      <span>Email</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .share-controls__heading {
+    color: var(--color-accent);
+  }
+</style>

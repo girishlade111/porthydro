@@ -1,0 +1,107 @@
+---
+export interface Props {
+  caption: string;
+  location: string;
+  role: string;
+}
+
+const { caption, location, role } = Astro.props;
+---
+
+<aside class="hero-monogram" data-hero-art aria-label={caption}>
+  <div class="hero-monogram__frame">
+    <div class="hero-monogram__grid" aria-hidden="true"></div>
+    <div class="hero-monogram__top">
+      <span class="t-mono">01 / MONOGRAPH</span>
+      <span class="t-mono">18.52 N · 73.85 E</span>
+    </div>
+
+    <div class="hero-monogram__emblem" aria-hidden="true">
+      <svg viewBox="0 0 360 280" class="hero-monogram__svg" fill="none">
+        <rect x="16" y="16" width="328" height="248" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
+        <line x1="180" y1="16" x2="180" y2="264" stroke="currentColor" stroke-opacity="0.16" stroke-width="1" />
+        <line x1="16" y1="140" x2="344" y2="140" stroke="currentColor" stroke-opacity="0.16" stroke-width="1" />
+        <circle cx="180" cy="140" r="88" stroke="#C6A66B" stroke-width="1.25" stroke-dasharray="4 6" />
+        <circle cx="180" cy="140" r="46" stroke="#77B69A" stroke-width="1.25" />
+        <path d="M98 188V92h26v72h42v24H98Z" fill="#F3F0E8" />
+        <path d="M196 188V92h26v72h42v24h-68Z" stroke="#C6A66B" stroke-width="2" />
+        <circle cx="256" cy="100" r="5" fill="#C6A66B" />
+      </svg>
+    </div>
+
+    <div class="hero-monogram__footer">
+      <div>
+        <p class="t-mono hero-monogram__label">{role}</p>
+        <p class="t-mono hero-monogram__sub">{location}</p>
+      </div>
+      <p class="t-mono hero-monogram__caption">{caption}</p>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .hero-monogram__frame {
+    position: relative;
+    border: 1px solid var(--color-border);
+    background-color: #101310;
+    border-radius: var(--radius-md);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-6);
+    overflow: hidden;
+  }
+
+  .hero-monogram__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(243, 240, 232, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(243, 240, 232, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .hero-monogram__top,
+  .hero-monogram__emblem,
+  .hero-monogram__footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-monogram__top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    color: #a9aea5;
+    font-size: 0.75rem;
+  }
+
+  .hero-monogram__svg {
+    width: 100%;
+    height: auto;
+    color: #f3f0e8;
+  }
+
+  .hero-monogram__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid #2c342e;
+  }
+
+  .hero-monogram__label {
+    color: #f3f0e8;
+    font-size: 0.8125rem;
+  }
+
+  .hero-monogram__sub,
+  .hero-monogram__caption {
+    color: #a9aea5;
+    font-size: 0.75rem;
+  }
+</style>

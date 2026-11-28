@@ -1,0 +1,66 @@
+---
+import type { LocaleCode } from '../../config/locales';
+import { routeUrl } from '../../config/routes';
+import { SITE_CONFIG } from '../../config/site';
+import { SOCIAL_LINKS } from '../../config/social';
+import { getTranslations } from '../../i18n/utils';
+
+export interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<section class="author-card surface-card" aria-label={SITE_CONFIG.founderFullName}>
+  <div class="author-card__monogram" aria-hidden="true">GL</div>
+  <div class="stack-sm">
+    <div>
+      <p class="t-h4">{SITE_CONFIG.founderFullName}</p>
+      <p class="t-caption">{t.blog.authorRole}</p>
+    </div>
+    <p class="t-body-sm author-card__bio">{t.blog.authorBio}</p>
+    <div class="flex flex-wrap gap-4">
+      <a href={routeUrl(locale, 'about')} class="text-link">{t.nav.about}</a>
+      <a href={SOCIAL_LINKS.github.url} target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
+      <a href={SOCIAL_LINKS.email.url} class="text-link">{SITE_CONFIG.email}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .author-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 640px) {
+    .author-card {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: var(--space-6);
+    }
+  }
+
+  .author-card__monogram {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--band-dark-bg);
+    color: var(--palette-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .author-card__bio {
+    color: var(--color-text-secondary);
+  }
+</style>

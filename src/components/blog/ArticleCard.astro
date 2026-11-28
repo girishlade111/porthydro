@@ -1,0 +1,152 @@
+---
+import { Image } from 'astro:assets';
+import type { LocaleCode } from '../../config/locales';
+import { blogArticleUrl, blogCategoryUrl } from '../../config/routes';
+import type { BlogEntry } from '../../lib/articles';
+import { formatLocalizedDate } from '../../lib/dates';
+import { estimateReadingMinutes } from '../../lib/reading-time';
+import { getTranslations } from '../../i18n/utils';
+import Icon from '../common/Icon.astro';
+
+export interface Props {
+  entry: BlogEntry;
+  locale: LocaleCode;
+  featured?: boolean;
+}
+
+const { entry, locale, featured = false } = Astro.props;
+const t = getTranslations(locale);
+const d = entry.data;
+const minutes = estimateReadingMinutes(entry.body || '', locale);
+const categoryLabel = t.blog.categories[d.category];
+const searchBlob = `${d.title} ${d.description} ${categoryLabel} ${d.tags.join(' ')}`;
+---
+
+<article
+  class={`article-card surface-card surface-card--interactive ${featured ? 'article-card--featured' : ''}`}
+  data-article-card
+  data-category={d.category}
+  data-published-ts={d.publishedAt.getTime()}
+  data-search-text={searchBlob}
+  data-reveal="up"
+>
+  <a href={blogArticleUrl(locale, d.slug)} class="article-card__media" tabindex="-1" aria-hidden="true">
+    <Image src={d.cover.image} alt={d.cover.alt} width={1200} height={675} class="article-card__img" />
+  </a>
+
+  <div class="article-card__content stack-sm">
+    <div class="article-card__meta">
+      <a href={blogCategoryUrl(locale, d.category)} class="t-eyebrow article-card__cat">
+        {categoryLabel}
+      </a>
+      {d.draft && <span class="badge badge--warn">{t.blog.draftNoticeTitle}</span>}
+    </div>
+
+    <h3 class={featured ? 't-h2' : 't-h3'}>
+      <a href={blogArticleUrl(locale, d.slug)} class="article-card__title">
+        {d.title}
+      </a>
+    </h3>
+
+    <p class="t-body-sm article-card__desc">{d.description}</p>
+
+    <div class="article-card__footer">
+      <div class="t-mono article-card__details">
+        <time datetime={d.publishedAt.toISOString()}>
+          {formatLocalizedDate(d.publishedAt, locale)}
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>{t.blog.estimatedPrefix} {minutes} {t.blog.readingTimeSuffix}</span>
+      </div>
+
+      <a href={blogArticleUrl(locale, d.slug)} class="text-link">
+        <span>{t.home.journal.readMore}</span>
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .article-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    height: 100%;
+  }
+
+  .article-card[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .article-card--featured {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-8);
+    }
+  }
+
+  .article-card__media {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+  }
+
+  .article-card__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform var(--duration-standard) var(--ease-standard);
+  }
+
+  .article-card:hover .article-card__img {
+    transform: scale(1.02);
+  }
+
+  .article-card__content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .article-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .article-card__cat {
+    color: var(--color-accent);
+  }
+
+  .article-card__title:hover {
+    color: var(--color-accent);
+  }
+
+  .article-card__desc {
+    color: var(--color-text-secondary);
+    flex: 1;
+  }
+
+  .article-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .article-card__details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+import { LOCALE_META, type LocaleCode } from '../config/locales';
+import { SITE_CONFIG } from '../config/site';
+import { getTranslations } from '../i18n/utils';
+import Header from '../components/navigation/Header.astro';
+import Footer from '../components/navigation/Footer.astro';
+import SEO from '../components/seo/SEO.astro';
+import '../styles/global.css';
+
+import latinFontUrl from '../styles/fonts/latin.css?url';
+import latinExtFontUrl from '../styles/fonts/latin-ext.css?url';
+import ruFontUrl from '../styles/fonts/ru.css?url';
+import jaFontUrl from '../styles/fonts/ja.css?url';
+import zhFontUrl from '../styles/fonts/zh.css?url';
+import koFontUrl from '../styles/fonts/ko.css?url';
+
+export interface Props {
+  locale: LocaleCode;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  alternatePaths?: Partial<Record<LocaleCode, string>>;
+  ogType?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  schemaNodes?: Array<Record<string, unknown>>;
+}
+
+const {
+  locale,
+  title,
+  description,
+  canonicalPath,
+  alternatePaths,
+  ogType = 'website',
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  schemaNodes = [],
+} = Astro.props;
+
+const meta = LOCALE_META[locale];
+const t = getTranslations(locale);
+
+const fontUrlMap: Record<LocaleCode, string> = {
+  en: latinFontUrl,
+  pt: latinExtFontUrl,
+  fr: latinExtFontUrl,
+  ru: ruFontUrl,
+  ja: jaFontUrl,
+  zh: zhFontUrl,
+  ko: koFontUrl,
+};
+const activeFontUrl = fontUrlMap[locale];
+---
+
+<!doctype html>
+<html lang={meta.htmlLang} data-theme="light" data-theme-pref="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href={activeFontUrl} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var pref = localStorage.getItem('gl-theme-preference') || 'system';
+          var effective =
+            pref === 'light' || pref === 'dark'
+              ? pref
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = effective;
+          document.documentElement.dataset.themePref = pref;
+        } catch (e) {}
+      })();
+    </script>
+
+    <SEO
+      title={title}
+      description={description}
+      locale={locale}
+      canonicalPath={canonicalPath}
+      alternatePaths={alternatePaths}
+      ogType={ogType}
+      noindex={noindex}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      schemaNodes={schemaNodes}
+    />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">{t.a11y.skipToContent}</a>
+
+    {SITE_CONFIG.previewDrafts && (
+      <div class="staging-ribbon no-print" role="status">
+        <div class="container">
+          <p class="t-mono staging-ribbon__text">{t.meta.stagingNotice}</p>
+        </div>
+      </div>
+    )}
+
+    <Header locale={locale} currentPath={canonicalPath} alternatePaths={alternatePaths} />
+
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer locale={locale} alternatePaths={alternatePaths} />
+
+    <script>
+      import '../scripts/theme.ts';
+      import '../scripts/navigation.ts';
+      import '../scripts/motion/index.ts';
+    </script>
+  </body>
+</html>
+
+<style>
+  .staging-ribbon {
+    background-color: var(--palette-forest);
+    color: var(--palette-obsidian-text);
+    border-bottom: 1px solid var(--band-forest-border);
+    padding-block: 0.45rem;
+  }
+
+  .staging-ribbon__text {
+    font-size: 0.75rem;
+  }
+</style>
