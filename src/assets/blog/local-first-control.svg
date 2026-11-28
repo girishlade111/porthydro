@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#F5F2EA"/>
+  <rect x="100" y="96" width="1000" height="483" stroke="#D7DCD2" stroke-width="1.5"/>
+  <circle cx="600" cy="338" r="188" stroke="#163E32" stroke-width="1.5"/>
+  <circle cx="600" cy="338" r="120" stroke="#91703C" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <rect x="540" y="278" width="120" height="120" fill="#FCFAF5" stroke="#171B18" stroke-width="1.5"/>
+  <path d="M220 338H412M788 338H980" stroke="#555D55" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <text x="100" y="74" fill="#555D55" font-family="monospace" font-size="18" letter-spacing="3">04 / LOCAL-FIRST BOUNDARY &amp; USER CONTROL</text>
+</svg>

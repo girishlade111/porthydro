@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#F5F2EA"/>
+  <rect x="180" y="130" width="360" height="430" fill="#FCFAF5" stroke="#171B18" stroke-width="1.5"/>
+  <rect x="660" y="130" width="360" height="430" fill="#FCFAF5" stroke="#163E32" stroke-width="1.5"/>
+  <path d="M540 345H660" stroke="#91703C" stroke-width="2"/>
+  <path d="M230 205H420M230 250H490M230 290H460M230 330H490M710 205H920M710 255H970M710 295H940M710 335H970" stroke="#555D55" stroke-width="1.5"/>
+  <text x="180" y="92" fill="#555D55" font-family="monospace" font-size="18" letter-spacing="3">08 / MARKDOWN SOURCE TO PORTABLE PDF</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#101310"/>
+  <path d="M80 90H1120M80 585H1120M140 50V625M1060 50V625" stroke="#2C342E" stroke-width="1"/>
+  <circle cx="420" cy="338" r="165" stroke="#C6A66B" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="420" cy="338" r="95" stroke="#77B69A" stroke-width="1.5"/>
+  <rect x="640" y="198" width="290" height="280" stroke="#F3F0E8" stroke-width="1.5"/>
+  <path d="M640 268H930M715 198V478M420 173V503M255 338H585" stroke="#2C342E" stroke-width="1.2"/>
+  <circle cx="420" cy="338" r="10" fill="#C6A66B"/>
+  <rect x="775" y="328" width="20" height="20" fill="#34785E"/>
+  <text x="160" y="135" fill="#A9AEA5" font-family="monospace" font-size="18" letter-spacing="3">01 / MECHANICAL SYSTEMS TO SOFTWARE</text>
+</svg>

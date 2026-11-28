@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#163E32"/>
+  <rect x="72" y="72" width="1056" height="531" stroke="#2C5E4E" stroke-width="1.5"/>
+  <rect x="140" y="170" width="280" height="335" fill="#0F2C23" stroke="#77B69A" stroke-width="1.5"/>
+  <rect x="460" y="170" width="280" height="335" fill="#0F2C23" stroke="#C6A66B" stroke-width="1.5"/>
+  <rect x="780" y="170" width="280" height="335" fill="#0F2C23" stroke="#F3F0E8" stroke-width="1.5"/>
+  <path d="M180 240H380M180 280H320M500 240H700M500 280H640M820 240H1020M820 280H960" stroke="#A6C4B8" stroke-width="1.5"/>
+  <circle cx="280" cy="405" r="34" stroke="#77B69A" stroke-width="1.5"/>
+  <rect x="566" y="371" width="68" height="68" stroke="#C6A66B" stroke-width="1.5"/>
+  <polygon points="920,371 954,439 886,439" stroke="#F3F0E8" stroke-width="1.5"/>
+  <text x="140" y="130" fill="#CDE0D8" font-family="monospace" font-size="18" letter-spacing="3">02 / LADESTACK ECOSYSTEM ARCHITECTURE</text>
+</svg>

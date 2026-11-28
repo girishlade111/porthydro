@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#0B0D0C"/>
+  <rect x="140" y="150" width="340" height="375" stroke="#2C342E" stroke-width="1.5"/>
+  <rect x="720" y="150" width="340" height="375" stroke="#C6A66B" stroke-width="1.5"/>
+  <circle cx="600" cy="338" r="56" stroke="#77B69A" stroke-width="1.5"/>
+  <path d="M480 338H544M656 338H720" stroke="#F3F0E8" stroke-width="1.5"/>
+  <path d="M190 230H430M190 280H390M190 330H420M770 230H1010M770 280H970M770 330H990" stroke="#7F877D" stroke-width="2"/>
+  <text x="140" y="105" fill="#A9AEA5" font-family="monospace" font-size="18" letter-spacing="3">07 / AI ASSISTANCE WITH HUMAN VERIFICATION</text>
+</svg>
