@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Staging / unconfirmed domain default. Update when PUBLIC_ALLOW_INDEXING=true and production domain is verified.
