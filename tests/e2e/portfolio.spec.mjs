@@ -1,51 +1,67 @@
-import { spawn } from "node:child_process";
 import assert from "node:assert/strict";
-import net from "node:net";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
 import { chromium } from "playwright";
 
 const PREVIEW_DRAFTS = process.argv.includes("--preview-drafts");
 
-function getFreePort() {
-  return new Promise((resolve, reject) => {
-    const srv = net.createServer();
-    srv.listen(0, "127.0.0.1", () => {
-      const addr = srv.address();
-      srv.close(() => resolve(addr.port));
+const MIME_TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".mjs": "application/javascript; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
+  ".woff": "font/woff",
+  ".json": "application/json; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".png": "image/png",
+  ".webp": "image/webp",
+};
+
+function startStaticServer() {
+  const distRoot = path.resolve("dist");
+  const server = http.createServer((req, res) => {
+    const reqPath = decodeURIComponent((req.url || "/").split("?")[0]);
+    const cleanRel = reqPath.replace(/^\/+/, "");
+    let target = path.join(distRoot, cleanRel);
+    if (fs.existsSync(target) && fs.statSync(target).isDirectory()) {
+      target = path.join(target, "index.html");
+    } else if (!fs.existsSync(target) && !path.extname(target)) {
+      const idx = path.join(target, "index.html");
+      if (fs.existsSync(idx)) target = idx;
+    }
+
+    if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
+      const notFoundPage = path.join(distRoot, "404.html");
+      res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+      if (fs.existsSync(notFoundPage)) {
+        fs.createReadStream(notFoundPage).pipe(res);
+      } else {
+        res.end("Not Found");
+      }
+      return;
+    }
+
+    const ext = path.extname(target).toLowerCase();
+    res.writeHead(200, { "Content-Type": MIME_TYPES[ext] || "application/octet-stream" });
+    fs.createReadStream(target).pipe(res);
+  });
+
+  return new Promise((resolve) => {
+    server.listen(0, "127.0.0.1", () => {
+      const addr = server.address();
+      resolve({ server, baseUrl: `http://127.0.0.1:${addr.port}` });
     });
-    srv.on("error", reject);
   });
 }
 
-async function waitForServer(url, timeoutMs = 20000) {
-  const start = Date.now();
-  while (Date.now() - start < timeoutMs) {
-    try {
-      const res = await fetch(url);
-      if (res.status < 500) return;
-    } catch {
-      // retry
-    }
-    await new Promise((r) => setTimeout(r, 250));
-  }
-  throw new Error(`Timed out waiting for Astro preview server at ${url}`);
-}
-
-const port = await getFreePort();
-const BASE_URL = `http://127.0.0.1:${port}`;
-
-const server = spawn(
-  process.execPath,
-  ["./node_modules/astro/astro.js", "preview", "--host", "127.0.0.1", "--port", String(port)],
-  {
-    stdio: ["ignore", "ignore", "ignore"],
-    shell: false,
-  },
-);
-
+const { server, baseUrl: BASE_URL } = await startStaticServer();
 const browser = await chromium.launch({ headless: true });
 
 try {
-  await waitForServer(BASE_URL);
 
   const expectedLangs = [
     { path: "/", lang: "en" },
@@ -207,5 +223,5 @@ try {
   );
 } finally {
   await browser.close();
-  server.kill();
+  server.close();
 }
