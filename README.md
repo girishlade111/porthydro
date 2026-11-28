@@ -1,179 +1,47 @@
-# PortHydro
+# Girish Lade x LadeStack Portfolio
 
-A modern web application built with TypeScript and Node.js.
+Production-ready, multilingual, static-first founder portfolio and product showcase for **Girish Balaso Lade** (`Girish Lade`) and **LadeStack**, built with pure **Astro**, **TypeScript**, **GSAP**, native Astro i18n, and Markdown Content Collections.
 
----
+## Architecture Highlights
 
-## Table of Contents
+- **Pure Astro Stack**: `.astro` components, TypeScript (`astro/tsconfigs/strict`), bespoke CSS custom properties design system, GSAP + ScrollTrigger, native Astro internationalization (`prefixDefaultLocale: false`), `@astrojs/sitemap`, `@astrojs/rss`, and Playwright E2E checks. No React, Vue, Svelte, Tailwind CSS, MDX, or external translation widgets.
+- **7 Supported Locales**: English (`en`, root `/`), Japanese (`ja`, `/ja/`), Simplified Chinese (`zh`, `/zh/`), Korean (`ko`, `/ko/`), Russian (`ru`, `/ru/`), Brazilian Portuguese (`pt`, `/pt/`), and French (`fr`, `/fr/`), with per-script `@fontsource/*` WOFF2 font stylesheets.
+- **Fact-Checked Sanitized Content**:
+  - 9 featured product case studies x 7 locales (`src/content/projects/`)
+  - 9 R&D lab tracks x 7 locales (`src/content/labs/`)
+  - 10 technical journal articles x 7 locales (`src/content/blog/`, marked `draft: true` and `reviewStatus: "pending-owner-review"` until owner sign-off)
+  - 6 policy and governance templates x 7 locales (`src/content/legal/`)
 
-- [Overview](#overview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Running the App](#running-the-app)
-- [Project Structure](#project-structure)
-- [Scripts](#scripts)
-- [Environment Variables](#environment-variables)
-- [Contributing](#contributing)
-- [License](#license)
-
----
-
-## Overview
-
-**PortHydro** is a TypeScript-based Node.js project designed for modern, scalable web development. It provides a clean foundation for building production-ready applications with strong typing, modular architecture, and developer-friendly tooling.
-
----
-
-## Features
-
-- TypeScript for type-safe development
-- Node.js backend with modern JavaScript patterns
-- Modular, scalable project structure
-- ESLint support for code quality
-- Environment-based configuration
-- Ready for CI/CD integration
-
----
-
-## Tech Stack
-
-| Layer        | Technology              |
-|--------------|-------------------------|
-| Language     | TypeScript              |
-| Runtime      | Node.js (v18+)          |
-| Package Mgr  | npm                     |
-| Linting      | ESLint + TSLint         |
-| IDE          | WebStorm / VS Code      |
-
----
-
-## Getting Started
-
-### Prerequisites
-
-Make sure you have the following installed on your system:
-
-- [Node.js](https://nodejs.org/) v18 or higher
-- [npm](https://www.npmjs.com/) v9 or higher
-- [Git](https://git-scm.com/)
-
-Verify installations:
-
-```bash
-node --version
-npm --version
-git --version
-```
-
-### Installation
-
-1. **Clone the repository:**
-
-```bash
-git clone https://github.com/girishlade111/porthydro.git
-cd porthydro
-```
-
-2. **Install dependencies:**
+## Quick Start
 
 ```bash
 npm install
-```
-
-3. **Set up environment variables:**
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and fill in the required values (see [Environment Variables](#environment-variables)).
-
-### Running the App
-
-**Development mode** (with hot reload):
-
-```bash
 npm run dev
 ```
 
-**Production build:**
+## Available Commands
 
-```bash
-npm run build
-npm start
-```
+- `npm run dev` - Start Astro development server (previews draft blog articles in dev mode).
+- `npm run build` - Build clean static production output into `dist/` (excludes `draft: true` blog articles).
+- `npm run build:preview` - Build `dist/` with `PUBLIC_PREVIEW_DRAFTS=true` for editorial review of drafts.
+- `npm run preview` - Serve the built `dist/` site locally.
+- `npm run check` - Run `astro check` and `tsc --noEmit`.
+- `npm run lint` - Run ESLint across Astro and TypeScript sources.
+- `npm run format:check` - Verify formatting with Prettier.
+- `npm run validate:content` - Verify content schemas, locale file counts, cross-locale parity, and forbidden pattern checks.
+- `npm run validate:translations` - Verify 100% key parity across all 7 translation dictionaries.
+- `npm run validate:routes` - Verify expected static HTML pages, case studies, RSS feeds, 404, and sitemap in `dist/`.
+- `npm run validate:links` - Verify internal links, `<html lang>`, canonical URLs, and `hreflang` attributes in `dist/`.
+- `npm run validate:public` - Scan `dist/` and `public/` for private data leaks, source maps, or prohibited indexing headers.
+- `npm run test:e2e` - Run Playwright browser tests across locales, viewports, theme persistence, filters, and JS-disabled fallback.
+- `npm run test` - Run `validate:all` followed by `test:e2e`.
 
----
+## Documentation
 
-## Project Structure
-
-```
-porthydro/
-├── src/                  # Source TypeScript files
-│   ├── index.ts          # Application entry point
-│   ├── routes/           # Route definitions
-│   ├── controllers/      # Request handlers
-│   ├── services/         # Business logic
-│   ├── models/           # Data models
-│   └── utils/            # Utility functions
-├── dist/                 # Compiled JavaScript output (auto-generated)
-├── tests/                # Unit and integration tests
-├── .env                  # Environment variables (not committed)
-├── .env.example          # Example environment file
-├── .gitignore            # Git ignore rules
-├── package.json          # Project manifest
-├── tsconfig.json         # TypeScript configuration
-└── README.md             # Project documentation
-```
-
----
-
-## Scripts
-
-| Command         | Description                                |
-|-----------------|--------------------------------------------|
-| `npm run dev`   | Start development server with hot reload   |
-| `npm run build` | Compile TypeScript to JavaScript           |
-| `npm start`     | Run compiled production build              |
-| `npm test`      | Run test suite                             |
-| `npm run lint`  | Run ESLint on source files                 |
-
----
-
-## Environment Variables
-
-Create a `.env` file in the root directory. Use `.env.example` as a template:
-
-| Variable        | Description                     | Default       |
-|-----------------|---------------------------------|---------------|
-| `PORT`          | Port the server listens on      | `3000`        |
-| `NODE_ENV`      | Application environment         | `development` |
-| `DATABASE_URL`  | Database connection string      | -             |
-| `API_KEY`       | External API key (if needed)    | -             |
-
----
-
-## Contributing
-
-Contributions are welcome! Follow these steps:
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature-name`
-3. Commit your changes: `git commit -m "feat: add your feature"`
-4. Push to your branch: `git push origin feature/your-feature-name`
-5. Open a Pull Request
-
-Please follow the [Conventional Commits](https://www.conventionalcommits.org/) specification for commit messages.
-
----
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-> Built with TypeScript and Node.js by [girishlade111](https://github.com/girishlade111)
+- [Architecture Overview](./docs/architecture.md)
+- [Design System](./docs/design-system.md)
+- [Localization Guide](./docs/localization-guide.md)
+- [Blog Authoring Guide](./docs/blog-authoring-guide.md)
+- [Article Template](./docs/article-template.md)
+- [Publication Checklist](./docs/publication-checklist.md)
+- [Deployment Guide](./docs/deployment-guide.md)

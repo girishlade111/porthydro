@@ -67,8 +67,8 @@ const activeFontUrl = fontUrlMap[locale];
     <script is:inline>
       (function () {
         try {
-          var pref = localStorage.getItem('gl-theme-preference') || 'system';
-          var effective =
+          const pref = localStorage.getItem('gl-theme-preference') || 'system';
+          const effective =
             pref === 'light' || pref === 'dark'
               ? pref
               : window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -76,7 +76,9 @@ const activeFontUrl = fontUrlMap[locale];
                 : 'light';
           document.documentElement.dataset.theme = effective;
           document.documentElement.dataset.themePref = pref;
-        } catch (e) {}
+        } catch {
+          // Storage unavailable
+        }
       })();
     </script>
 

@@ -96,8 +96,8 @@ const projects = defineCollection({
     ]),
     statusLabel: z.string(),
     verificationNote: z.string(),
-    url: z.string().url(),
-    repositoryUrl: z.string().url().optional(),
+    url: z.url(),
+    repositoryUrl: z.url().optional(),
     summary: z.string().min(20),
     problem: z.string().min(20),
     audience: z.string().min(10),
@@ -157,7 +157,7 @@ const labs = defineCollection({
       .array(
         z.object({
           label: z.string(),
-          url: z.string().url(),
+          url: z.url(),
         }),
       )
       .default([]),

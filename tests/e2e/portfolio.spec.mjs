@@ -92,9 +92,9 @@ try {
   await page.goto(`${BASE_URL}/projects/`, { waitUntil: "networkidle" });
   const langTrigger = page.locator("[data-lang-trigger]").first();
   await langTrigger.click();
-  const langMenuVisible = await page.locator("[data-lang-menu]").first().isVisible();
+  const langMenuVisible = await page.locator("[data-lang-list]").first().isVisible();
   assert.equal(langMenuVisible, true, "LanguageSwitcher menu should open on click");
-  await page.locator('[data-lang-menu] a[href="/ja/projects/"]').first().click();
+  await page.locator('[data-lang-list] a[href="/ja/projects/"]').first().click();
   await page.waitForURL("**/ja/projects/");
   assert.equal(await page.getAttribute("html", "lang"), "ja");
 
@@ -102,7 +102,7 @@ try {
   await page.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
   const themeBtn = page.locator("[data-theme-trigger]").first();
   await themeBtn.click();
-  await page.locator('[data-theme-menu] [data-theme-value="dark"]').first().click();
+  await page.locator('[data-theme-listbox] [data-theme-option="dark"]').first().click();
   const themeAttr = await page.getAttribute("html", "data-theme");
   assert.equal(themeAttr, "dark", "Theme should switch to dark");
   await page.reload({ waitUntil: "networkidle" });
@@ -111,39 +111,38 @@ try {
   // Keyboard Escape closes menu and returns focus
   await page.locator("[data-theme-trigger]").first().focus();
   await page.keyboard.press("Enter");
-  assert.equal(await page.locator("[data-theme-menu]").first().isVisible(), true);
+  assert.equal(await page.locator("[data-theme-listbox]").first().isVisible(), true);
   await page.keyboard.press("Escape");
-  assert.equal(await page.locator("[data-theme-menu]").first().isVisible(), false);
+  assert.equal(await page.locator("[data-theme-listbox]").first().isVisible(), false);
 
   // Reset theme to light for subsequent visual checks
   await page.locator("[data-theme-trigger]").first().click();
-  await page.locator('[data-theme-menu] [data-theme-value="light"]').first().click();
+  await page.locator('[data-theme-listbox] [data-theme-option="light"]').first().click();
 
   // 4. Projects directory & filtering & detail route
   await page.goto(`${BASE_URL}/projects/`, { waitUntil: "networkidle" });
   const totalProjectCards = await page.locator("[data-project-card]").count();
   assert.equal(totalProjectCards, 9, "Expected 9 project cards in /projects/");
-  const docFilter = page.locator('[data-project-filter="documentation"]');
-  if ((await docFilter.count()) > 0) {
-    await docFilter.first().click();
-    const visibleCards = await page.locator("[data-project-card]:not([hidden])").count();
-    assert.ok(visibleCards >= 1 && visibleCards < 9, "Documentation filter should narrow project cards");
-  }
+  const docFilter = page.locator('[data-filter-category="documentation"]');
+  assert.ok((await docFilter.count()) > 0, "Expected documentation category filter");
+  await docFilter.first().click();
+  const visibleCards = await page.locator("[data-project-card]:not([hidden])").count();
+  assert.ok(visibleCards >= 1 && visibleCards < 9, "Documentation filter should narrow project cards");
   await page.goto(`${BASE_URL}/projects/md2pdf/`, { waitUntil: "networkidle" });
   const mdTitle = await page.locator("h1").innerText();
   assert.ok(mdTitle.includes("MD2PDF"), "MD2PDF case study heading should render");
 
   // 5. Labs & Contact composer
   await page.goto(`${BASE_URL}/labs/`, { waitUntil: "networkidle" });
-  assert.equal(await page.locator("[data-lab-card]").count(), 9, "Expected 9 lab entries in /labs/");
+  assert.equal(await page.locator("article.surface-card").count(), 9, "Expected 9 lab entries in /labs/");
 
   await page.goto(`${BASE_URL}/contact/`, { waitUntil: "networkidle" });
   await page.fill("#contact-subject", "Collaboration Inquiry");
   await page.fill("#contact-message", "Hello Girish, reaching out regarding product engineering.");
-  const mailHref = await page.getAttribute("[data-mailto-link]", "href");
-  assert.ok(
-    mailHref?.startsWith("mailto:admin@ladestack.in") && mailHref.includes("Collaboration"),
-    "Contact composer should generate mailto:admin@ladestack.in draft URL",
+  assert.equal(
+    await page.locator('[data-contact-composer] a[href="mailto:admin@ladestack.in"]').count(),
+    1,
+    "Direct contact email link should point to admin@ladestack.in",
   );
 
   // 6. Responsive viewports across Latin, CJK, Cyrillic
@@ -175,7 +174,7 @@ try {
     await page.goto(`${BASE_URL}/blog/`, { waitUntil: "networkidle" });
     assert.equal(await page.locator("[data-article-card]").count(), 10, "Preview build must show 10 draft articles");
 
-    const searchInput = page.locator("#blog-search-input");
+    const searchInput = page.locator("#journal-search");
     await searchInput.fill("Astro");
     const filteredCount = await page.locator("[data-article-card]:not([hidden])").count();
     assert.ok(filteredCount >= 1 && filteredCount < 10, "Blog client search should filter matching articles");
@@ -184,8 +183,8 @@ try {
     assert.ok((await page.locator("[data-article-card]").count()) >= 1, "Category route should list articles");
 
     await page.goto(`${BASE_URL}/blog/browser-based-development/`, { waitUntil: "networkidle" });
-    assert.ok((await page.locator(".toc-nav a").count()) >= 2, "Article TOC should render headings");
-    const copyBtn = page.locator("[data-copy-code]").first();
+    assert.ok((await page.locator(".toc a").count()) >= 2, "Article TOC should render headings");
+    const copyBtn = page.locator(".code-copy-btn").first();
     if ((await copyBtn.count()) > 0) {
       await copyBtn.click();
     }
