@@ -34,6 +34,7 @@
   line-height: var(--leading-display);
   letter-spacing: -0.03em;
   font-weight: 500;
+  overflow-wrap: break-word;
 }
 
 .t-display-l {
@@ -41,6 +42,7 @@
   line-height: var(--leading-display);
   letter-spacing: -0.025em;
   font-weight: 500;
+  overflow-wrap: break-word;
 }
 
 .t-display-m {
@@ -48,6 +50,7 @@
   line-height: var(--leading-heading);
   letter-spacing: -0.02em;
   font-weight: 500;
+  overflow-wrap: break-word;
 }
 
 .t-h1 {
@@ -55,6 +58,7 @@
   line-height: var(--leading-display);
   letter-spacing: -0.025em;
   font-weight: 500;
+  overflow-wrap: break-word;
 }
 
 .t-h2 {
@@ -62,6 +66,7 @@
   line-height: var(--leading-heading);
   letter-spacing: -0.02em;
   font-weight: 500;
+  overflow-wrap: break-word;
 }
 
 .t-h3 {

@@ -151,13 +151,20 @@ function isActive(href: string): boolean {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 640px) {
+    .site-header__inner {
+      gap: var(--space-4);
+    }
   }
 
   .wordmark {
     display: inline-flex;
     align-items: baseline;
     gap: 0.45rem;
+    min-width: 0;
     min-height: 44px;
     padding-block: 0.5rem;
     white-space: nowrap;
@@ -166,19 +173,32 @@ function isActive(href: string): boolean {
   .wordmark__name {
     font-weight: 700;
     letter-spacing: -0.02em;
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
 
   .wordmark__sep {
+    display: none;
     color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: 0.875rem;
   }
 
   .wordmark__brand {
+    display: none;
     font-family: var(--font-mono);
     font-size: 0.875rem;
     color: var(--color-accent);
+  }
+
+  @media (min-width: 440px) {
+    .wordmark__name {
+      font-size: 1rem;
+    }
+
+    .wordmark__sep,
+    .wordmark__brand {
+      display: inline;
+    }
   }
 
   .desktop-nav {
