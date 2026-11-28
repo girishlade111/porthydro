@@ -17,5 +17,11 @@
   "bugs": {
     "url": "https://github.com/girishlade111/porthydro/issues"
   },
-  "homepage": "https://github.com/girishlade111/porthydro#readme"
+  "homepage": "https://github.com/girishlade111/porthydro#readme",
+  "dependencies": {
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
+    "gsap": "^3.15.1"
+  }
 }
