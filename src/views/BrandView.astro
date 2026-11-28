@@ -1,0 +1,264 @@
+---
+import type { LocaleCode } from '../config/locales';
+import { projectUrl, routeUrl, type StaticRouteKey } from '../config/routes';
+import { SITE_CONFIG } from '../config/site';
+import { getTranslations } from '../i18n/utils';
+import { getLocaleProjects } from '../lib/projects';
+import { buildBreadcrumbSchema, getDefaultAlternatePathMap } from '../lib/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import SectionHeading from '../components/common/SectionHeading.astro';
+import Icon from '../components/common/Icon.astro';
+
+export interface Props {
+  locale: LocaleCode;
+  mode: 'overview' | 'vision' | 'ecosystem' | 'roadmap';
+}
+
+const { locale, mode } = Astro.props;
+const t = getTranslations(locale);
+const b = t.ladestack;
+const projects = await getLocaleProjects(locale);
+
+const routeMap: Record<Props['mode'], StaticRouteKey> = {
+  overview: 'ladestack',
+  vision: 'ladestackVision',
+  ecosystem: 'ladestackEcosystem',
+  roadmap: 'ladestackRoadmap',
+};
+
+const activeRouteKey = routeMap[mode];
+const canonicalPath = routeUrl(locale, activeRouteKey);
+const alternatePaths = getDefaultAlternatePathMap((loc) => routeUrl(loc, activeRouteKey));
+
+const metaMap = {
+  overview: { title: b.pageTitle, desc: b.pageDescription, heading: b.heading, lead: b.lead },
+  vision: {
+    title: b.visionPage.pageTitle,
+    desc: b.visionPage.pageDescription,
+    heading: b.visionPage.heading,
+    lead: b.visionPage.lead,
+  },
+  ecosystem: {
+    title: b.ecosystemPage.pageTitle,
+    desc: b.ecosystemPage.pageDescription,
+    heading: b.ecosystemPage.heading,
+    lead: b.ecosystemPage.lead,
+  },
+  roadmap: {
+    title: b.roadmapPage.pageTitle,
+    desc: b.roadmapPage.pageDescription,
+    heading: b.roadmapPage.heading,
+    lead: b.roadmapPage.lead,
+  },
+};
+
+const current = metaMap[mode];
+const breadcrumbs = [
+  { label: 'Home', href: routeUrl(locale, 'home') },
+  { label: t.nav.ladestack, href: routeUrl(locale, 'ladestack') },
+  ...(mode !== 'overview'
+    ? [{ label: b.subNav.find((item) => item.routeKey === activeRouteKey)?.label || '' }]
+    : []),
+];
+const breadcrumbSchema = buildBreadcrumbSchema(
+  breadcrumbs.map((item) => ({ name: item.label, url: item.href || canonicalPath })),
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={current.title}
+  description={current.desc}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  schemaNodes={[breadcrumbSchema]}
+>
+  <section class="band--forest section--compact">
+    <div class="container stack-md">
+      <Breadcrumbs items={breadcrumbs} ariaLabel={t.a11y.breadcrumbLabel} />
+      <SectionHeading eyebrow={b.eyebrow} heading={current.heading} subheading={current.lead} as="h1" size="xl" />
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <nav aria-label={t.nav.ladestack} class="subnav">
+          {b.subNav.map((item) => (
+            <a
+              href={routeUrl(locale, item.routeKey)}
+              class="subnav__link"
+              aria-current={item.routeKey === activeRouteKey ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <a href={SITE_CONFIG.brandUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+          <span>{b.visitBrand}</span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {mode === 'overview' && (
+    <>
+      <section class="band--ivory section">
+        <div class="container grid-2">
+          <div class="stack-sm">
+            <h2 class="t-h3">{b.introTitle}</h2>
+            <p class="t-body">{b.introBody}</p>
+          </div>
+          <div class="stack-sm">
+            <h2 class="t-h3">{b.problemTitle}</h2>
+            <p class="t-body">{b.problemBody}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container split-asymmetric">
+          <h2 class="t-h2">{b.audienceTitle}</h2>
+          <div class="stack-sm">
+            {b.audiences.map((aud) => (
+              <div class="surface-card stack-sm">
+                <h3 class="t-h4">{aud.group}</h3>
+                <p class="t-body-sm">{aud.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="band--dark section">
+        <div class="container grid-2">
+          <div class="surface-card stack-sm">
+            <h2 class="t-h3">{b.founderNoteTitle}</h2>
+            <p class="t-body">{b.founderNoteBody}</p>
+          </div>
+          <div class="surface-card stack-sm">
+            <h2 class="t-h3">{b.privacyNoteTitle}</h2>
+            <p class="t-body">{b.privacyNoteBody}</p>
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+
+  {mode === 'vision' && (
+    <section class="band--ivory section">
+      <div class="container stack-xl">
+        <div class="grid-2">
+          <div class="surface-card stack-sm">
+            <h2 class="t-h3">{t.about.sections.visionTitle}</h2>
+            <p class="t-serif-italic t-body-lg">{b.visionPage.visionStatement}</p>
+            <p class="t-body-sm">{b.visionPage.visionDetail}</p>
+          </div>
+          <div class="surface-card stack-sm">
+            <h2 class="t-h3">{t.about.sections.missionTitle}</h2>
+            <p class="t-serif-italic t-body-lg">{b.visionPage.missionStatement}</p>
+            <p class="t-body-sm">{b.visionPage.missionDetail}</p>
+          </div>
+        </div>
+
+        <div class="stack-md">
+          <h2 class="t-h2">{b.visionPage.valuesTitle}</h2>
+          <div class="grid-2">
+            {t.home.philosophy.values.map((val) => (
+              <div class="surface-card stack-sm">
+                <span class="t-mono">{val.code}</span>
+                <h3 class="t-h4">{val.title}</h3>
+                <p class="t-body-sm">{val.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {mode === 'ecosystem' && (
+    <section class="band--ivory section">
+      <div class="container stack-xl">
+        {b.ecosystemPage.groups.map((grp) => (
+          <div class="stack-md">
+            <div class="stack-sm">
+              <h2 class="t-h2">{grp.category}</h2>
+              <p class="t-body-lg">{grp.description}</p>
+            </div>
+            <div class="grid-2">
+              {grp.projectSlugs
+                .map((slug) => projects.find((p) => p.data.slug === slug))
+                .filter(Boolean)
+                .map((proj) => (
+                  <article class="surface-card stack-sm">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="t-h3">
+                        <a href={projectUrl(locale, proj!.data.slug)}>{proj!.data.name}</a>
+                      </h3>
+                      <span class="badge">{proj!.data.statusLabel}</span>
+                    </div>
+                    <p class="t-body-sm">{proj!.data.summary}</p>
+                    <a href={projectUrl(locale, proj!.data.slug)} class="text-link">
+                      <span>{t.projects.viewCaseStudy}</span>
+                      <Icon name="arrow-right" size={15} />
+                    </a>
+                  </article>
+                ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {mode === 'roadmap' && (
+    <section class="band--ivory section">
+      <div class="container stack-lg">
+        <div class="notice-box">
+          <Icon name="info" size={18} class="notice-box__icon" />
+          <p class="t-body-sm">{b.roadmapPage.disclaimer}</p>
+        </div>
+        <div class="grid-3">
+          {b.roadmapPage.themes.map((theme) => (
+            <div class="surface-card stack-sm">
+              <h2 class="t-h4">{theme.area}</h2>
+              <p class="t-body-sm">{theme.direction}</p>
+              <hr />
+              <p class="t-caption">{theme.boundary}</p>
+            </div>
+          ))}
+        </div>
+        <div>
+          <a href={routeUrl(locale, 'labs')} class="btn btn--primary">
+            <span>{b.roadmapPage.labsCta}</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .subnav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+  }
+
+  .subnav__link[aria-current='page'] {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+    font-weight: 600;
+  }
+</style>

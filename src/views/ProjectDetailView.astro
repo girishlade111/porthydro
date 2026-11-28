@@ -1,0 +1,285 @@
+---
+import type { LocaleCode } from '../config/locales';
+import { projectUrl, routeUrl } from '../config/routes';
+import { getTranslations } from '../i18n/utils';
+import { getLocaleProjects, type ProjectEntry } from '../lib/projects';
+import { buildBreadcrumbSchema, getDefaultAlternatePathMap, toAbsoluteUrl } from '../lib/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import ProjectCover from '../components/common/ProjectCover.astro';
+import ProjectCard from '../components/projects/ProjectCard.astro';
+import Icon from '../components/common/Icon.astro';
+
+export interface Props {
+  locale: LocaleCode;
+  project: ProjectEntry;
+}
+
+const { locale, project } = Astro.props;
+const t = getTranslations(locale);
+const d = project.data;
+const labels = t.projects.detail;
+
+const allProjects = await getLocaleProjects(locale);
+const related = d.relatedSlugs
+  .map((slug) => allProjects.find((item) => item.data.slug === slug))
+  .filter((item): item is ProjectEntry => Boolean(item));
+const currentIndex = allProjects.findIndex((item) => item.data.slug === d.slug);
+const nextProject = allProjects[(currentIndex + 1) % allProjects.length];
+
+const canonicalPath = projectUrl(locale, d.slug);
+const alternatePaths = getDefaultAlternatePathMap((loc) => projectUrl(loc, d.slug));
+const breadcrumbs = [
+  { label: 'Home', href: routeUrl(locale, 'home') },
+  { label: t.nav.projects, href: routeUrl(locale, 'projects') },
+  { label: d.name },
+];
+
+const schemaNodes = [
+  {
+    '@type': 'SoftwareApplication',
+    name: d.name,
+    description: d.summary,
+    applicationCategory: d.categoryLabel,
+    url: d.url,
+    author: { '@id': `${toAbsoluteUrl('/')}#person` },
+  },
+  buildBreadcrumbSchema(breadcrumbs.map((b) => ({ name: b.label, url: b.href || canonicalPath }))),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${d.name} | ${t.nav.projects} | Girish Lade`}
+  description={d.summary}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  schemaNodes={schemaNodes}
+>
+  <section class="band--dark section--compact">
+    <div class="container stack-lg">
+      <Breadcrumbs items={breadcrumbs} ariaLabel={t.a11y.breadcrumbLabel} />
+
+      <div class="split-asymmetric">
+        <div class="stack-md">
+          <p class="t-eyebrow" style="color: var(--color-accent);">{d.categoryLabel}</p>
+          <h1 class="t-display-l">{d.name}</h1>
+          <p class="t-body-lg">{d.tagline}</p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href={d.url} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+              <span>{t.projects.visitProduct}</span>
+              <Icon name="arrow-up-right" size={16} />
+            </a>
+            {d.repositoryUrl && (
+              <a href={d.repositoryUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+                <span>{t.projects.viewRepository}</span>
+                <Icon name="arrow-up-right" size={16} />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="stack-sm">
+          <ProjectCover
+            name={d.name}
+            category={d.categoryLabel}
+            coverLabel={d.coverLabel}
+            coverMeta={d.coverMeta}
+            statusLabel={d.statusLabel}
+            palette={d.accentPalette}
+          />
+          <p class="t-caption">{labels.coverNote}</p>
+        </div>
+      </div>
+
+      <dl class="project-facts">
+        <div class="fact-item">
+          <dt class="t-mono fact-item__label">{labels.roleLabel}</dt>
+          <dd class="t-body-sm">{d.role}</dd>
+        </div>
+        <div class="fact-item">
+          <dt class="t-mono fact-item__label">{labels.categoryLabel}</dt>
+          <dd class="t-body-sm">{d.categoryLabel}</dd>
+        </div>
+        <div class="fact-item">
+          <dt class="t-mono fact-item__label">{labels.statusLabel}</dt>
+          <dd class="t-body-sm">{d.statusLabel}</dd>
+        </div>
+        <div class="fact-item">
+          <dt class="t-mono fact-item__label">{labels.verificationLabel}</dt>
+          <dd class="t-body-sm">{d.verificationNote}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band--ivory section">
+    <div class="container stack-xl">
+      <div class="grid-2">
+        <div class="surface-card stack-sm">
+          <h2 class="t-h3">{labels.problemTitle}</h2>
+          <p class="t-body">{d.problem}</p>
+        </div>
+        <div class="surface-card stack-sm">
+          <h2 class="t-h3">{labels.audienceTitle}</h2>
+          <p class="t-body">{d.audience}</p>
+        </div>
+      </div>
+
+      <div class="split-asymmetric">
+        <h2 class="t-h2">{labels.overviewTitle}</h2>
+        <p class="t-body-lg measure-prose">{d.overview}</p>
+      </div>
+
+      <hr />
+
+      <div class="stack-lg">
+        <h2 class="t-h2">{labels.useCasesTitle}</h2>
+        <div class="grid-3">
+          {d.useCases.map((uc, idx) => (
+            <article class="surface-card stack-sm" data-reveal="up">
+              <div class="flex items-center justify-between gap-2">
+                <span class="t-mono">0{idx + 1}</span>
+                <span class={`badge ${uc.proposed ? 'badge--warn' : 'badge--accent'}`}>
+                  {uc.proposed ? labels.proposedTag : labels.documentedTag}
+                </span>
+              </div>
+              <h3 class="t-h4">{uc.title}</h3>
+              <p class="t-body-sm">{uc.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack-xl">
+      <div class="grid-2">
+        <div class="stack-md">
+          <h2 class="t-h3">{labels.functionalityTitle}</h2>
+          <ul class="bullet-list stack-sm">
+            {d.documentedFunctionality.map((fn) => (
+              <li class="t-body-sm">{fn}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="stack-md">
+          <h2 class="t-h3">{labels.stackTitle}</h2>
+          <div class="flex flex-wrap gap-2">
+            {d.techStack.map((tech) => (
+              <span class="badge">{tech}</span>
+            ))}
+          </div>
+          <h3 class="t-h4 pt-2">{labels.architectureTitle}</h3>
+          <p class="t-body-sm">{d.architectureNotes}</p>
+          <div class="stack-sm">
+            {d.architectureLayers.map((layer) => (
+              <div class="surface-card">
+                <p class="t-mono" style="color: var(--color-accent);">{layer.layer}</p>
+                <p class="t-body-sm">{layer.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="grid-2">
+        <div class="surface-card stack-sm">
+          <h2 class="t-h3">{labels.designTitle}</h2>
+          <p class="t-body-sm">{d.designConsiderations}</p>
+        </div>
+        <div class="surface-card stack-sm">
+          <h2 class="t-h3">{labels.privacyTitle}</h2>
+          <p class="t-body-sm">{d.privacyConsiderations}</p>
+        </div>
+        <div class="surface-card stack-sm">
+          <h2 class="t-h3">{labels.limitationsTitle}</h2>
+          <ul class="bullet-list stack-sm">
+            {d.knownLimitations.map((lim) => (
+              <li class="t-body-sm">{lim}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="surface-card stack-sm">
+          <h2 class="t-h3">{labels.futureTitle}</h2>
+          <ul class="bullet-list stack-sm">
+            {d.futureDirections.map((fut) => (
+              <li class="t-body-sm">{fut}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band--ivory section--compact">
+    <div class="container stack-lg">
+      {related.length > 0 && (
+        <div class="stack-md">
+          <h2 class="t-h3">{labels.relatedTitle}</h2>
+          <div class="grid-2">
+            {related.slice(0, 2).map((rel) => (
+              <ProjectCard project={rel} locale={locale} showCover={false} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4">
+        <a href={routeUrl(locale, 'projects')} class="btn btn--secondary">
+          <Icon name="arrow-left" size={16} />
+          <span>{labels.backToProjects}</span>
+        </a>
+        {nextProject && nextProject.data.slug !== d.slug && (
+          <a href={projectUrl(locale, nextProject.data.slug)} class="btn btn--primary">
+            <span>{labels.nextProject}: {nextProject.data.name}</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .project-facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 768px) {
+    .project-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .project-facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .fact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .fact-item__label {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+  }
+
+  .bullet-list {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+</style>

@@ -1,0 +1,455 @@
+---
+import type { LocaleCode } from '../config/locales';
+import { labUrl, projectUrl, routeUrl } from '../config/routes';
+import { SOCIAL_LINKS } from '../config/social';
+import { getTranslations } from '../i18n/utils';
+import { getLocaleArticles } from '../lib/articles';
+import { getLocaleProjects } from '../lib/projects';
+import { getDefaultAlternatePathMap } from '../lib/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroMonogram from '../components/editorial/HeroMonogram.astro';
+import SectionHeading from '../components/common/SectionHeading.astro';
+import Icon from '../components/common/Icon.astro';
+import ProjectCard from '../components/projects/ProjectCard.astro';
+import ArticleCard from '../components/blog/ArticleCard.astro';
+
+export interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const h = t.home;
+
+const allProjects = await getLocaleProjects(locale);
+const featuredProjects = allProjects.filter((p) => p.data.featured).slice(0, 4);
+const ecosystemProjects = allProjects;
+const articles = (await getLocaleArticles(locale)).slice(0, 3);
+
+const canonicalPath = routeUrl(locale, 'home');
+const alternatePaths = getDefaultAlternatePathMap((loc) => routeUrl(loc, 'home'));
+---
+
+<BaseLayout
+  locale={locale}
+  title={h.pageTitle}
+  description={h.pageDescription}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+>
+  <!-- SECTION 02: CINEMATIC EDITORIAL HERO (Obsidian Dark) -->
+  <section class="band--dark hero-section" data-hero-root>
+    <div class="container hero-grid">
+      <div class="hero-copy stack-md">
+        <p class="t-eyebrow hero-eyebrow" data-hero-eyebrow>{h.hero.eyebrow}</p>
+
+        <h1 class="t-display-xl hero-title">
+          <span class="hero-line" data-hero-line>{h.hero.headlineLine1}</span>
+          <span class="hero-line t-serif-italic hero-serif" data-hero-line>{h.hero.headlineSerif}</span>
+          <span class="hero-line" data-hero-line>{h.hero.headlineLine2}</span>
+        </h1>
+
+        <p class="t-body-lg hero-sub" data-hero-sub>{h.hero.subheading}</p>
+
+        <div class="flex flex-wrap items-center gap-4 hero-actions" data-hero-cta>
+          <a href={routeUrl(locale, 'projects')} class="btn btn--primary" data-magnetic>
+            <span data-magnetic-inner>{h.hero.primaryCta}</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href={routeUrl(locale, 'about')} class="btn btn--secondary">
+            <span>{h.hero.secondaryCta}</span>
+          </a>
+        </div>
+
+        <div class="hero-meta t-mono" data-hero-meta>
+          <span>{h.hero.metaLocation}</span>
+          <span aria-hidden="true">·</span>
+          <span>{h.hero.metaRole}</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <HeroMonogram
+          caption={h.hero.monogramCaption}
+          location={h.hero.metaLocation}
+          role={h.hero.metaRole}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: PERSONAL INTRODUCTION (Warm Ivory) -->
+  <section class="band--ivory section">
+    <div class="container split-asymmetric">
+      <SectionHeading eyebrow={h.intro.eyebrow} heading={h.intro.heading} size="l" />
+      <div class="stack-md" data-reveal="up">
+        <p class="t-body-lg intro-lead">{h.intro.body1}</p>
+        <p class="t-body intro-body">{h.intro.body2}</p>
+        <div class="pt-2">
+          <a href={routeUrl(locale, 'about')} class="text-link">
+            <span>{h.intro.cta}</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: FEATURED WORK (Obsidian Dark) -->
+  <section class="band--dark section">
+    <div class="container stack-xl">
+      <div class="section-header-row">
+        <SectionHeading
+          eyebrow={h.featured.eyebrow}
+          heading={h.featured.heading}
+          subheading={h.featured.subheading}
+          size="l"
+        />
+        <a href={routeUrl(locale, 'projects')} class="btn btn--secondary">
+          <span>{h.featured.allProjects}</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="grid-2">
+        {featuredProjects.map((project) => (
+          <ProjectCard project={project} locale={locale} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: LADESTACK BRAND FEATURE (Restrained Forest Green) -->
+  <section class="band--forest section">
+    <div class="container stack-xl">
+      <div class="split-asymmetric">
+        <SectionHeading eyebrow={h.brandFeature.eyebrow} heading={h.brandFeature.heading} size="l" />
+        <div class="stack-md" data-reveal="up">
+          <p class="t-body-lg brand-lead">{h.brandFeature.body1}</p>
+          <p class="t-body brand-body">{h.brandFeature.body2}</p>
+          <div>
+            <a href={routeUrl(locale, 'ladestack')} class="btn btn--primary">
+              <span>{h.brandFeature.cta}</span>
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <hr data-reveal="divider" />
+
+      <div class="grid-3">
+        {h.brandFeature.pillars.map((pillar) => (
+          <div class="pillar-item stack-sm" data-reveal="up">
+            <h3 class="t-h4">{pillar.title}</h3>
+            <p class="t-body-sm pillar-item__detail">{pillar.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06: PRODUCT ECOSYSTEM INDEX (Warm Ivory) -->
+  <section class="band--ivory section">
+    <div class="container stack-lg">
+      <div class="section-header-row">
+        <SectionHeading
+          eyebrow={h.ecosystem.eyebrow}
+          heading={h.ecosystem.heading}
+          subheading={h.ecosystem.subheading}
+        />
+        <a href={routeUrl(locale, 'labs')} class="text-link">
+          <span>{h.ecosystem.labsCta}</span>
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+
+      <div class="ecosystem-list" data-reveal="up">
+        {ecosystemProjects.map((project, idx) => (
+          <div class="editorial-row editorial-row--3">
+            <span class="t-mono ecosystem-row__num">{String(idx + 1).padStart(2, '0')} · {project.data.categoryLabel}</span>
+            <div class="stack-sm">
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="t-h4">
+                  <a href={projectUrl(locale, project.data.slug)} class="ecosystem-row__title">
+                    {project.data.name}
+                  </a>
+                </h3>
+                <span class={`badge ${project.data.statusKey === 'experimental-pending' ? 'badge--warn' : ''}`}>
+                  {project.data.statusLabel}
+                </span>
+              </div>
+              <p class="t-body-sm ecosystem-row__desc">{project.data.tagline}</p>
+            </div>
+            <a href={projectUrl(locale, project.data.slug)} class="text-link">
+              <span>{h.featured.viewProject}</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 07: TECHNICAL EXPERTISE (Light Paper / Subtle Surface) -->
+  <section class="section expertise-section">
+    <div class="container stack-lg">
+      <div class="section-header-row">
+        <SectionHeading
+          eyebrow={h.expertise.eyebrow}
+          heading={h.expertise.heading}
+          subheading={h.expertise.subheading}
+        />
+        <a href={routeUrl(locale, 'skills')} class="text-link">
+          <span>{h.expertise.cta}</span>
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+
+      <div class="grid-2">
+        {t.skills.groups.slice(0, 6).map((group) => (
+          <div class="surface-card stack-sm" data-reveal="up">
+            <h3 class="t-h4">{group.title}</h3>
+            <p class="t-body-sm expertise-card__summary">{group.summary}</p>
+            <div class="flex flex-wrap gap-2">
+              {group.strengthItems.slice(0, 5).map((item) => (
+                <span class="badge">{item}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 08: BUILDING PHILOSOPHY (Obsidian Dark) -->
+  <section class="band--dark section">
+    <div class="container split-asymmetric">
+      <div class="stack-md">
+        <SectionHeading eyebrow={h.philosophy.eyebrow} heading={h.philosophy.heading} />
+        <a href={routeUrl(locale, 'aboutPhilosophy')} class="text-link">
+          <span>{h.philosophy.cta}</span>
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+
+      <ol class="philosophy-list">
+        {h.philosophy.values.map((val) => (
+          <li class="editorial-row philosophy-item" data-reveal="up">
+            <span class="t-mono philosophy-item__code">{val.code}</span>
+            <div class="stack-sm">
+              <h3 class="t-h4">{val.title}</h3>
+              <p class="t-body-sm philosophy-item__desc">{val.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION 09: DEVELOPMENT PROCESS PREVIEW (Warm Ivory) -->
+  <section class="band--ivory section">
+    <div class="container stack-lg">
+      <div class="section-header-row">
+        <SectionHeading eyebrow={h.processPreview.eyebrow} heading={h.processPreview.heading} />
+        <a href={routeUrl(locale, 'process')} class="text-link">
+          <span>{h.processPreview.cta}</span>
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+
+      <ol class="process-grid" data-process-list>
+        {h.processPreview.steps.map((step) => (
+          <li class="surface-card process-card stack-sm" data-process-item>
+            <span class="t-mono process-card__num">{step.num}</span>
+            <h3 class="t-h4">{step.title}</h3>
+            <p class="t-body-sm process-card__sum">{step.summary}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION 10: JOURNAL PREVIEW (Warm Ivory / Paper) -->
+  <section class="section">
+    <div class="container stack-lg">
+      <div class="section-header-row">
+        <SectionHeading
+          eyebrow={h.journal.eyebrow}
+          heading={h.journal.heading}
+          subheading={h.journal.subheading}
+        />
+        <a href={routeUrl(locale, 'blog')} class="btn btn--secondary">
+          <span>{h.journal.allArticles}</span>
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+
+      {articles.length > 0 ? (
+        <div class="stack-md">
+          {articles.map((entry, idx) => (
+            <ArticleCard entry={entry} locale={locale} featured={idx === 0} />
+          ))}
+        </div>
+      ) : (
+        <div class="notice-box" data-reveal="up">
+          <Icon name="info" size={20} class="notice-box__icon" />
+          <div class="stack-sm">
+            <h3 class="t-h4">{h.journal.emptyNoticeTitle}</h3>
+            <p class="t-body-sm">{h.journal.emptyNoticeBody}</p>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- SECTION 11: CONTACT CTA (Forest Green) -->
+  <section class="band--forest section">
+    <div class="container split-asymmetric">
+      <SectionHeading eyebrow={h.contactCta.eyebrow} heading={h.contactCta.heading} size="l" />
+      <div class="stack-md" data-reveal="up">
+        <p class="t-body-lg">{h.contactCta.body}</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href={SOCIAL_LINKS.email.url} class="btn btn--primary">
+            <Icon name="mail" size={16} />
+            <span>{SOCIAL_LINKS.email.label}</span>
+          </a>
+          <a href={routeUrl(locale, 'contact')} class="btn btn--secondary">
+            <span>{h.contactCta.contactPageCta}</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+        <div class="flex flex-wrap gap-6 pt-2">
+          <a href={SOCIAL_LINKS.github.url} target="_blank" rel="noopener noreferrer" class="text-link">
+            <span>GitHub</span>
+            <Icon name="arrow-up-right" size={14} />
+          </a>
+          <a href={SOCIAL_LINKS.linkedin.url} target="_blank" rel="noopener noreferrer" class="text-link">
+            <span>LinkedIn</span>
+            <Icon name="arrow-up-right" size={14} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-section {
+    padding-block: clamp(3.5rem, 7vw, 6.5rem) clamp(4rem, 7vw, 7rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-12);
+    }
+  }
+
+  .hero-eyebrow {
+    color: var(--color-accent);
+  }
+
+  .hero-title {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-line {
+    display: block;
+  }
+
+  .hero-serif {
+    color: var(--palette-gold);
+  }
+
+  .hero-sub {
+    max-width: 54ch;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section-header-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    align-items: flex-start;
+  }
+
+  @media (min-width: 900px) {
+    .section-header-row {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+  }
+
+  .intro-lead,
+  .brand-lead {
+    color: var(--color-text-primary);
+  }
+
+  .intro-body,
+  .brand-body,
+  .pillar-item__detail,
+  .ecosystem-row__desc,
+  .expertise-card__summary,
+  .philosophy-item__desc,
+  .process-card__sum {
+    color: var(--color-text-secondary);
+  }
+
+  .ecosystem-row__num {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+  }
+
+  .ecosystem-row__title:hover {
+    color: var(--color-accent);
+  }
+
+  .philosophy-item {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+
+  .philosophy-item__code,
+  .process-card__num {
+    color: var(--color-accent);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 640px) {
+    .process-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .process-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

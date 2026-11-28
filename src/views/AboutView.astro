@@ -1,0 +1,276 @@
+---
+import type { LocaleCode } from '../config/locales';
+import { routeUrl, type StaticRouteKey } from '../config/routes';
+import { getTranslations } from '../i18n/utils';
+import { buildBreadcrumbSchema, getDefaultAlternatePathMap } from '../lib/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import SectionHeading from '../components/common/SectionHeading.astro';
+
+export interface Props {
+  locale: LocaleCode;
+  mode: 'profile' | 'education' | 'journey' | 'philosophy';
+}
+
+const { locale, mode } = Astro.props;
+const t = getTranslations(locale);
+const a = t.about;
+
+const routeMap: Record<Props['mode'], StaticRouteKey> = {
+  profile: 'about',
+  education: 'aboutEducation',
+  journey: 'aboutJourney',
+  philosophy: 'aboutPhilosophy',
+};
+
+const activeRouteKey = routeMap[mode];
+const canonicalPath = routeUrl(locale, activeRouteKey);
+const alternatePaths = getDefaultAlternatePathMap((loc) => routeUrl(loc, activeRouteKey));
+
+const pageMetaMap = {
+  profile: { title: a.pageTitle, desc: a.pageDescription, heading: a.heading, lead: a.lead },
+  education: {
+    title: a.educationPage.pageTitle,
+    desc: a.educationPage.pageDescription,
+    heading: a.educationPage.heading,
+    lead: a.educationPage.lead,
+  },
+  journey: {
+    title: a.journeyPage.pageTitle,
+    desc: a.journeyPage.pageDescription,
+    heading: a.journeyPage.heading,
+    lead: a.journeyPage.lead,
+  },
+  philosophy: {
+    title: a.philosophyPage.pageTitle,
+    desc: a.philosophyPage.pageDescription,
+    heading: a.philosophyPage.heading,
+    lead: a.philosophyPage.lead,
+  },
+};
+
+const currentMeta = pageMetaMap[mode];
+const breadcrumbs = [
+  { label: 'Home', href: routeUrl(locale, 'home') },
+  { label: t.nav.about, href: routeUrl(locale, 'about') },
+  ...(mode !== 'profile'
+    ? [{ label: a.subNav.find((item) => item.routeKey === activeRouteKey)?.label || '' }]
+    : []),
+];
+
+const breadcrumbSchema = buildBreadcrumbSchema(
+  breadcrumbs.map((b) => ({ name: b.label, url: b.href || canonicalPath })),
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={currentMeta.title}
+  description={currentMeta.desc}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  ogType="profile"
+  schemaNodes={[breadcrumbSchema]}
+>
+  <section class="band--dark section--compact">
+    <div class="container stack-md">
+      <Breadcrumbs items={breadcrumbs} ariaLabel={t.a11y.breadcrumbLabel} />
+      <SectionHeading eyebrow={a.eyebrow} heading={currentMeta.heading} subheading={currentMeta.lead} as="h1" size="xl" />
+      <nav aria-label={t.nav.about} class="subnav">
+        {a.subNav.map((item) => (
+          <a
+            href={routeUrl(locale, item.routeKey)}
+            class="subnav__link"
+            aria-current={item.routeKey === activeRouteKey ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  {mode === 'profile' && (
+    <>
+      <section class="band--ivory section">
+        <div class="container split-asymmetric">
+          <h2 class="t-h2">{a.sections.identityTitle}</h2>
+          <dl class="identity-list">
+            {a.sections.identityItems.map((row) => (
+              <div class="editorial-row identity-row">
+                <dt class="t-mono identity-row__label">{row.label}</dt>
+                <dd class="t-body identity-row__val">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container split-asymmetric">
+          <h2 class="t-h2">{a.sections.storyTitle}</h2>
+          <div class="stack-md measure-prose">
+            {a.sections.storyParagraphs.map((p) => (
+              <p class="t-body">{p}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="band--forest section">
+        <div class="container split-asymmetric">
+          <h2 class="t-h2">{a.sections.whyLadestackTitle}</h2>
+          <div class="stack-md measure-prose">
+            {a.sections.whyLadestackParagraphs.map((p) => (
+              <p class="t-body">{p}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="band--ivory section">
+        <div class="container grid-2">
+          <div class="surface-card stack-sm">
+            <h2 class="t-h3">{a.sections.visionTitle}</h2>
+            <p class="t-serif-italic t-body-lg">{a.sections.visionStatement}</p>
+            <p class="t-body-sm">{a.sections.visionBody}</p>
+          </div>
+          <div class="surface-card stack-sm">
+            <h2 class="t-h3">{a.sections.missionTitle}</h2>
+            <p class="t-serif-italic t-body-lg">{a.sections.missionStatement}</p>
+            <p class="t-body-sm">{a.sections.missionBody}</p>
+          </div>
+          <div class="surface-card stack-sm">
+            <h2 class="t-h3">{a.sections.designPhilTitle}</h2>
+            <p class="t-body-sm">{a.sections.designPhilBody}</p>
+          </div>
+          <div class="surface-card stack-sm">
+            <h2 class="t-h3">{a.sections.engPhilTitle}</h2>
+            <p class="t-body-sm">{a.sections.engPhilBody}</p>
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+
+  {mode === 'education' && (
+    <>
+      <section class="band--ivory section">
+        <div class="container stack-lg">
+          <h2 class="t-h2">{a.educationPage.formalTitle}</h2>
+          <div class="stack-sm">
+            {a.educationPage.stages.map((st) => (
+              <div class="surface-card grid-2">
+                <div class="stack-sm">
+                  <span class="t-eyebrow">{st.stage}</span>
+                  <h3 class="t-h3">{st.institution}</h3>
+                </div>
+                <div class="stack-sm">
+                  <p class="t-body"><strong>{st.field}</strong></p>
+                  <p class="t-body-sm">{st.status}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="notice-box">
+            <p class="t-body-sm">{a.educationPage.accuracyNote}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container stack-lg">
+          <div class="split-asymmetric">
+            <h2 class="t-h2">{a.educationPage.selfDirectedTitle}</h2>
+            <p class="t-body-lg measure-prose">{a.educationPage.selfDirectedBody}</p>
+          </div>
+          <hr />
+          <h2 class="t-h3">{a.educationPage.principlesTitle}</h2>
+          <div class="grid-3">
+            {a.educationPage.principles.map((p) => (
+              <div class="surface-card stack-sm">
+                <h3 class="t-h4">{p.title}</h3>
+                <p class="t-body-sm">{p.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+
+  {mode === 'journey' && (
+    <section class="band--ivory section">
+      <div class="container stack-md">
+        {a.journeyPage.timeline.map((item) => (
+          <article class="editorial-row editorial-row--3" data-reveal="up">
+            <span class="t-mono">{item.stage}</span>
+            <h2 class="t-h3">{item.title}</h2>
+            <p class="t-body measure-prose">{item.summary}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {mode === 'philosophy' && (
+    <section class="band--ivory section">
+      <div class="container stack-lg">
+        <h2 class="t-h2">{a.philosophyPage.valuesTitle}</h2>
+        <div class="grid-2">
+          {a.philosophyPage.values.map((val) => (
+            <div class="surface-card stack-sm" data-reveal="up">
+              <span class="t-mono">{val.code}</span>
+              <h3 class="t-h4">{val.title}</h3>
+              <p class="t-body-sm">{val.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+  }
+
+  .subnav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+  }
+
+  .subnav__link[aria-current='page'] {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+    font-weight: 600;
+  }
+
+  .identity-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 768px) {
+    .identity-row {
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+  }
+
+  .identity-row__label {
+    color: var(--color-text-muted);
+  }
+</style>

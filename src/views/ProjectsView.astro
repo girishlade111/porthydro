@@ -1,0 +1,223 @@
+---
+import type { LocaleCode } from '../config/locales';
+import { routeUrl } from '../config/routes';
+import { getTranslations } from '../i18n/utils';
+import { getLocaleProjects } from '../lib/projects';
+import { buildBreadcrumbSchema, getDefaultAlternatePathMap } from '../lib/seo';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/common/Breadcrumbs.astro';
+import SectionHeading from '../components/common/SectionHeading.astro';
+import ProjectCard from '../components/projects/ProjectCard.astro';
+import Icon from '../components/common/Icon.astro';
+
+export interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const p = t.projects;
+
+const allProjects = await getLocaleProjects(locale);
+const coreProjects = allProjects.filter((item) => item.data.statusKey !== 'experimental-pending');
+const experimentalProjects = allProjects.filter(
+  (item) => item.data.statusKey === 'experimental-pending',
+);
+
+const categories = Array.from(
+  new Map(allProjects.map((item) => [item.data.categoryKey, item.data.categoryLabel])).entries(),
+);
+const statuses = Array.from(
+  new Map(allProjects.map((item) => [item.data.statusKey, item.data.statusLabel])).entries(),
+);
+
+const canonicalPath = routeUrl(locale, 'projects');
+const alternatePaths = getDefaultAlternatePathMap((loc) => routeUrl(loc, 'projects'));
+const breadcrumbs = [
+  { label: 'Home', href: routeUrl(locale, 'home') },
+  { label: t.nav.projects },
+];
+const schemaNodes = [
+  {
+    '@type': 'CollectionPage',
+    name: p.pageTitle,
+    description: p.pageDescription,
+  },
+  buildBreadcrumbSchema(breadcrumbs.map((b) => ({ name: b.label, url: b.href || canonicalPath }))),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={p.pageTitle}
+  description={p.pageDescription}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  schemaNodes={schemaNodes}
+>
+  <section class="band--dark section--compact">
+    <div class="container stack-md">
+      <Breadcrumbs items={breadcrumbs} ariaLabel={t.a11y.breadcrumbLabel} />
+      <SectionHeading eyebrow={p.eyebrow} heading={p.heading} subheading={p.lead} as="h1" size="xl" />
+    </div>
+  </section>
+
+  <section class="band--ivory section" data-project-directory>
+    <div class="container stack-xl">
+      <div class="filter-bar surface-card stack-md">
+        <div class="filter-bar__top">
+          <div class="search-field">
+            <label for="project-search" class="sr-only">{p.searchLabel}</label>
+            <Icon name="search" size={16} class="search-field__icon" />
+            <input
+              id="project-search"
+              type="search"
+              class="search-field__input"
+              placeholder={p.searchPlaceholder}
+              data-project-search
+            />
+          </div>
+          <div class="flex items-center gap-4">
+            <p class="t-mono filter-count">
+              <span data-project-count>{allProjects.length}</span> {p.countLabel}
+            </p>
+            <button type="button" class="btn btn--secondary" data-filter-clear>
+              {p.clearFilters}
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-groups">
+          <div class="filter-pills" role="group" aria-label={p.allCategories}>
+            <button type="button" class="filter-pill" data-filter-category="all" aria-pressed="true">
+              {p.allCategories}
+            </button>
+            {categories.map(([key, label]) => (
+              <button type="button" class="filter-pill" data-filter-category={key} aria-pressed="false">
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div class="filter-pills" role="group" aria-label={p.allStatuses}>
+            <button type="button" class="filter-pill" data-filter-status="all" aria-pressed="true">
+              {p.allStatuses}
+            </button>
+            {statuses.map(([key, label]) => (
+              <button type="button" class="filter-pill" data-filter-status={key} aria-pressed="false">
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        {coreProjects.map((project) => (
+          <ProjectCard project={project} locale={locale} />
+        ))}
+      </div>
+
+      {experimentalProjects.length > 0 && (
+        <div class="stack-md pt-4">
+          <hr />
+          <div class="stack-sm">
+            <h2 class="t-h3">{p.experimentalGroupTitle}</h2>
+            <p class="t-body-sm">{p.experimentalGroupNote}</p>
+          </div>
+          <div class="grid-2">
+            {experimentalProjects.map((project) => (
+              <ProjectCard project={project} locale={locale} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="notice-box" data-project-empty hidden role="status">
+        <Icon name="info" size={18} class="notice-box__icon" />
+        <div class="stack-sm">
+          <h3 class="t-h4">{p.emptyStateTitle}</h3>
+          <p class="t-body-sm">{p.emptyStateBody}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/filters.ts';
+  </script>
+</BaseLayout>
+
+<style>
+  .filter-bar__top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .filter-bar__top {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .search-field {
+    position: relative;
+    flex: 1;
+    max-width: 480px;
+  }
+
+  .search-field__icon {
+    position: absolute;
+    left: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .search-field__input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.625rem 0.875rem 0.625rem 2.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-background);
+  }
+
+  .filter-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .filter-pill {
+    min-height: 40px;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background);
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+  }
+
+  .filter-pill[aria-pressed='true'] {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+    font-weight: 600;
+  }
+
+  .filter-count {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+  }
+</style>
