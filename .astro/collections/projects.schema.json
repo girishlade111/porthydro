@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 2
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 2
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "en",
+        "ja",
+        "zh",
+        "ko",
+        "ru",
+        "pt",
+        "fr"
+      ]
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "featured": {
+      "default": false,
+      "type": "boolean"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2
+    },
+    "tagline": {
+      "type": "string",
+      "minLength": 4
+    },
+    "categoryKey": {
+      "type": "string",
+      "enum": [
+        "platform",
+        "developer-tools",
+        "documents",
+        "measurement",
+        "career",
+        "image-utilities",
+        "interactive",
+        "file-management"
+      ]
+    },
+    "categoryLabel": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "statusKey": {
+      "type": "string",
+      "enum": [
+        "indexed-unverified",
+        "landing-readable",
+        "repo-documented",
+        "published-unverified",
+        "experimental-pending"
+      ]
+    },
+    "statusLabel": {
+      "type": "string"
+    },
+    "verificationNote": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "repositoryUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20
+    },
+    "problem": {
+      "type": "string",
+      "minLength": 20
+    },
+    "audience": {
+      "type": "string",
+      "minLength": 10
+    },
+    "overview": {
+      "type": "string",
+      "minLength": 40
+    },
+    "useCases": {
+      "minItems": 3,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "proposed": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "title",
+          "description"
+        ]
+      }
+    },
+    "documentedFunctionality": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "architectureNotes": {
+      "type": "string"
+    },
+    "architectureLayers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "layer": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "layer",
+          "detail"
+        ]
+      }
+    },
+    "techStack": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "designConsiderations": {
+      "type": "string"
+    },
+    "privacyConsiderations": {
+      "type": "string"
+    },
+    "knownLimitations": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "futureDirections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coverLabel": {
+      "type": "string"
+    },
+    "coverMeta": {
+      "type": "string"
+    },
+    "accentPalette": {
+      "type": "string",
+      "enum": [
+        "obsidian",
+        "forest",
+        "gold",
+        "slate"
+      ]
+    },
+    "relatedSlugs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "slug",
+    "locale",
+    "order",
+    "name",
+    "tagline",
+    "categoryKey",
+    "categoryLabel",
+    "role",
+    "statusKey",
+    "statusLabel",
+    "verificationNote",
+    "url",
+    "summary",
+    "problem",
+    "audience",
+    "overview",
+    "useCases",
+    "documentedFunctionality",
+    "architectureNotes",
+    "architectureLayers",
+    "techStack",
+    "designConsiderations",
+    "privacyConsiderations",
+    "knownLimitations",
+    "futureDirections",
+    "coverLabel",
+    "coverMeta",
+    "accentPalette",
+    "relatedSlugs"
+  ]
+}

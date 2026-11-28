@@ -1,19 +1,41 @@
 {
   "name": "porthydro",
   "version": "1.0.0",
-  "description": "A modern web application built with TypeScript and Node.js.",
-  "main": "index.js",
+  "description": "Multilingual portfolio and product showcase for Girish Lade and LadeStack, built with pure Astro, TypeScript, GSAP, native i18n, and Markdown Content Collections.",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:preview": "node -e \"process.env.PUBLIC_PREVIEW_DRAFTS='true'; const { execSync } = await import('node:child_process'); execSync('npx astro build', { stdio: 'inherit', env: process.env });\"",
+    "preview": "astro preview",
+    "check": "astro check && tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**/*.{astro,ts,js,css,md,json}\" \"scripts/**/*.{mjs,js}\" \"tests/**/*.mjs\"",
+    "format:check": "prettier --check \"src/**/*.{astro,ts,js,css,md,json}\" \"scripts/**/*.{mjs,js}\" \"tests/**/*.mjs\"",
+    "validate:content": "node scripts/validate-content.mjs",
+    "validate:translations": "node scripts/validate-translations.mjs",
+    "validate:routes": "node scripts/validate-routes.mjs",
+    "validate:links": "node scripts/validate-links.mjs",
+    "validate:public": "node scripts/validate-public.mjs",
+    "validate:all": "npm run validate:content && npm run validate:translations && npm run check && npm run lint && npm run build && npm run validate:routes && npm run validate:links && npm run validate:public",
+    "test:e2e": "node tests/e2e/portfolio.spec.mjs",
+    "test": "npm run validate:all && npm run test:e2e"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/girishlade111/porthydro.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "keywords": [
+    "astro",
+    "typescript",
+    "gsap",
+    "portfolio",
+    "ladestack",
+    "i18n",
+    "markdown"
+  ],
+  "author": "Girish Balaso Lade",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/girishlade111/porthydro/issues"
   },
