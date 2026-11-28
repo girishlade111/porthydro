@@ -176,8 +176,10 @@ try {
   if (!PREVIEW_DRAFTS) {
     await page.goto(`${BASE_URL}/blog/`, { waitUntil: "networkidle" });
     assert.equal(await page.locator("[data-article-card]").count(), 0, "Production build must show 0 draft articles");
-    const draftRes = await page.goto(`${BASE_URL}/blog/browser-based-development/`);
-    assert.equal(draftRes?.status(), 404, "Draft article URL must return 404 in production build");
+    const draftRes = await page.request.get(`${BASE_URL}/blog/browser-based-development/`);
+    assert.equal(draftRes.status(), 404, "Draft article URL must return 404 in production build");
+    const draftHtml = await draftRes.text();
+    assert.ok(draftHtml.includes("404"), "Draft article 404 response should serve custom 404 page");
   } else {
     await page.goto(`${BASE_URL}/blog/`, { waitUntil: "networkidle" });
     assert.equal(await page.locator("[data-article-card]").count(), 10, "Preview build must show 10 draft articles");
