@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#163E32"/>
+  <rect x="160" y="150" width="400" height="375" fill="#0F2C23" stroke="#CDE0D8" stroke-width="1.5"/>
+  <rect x="640" y="150" width="400" height="375" fill="#0F2C23" stroke="#C6A66B" stroke-width="1.5"/>
+  <circle cx="360" cy="338" r="95" stroke="#77B69A" stroke-width="1.5"/>
+  <rect x="745" y="243" width="190" height="190" stroke="#C6A66B" stroke-width="1.5"/>
+  <path d="M560 338H640" stroke="#F3F0E8" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="160" y="108" fill="#CDE0D8" font-family="monospace" font-size="18" letter-spacing="3">10 / CLIENT-SIDE PDF &amp; IMAGE PROCESSING</text>
+</svg>
