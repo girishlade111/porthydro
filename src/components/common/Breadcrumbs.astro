@@ -1,0 +1,23 @@
+---
+import type { BreadcrumbItem } from '../../i18n/translations/types';
+
+export interface Props {
+  items: BreadcrumbItem[];
+  ariaLabel: string;
+}
+
+const { items, ariaLabel } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label={ariaLabel}>
+  {items.map((item, idx) => (
+    <>
+      {idx > 0 && <span class="breadcrumbs__sep" aria-hidden="true">/</span>}
+      {item.href && idx < items.length - 1 ? (
+        <a href={item.href}>{item.label}</a>
+      ) : (
+        <span aria-current={idx === items.length - 1 ? 'page' : undefined}>{item.label}</span>
+      )}
+    </>
+  ))}
+</nav>

@@ -1,0 +1,31 @@
+---
+export interface Props {
+  eyebrow?: string;
+  heading: string;
+  subheading?: string;
+  as?: 'h1' | 'h2' | 'h3';
+  size?: 'xl' | 'l' | 'm';
+}
+
+const { eyebrow, heading, subheading, as = 'h2', size = 'm' } = Astro.props;
+const HeadingTag = as;
+const headingClass = size === 'xl' ? 't-h1' : size === 'l' ? 't-h2' : 't-display-m';
+---
+
+<div class="section-heading stack-sm" data-reveal="up">
+  {eyebrow && <p class="t-eyebrow section-heading__eyebrow">{eyebrow}</p>}
+  <HeadingTag class={`${headingClass} section-heading__title`}>{heading}</HeadingTag>
+  {subheading && <p class="t-body-lg section-heading__sub">{subheading}</p>}
+</div>
+
+<style>
+  .section-heading__eyebrow {
+    color: var(--color-accent);
+  }
+  .section-heading__title {
+    max-width: 22ch;
+  }
+  .section-heading__sub {
+    max-width: 60ch;
+  }
+</style>

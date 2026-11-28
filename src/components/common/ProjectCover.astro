@@ -1,0 +1,139 @@
+---
+export interface Props {
+  name: string;
+  category: string;
+  coverLabel: string;
+  coverMeta: string;
+  statusLabel: string;
+  palette?: 'obsidian' | 'forest' | 'gold' | 'slate';
+  compact?: boolean;
+}
+
+const {
+  name,
+  category,
+  coverLabel,
+  coverMeta,
+  statusLabel,
+  palette = 'obsidian',
+  compact = false,
+} = Astro.props;
+---
+
+<div class={`project-cover project-cover--${palette} ${compact ? 'project-cover--compact' : ''}`}>
+  <div class="project-cover__grid" aria-hidden="true"></div>
+  <div class="project-cover__top">
+    <span class="t-mono project-cover__code">{coverLabel}</span>
+    <span class="t-mono project-cover__status">{statusLabel}</span>
+  </div>
+  <div class="project-cover__center">
+    <p class="t-eyebrow project-cover__cat">{category}</p>
+    <p class="project-cover__name">{name}</p>
+  </div>
+  <div class="project-cover__bottom">
+    <span class="t-mono project-cover__meta">{coverMeta}</span>
+    <span class="project-cover__mark" aria-hidden="true">GL · LS</span>
+  </div>
+</div>
+
+<style>
+  .project-cover {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .project-cover--compact {
+    min-height: 210px;
+  }
+
+  .project-cover--obsidian {
+    background-color: #101310;
+    color: #f3f0e8;
+    border-color: #2c342e;
+  }
+
+  .project-cover--forest {
+    background-color: #163e32;
+    color: #f3f0e8;
+    border-color: #2c5e4e;
+  }
+
+  .project-cover--gold {
+    background-color: #181611;
+    color: #f3f0e8;
+    border-color: #463a24;
+  }
+
+  .project-cover--slate {
+    background-color: #181d1a;
+    color: #f3f0e8;
+    border-color: #303934;
+  }
+
+  .project-cover__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(243, 240, 232, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(243, 240, 232, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+  }
+
+  .project-cover__top,
+  .project-cover__center,
+  .project-cover__bottom {
+    position: relative;
+    z-index: 1;
+  }
+
+  .project-cover__top,
+  .project-cover__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .project-cover__code,
+  .project-cover__meta {
+    color: #a9aea5;
+    font-size: 0.75rem;
+  }
+
+  .project-cover__status {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(198, 166, 107, 0.45);
+    color: #d9be89;
+  }
+
+  .project-cover__cat {
+    color: #c6a66b;
+    margin-bottom: var(--space-2);
+  }
+
+  .project-cover__name {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #fcfaf5;
+  }
+
+  .project-cover__mark {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #77b69a;
+  }
+</style>
