@@ -1,0 +1,63 @@
+{
+  "id": "ls-image-compressor",
+  "slug": "ls-image-compressor",
+  "locale": "ko",
+  "order": 7,
+  "featured": true,
+  "name": "LS Image Compressor",
+  "tagline": "브라우저 내에서 수행하는 클라이언트 측 이미지 압축, 크기 조정 및 포맷 변환.",
+  "categoryKey": "image-utilities",
+  "categoryLabel": "이미지 유틸리티 / 크리에이티브 생산성",
+  "role": "제품 제작자 / 저장소 관리자",
+  "statusKey": "repo-documented",
+  "statusLabel": "저장소 문서화됨",
+  "verificationNote": "Image-Compressor 저장소 README 및 LadeStack 문서를 근거로 하며 라이브 도메인 동작과 모든 포맷의 EXIF 제거 여부는 수동 검증되지 않았습니다.",
+  "url": "https://img.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/Image-Compressor",
+  "summary": "품질 조절, 최대 해상도 설정, 목표 파일 크기 지정, 클립보드 붙여넣기, JPEG/PNG/WebP 변환을 기기 내에서 처리하는 브라우저 이미지 최적화 도구.",
+  "problem": "웹사이트나 제출 양식 용량 제한에 맞춰 이미지를 줄이려 할 때 개인 사진을 외부 서버로 올려야 하는 광고성 웹사이트를 거치는 경우가 많습니다.",
+  "audience": "프론트엔드 개발자, 학생, 콘텐츠 크리에이터 및 업로드 제한에 맞춰 이미지를 준비하는 일반 사용자.",
+  "overview": "LS Image Compressor는 별도의 가입이나 불필요한 파일 업로드 없이 브라우저 Canvas API 등을 통해 기기 내부에서 이미지를 압축하고 변환하도록 설계되었습니다.",
+  "useCases": [
+    {
+      "title": "더 빠른 웹페이지를 위한 이미지 최적화",
+      "description": "정적 사이트나 웹 앱에 넣기 전 사진 크기를 줄이고 WebP 같은 경량 포맷으로 변환합니다.",
+      "proposed": false
+    },
+    {
+      "title": "양식 및 이메일 첨부 한도에 맞추기",
+      "description": "지원서 포털이나 이메일 용량 제한에 맞도록 해상도와 목표 KB 용량을 조정합니다.",
+      "proposed": false
+    },
+    {
+      "title": "서버 업로드 없이 개인 이미지 처리",
+      "description": "원본 이미지를 외부 변환 서버로 전송하지 않고 브라우저에서 로컬 처리를 우선합니다.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "품질 슬라이더, 최대 너비·높이 제한, 목표 용량 제어",
+    "JPEG, PNG, WebP 간 포맷 변환",
+    "클립보드 이미지 붙여넣기 및 PWA 오프라인 지향 설계"
+  ],
+  "architectureNotes": "계정 로그인 없이 브라우저 Canvas API와 클라이언트 인코딩 흐름으로 이미지 버퍼를 로컬 변환합니다.",
+  "architectureLayers": [
+    { "layer": "입력", "detail": "파일 선택, 드래그 앤 드롭, 클립보드 붙여넣기" },
+    { "layer": "처리", "detail": "브라우저 Canvas 크기 조정, 품질 인코딩, 포맷 변환" },
+    { "layer": "전달", "detail": "클라이언트 직접 다운로드 및 PWA 캐싱 설계" }
+  ],
+  "techStack": ["TypeScript", "Canvas API", "JPEG / PNG / WebP", "Clipboard API", "PWA Design"],
+  "designConsiderations": "단일 화면에서 즉각적인 시각 비교와 빠른 제어에 집중했습니다.",
+  "privacyConsiderations": "저장소는 로컬 처리와 EXIF 제거 개념을 다루고 있으나 절대적인 프라이버시 보장은 실제 배포 빌드의 포맷별 검증이 필요합니다.",
+  "knownLimitations": [
+    "라이브 도메인의 런타임 동작은 소스 조사 중 독립 확인되지 않았습니다.",
+    "압축률과 EXIF 제거 여부는 출력 포맷과 브라우저 인코더에 따라 달라집니다."
+  ],
+  "futureDirections": [
+    "라이브 배포 정합성 확인 및 일괄 ZIP 내보내기 검증"
+  ],
+  "coverLabel": "LS-07 / IMAGE TOOLS",
+  "coverMeta": "img.ladestack.in · Client-Side Canvas",
+  "accentPalette": "obsidian",
+  "relatedSlugs": ["ls-pdf", "md2pdf", "gb-coder"]
+}

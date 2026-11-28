@@ -1,0 +1,64 @@
+{
+  "id": "md2pdf",
+  "slug": "md2pdf",
+  "locale": "ko",
+  "order": 4,
+  "featured": true,
+  "name": "MD2PDF",
+  "tagline": "Markdown 노트와 저장소 문서를 깔끔하게 인쇄 가능한 PDF로 변환.",
+  "categoryKey": "documentation",
+  "categoryLabel": "Markdown 출판 / 문서화",
+  "role": "LadeStack 소속 제작자 및 제품 오너",
+  "statusKey": "repo-documented",
+  "statusLabel": "저장소 문서화됨",
+  "verificationNote": "ReadmePDF 저장소 README와 LadeStack 카탈로그를 기반으로 하며, 조사 당시 직결 도메인이 502 게이트웨이 오류를 반환해 현재 라이브 가용성은 미확정입니다.",
+  "url": "https://md2pdf.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/ReadmePDF",
+  "summary": "Markdown 텍스트, 로컬 .md 파일, 호환되는 GitHub 저장소 문서를 읽기 좋은 PDF와 다중 챕터 문서 북으로 변환하는 개발자용 출판 도구(구 ReadmePDF).",
+  "problem": "표, 코드 블록, 수학 수식이 포함된 기술 Markdown을 일반 브라우저 인쇄만으로 깔끔한 페이지 분할 PDF나 다중 파일 책자로 만들기는 번거롭습니다.",
+  "audience": "개발자, 테크니컬 라이터, 학생, 연구자 및 오픈소스 메인테이너.",
+  "overview": "MD2PDF는 단일 파일 변환을 넘어 저장소의 여러 Markdown 챕터를 골라 순서를 배치하고 표지와 목차를 생성해 통합 문서 북으로 내보내는 워크플로우를 문서화하고 있습니다.",
+  "useCases": [
+    {
+      "title": "기술 노트와 README를 공유 가능한 PDF로 변환",
+      "description": "제목, 표, 코드 블록이 담긴 GitHub-Flavored Markdown을 작성해 인수인계나 오프라인 열람용 PDF로 내보냅니다.",
+      "proposed": false
+    },
+    {
+      "title": "다중 파일 문서 북 엮기",
+      "description": "저장소의 여러 가이드 문서를 선택해 챕터 순서를 정하고 목차를 붙여 온보딩이나 교육용 패키지로 만듭니다.",
+      "proposed": false
+    },
+    {
+      "title": "일관된 학술 및 전문 문서 제작",
+      "description": "KaTeX 수식 조판, 정제된 HTML 출력, 구문 강조, 인쇄 레이아웃 설정과 브라우저 로컬 초안 이력을 결합합니다.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "DOMPurify 정제를 적용한 GitHub-Flavored Markdown 파싱",
+    "KaTeX 수식 렌더링 및 코드 구문 강조",
+    "표지 및 목차가 포함된 다중 챕터 문서 북 조립",
+    "IndexedDB 로컬 초안 기록 및 ZIP 내보내기 옵션"
+  ],
+  "architectureNotes": "Astro 기반 웹 프레즌스에 클라이언트 측 GFM 파싱, DOMPurify, KaTeX, pdf-lib/인쇄 CSS, 그리고 저장소 가져오기 시 명시적 GitHub 요청을 결합했습니다.",
+  "architectureLayers": [
+    { "layer": "파싱 및 안전성", "detail": "GFM 파서, DOMPurify 정제, KaTeX, 구문 강조" },
+    { "layer": "PDF 및 내보내기", "detail": "인쇄 CSS 레이아웃, pdf-lib 폰트 임베딩, JSZip 패키징" },
+    { "layer": "저장 및 외부 조회", "detail": "IndexedDB 로컬 초안 및 명시적 GitHub 저장소 페치" }
+  ],
+  "techStack": ["Astro", "Markdown / GFM", "DOMPurify", "KaTeX", "pdf-lib", "JSZip", "IndexedDB"],
+  "designConsiderations": "정갈한 인쇄 타이포그래피, 예측 가능한 페이지 나눔, 읽기 쉬운 코드 블록을 우선합니다.",
+  "privacyConsiderations": "로컬 Markdown 변환은 브라우저에서 처리되지만 GitHub에서 챕터를 가져올 때는 명시적 네트워크 요청이 발생합니다.",
+  "knownLimitations": [
+    "소스 조사 당시 도메인에서 502 오류가 반환되어 현재 배포 정상 작동 여부가 확정되지 않았습니다.",
+    "저장소는 과거 ReadmePDF 이름을 유지하고 있으며 현재 제품 정체성은 MD2PDF입니다."
+  ],
+  "futureDirections": [
+    "라이브 배포 가용성 점검 및 비라틴 문자 폰트 임베딩 사례 검증"
+  ],
+  "coverLabel": "LS-04 / PUBLISHING",
+  "coverMeta": "md2pdf.ladestack.in · GFM + KaTeX + PDF",
+  "accentPalette": "gold",
+  "relatedSlugs": ["ls-pdf", "gb-coder", "ladestack"]
+}

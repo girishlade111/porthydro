@@ -1,0 +1,63 @@
+{
+  "id": "swift-resume",
+  "slug": "swift-resume",
+  "locale": "ko",
+  "order": 6,
+  "featured": false,
+  "name": "Swift Resume",
+  "tagline": "A4 실시간 미리보기, 로컬 초안 저장, PDF 내보내기를 갖춘 구조화 이력서 빌더.",
+  "categoryKey": "career",
+  "categoryLabel": "커리어 생산성",
+  "role": "제품 제작자",
+  "statusKey": "repo-documented",
+  "statusLabel": "저장소 문서화됨",
+  "verificationNote": "swift-resume-builder 저장소 README 및 LadeStack 문서에 근거하며 라이브 도메인 동작과 전체 템플릿 개수는 수동 검증되지 않았습니다.",
+  "url": "https://resume.ladestack.in/",
+  "repositoryUrl": "https://github.com/girishlade111/swift-resume-builder",
+  "summary": "학력, 경력, 기술, 프로젝트 입력 폼과 템플릿 선택, A4 라이브 미리보기, PDF 내보내기, 브라우저 로컬 초안 저장을 제공하는 무료 이력서 빌더.",
+  "problem": "학생과 구직자는 문서 편집기에서 여백과 줄맞춤을 잡느라 시간을 쓰거나, PDF 다운로드 단계에서 결제를 요구하는 도구에 부딪히기 쉽습니다.",
+  "audience": "학생, 졸업 예정자 및 구조화된 이력서를 준비하는 구직자.",
+  "overview": "Swift Resume은 섹션별 입력 폼과 A4 실시간 미리보기, PDF 출력 기능을 하나로 묶어 페이지 여백과 싸우지 않고도 읽기 좋은 이력서를 만들 수 있게 설계되었습니다.",
+  "useCases": [
+    {
+      "title": "첫 전문 이력서 작성하기",
+      "description": "복잡한 출판 도구를 배우지 않고도 학력, 기술 스택, 프로젝트, 연락처를 일관된 레이아웃으로 정리합니다.",
+      "proposed": false
+    },
+    {
+      "title": "지원 기회에 맞춰 이력서 다듬기",
+      "description": "요약 문구와 핵심 프로젝트를 수정하면서 A4 실시간 미리보기에서 레이아웃 변화를 바로 확인합니다.",
+      "proposed": false
+    },
+    {
+      "title": "깔끔하고 이식 가능한 지원 문서 내보내기",
+      "description": "의무적인 호스팅 계정 없이 브라우저에 저장된 초안으로부터 인쇄용 PDF를 생성합니다.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "인적 사항, 학력, 경력, 프로젝트용 구조화 입력 폼",
+    "템플릿 선택 및 A4 실시간 레이아웃 미리보기",
+    "브라우저 로컬 초안 저장 및 PDF 내보내기"
+  ],
+  "architectureNotes": "React와 TypeScript로 폼 상태를 제어하고 인쇄/PDF 레이아웃 렌더링 및 브라우저 로컬 저장소와 연결했습니다.",
+  "architectureLayers": [
+    { "layer": "편집 폼", "detail": "React + TypeScript 기반 섹션 폼과 실시간 상태 동기화" },
+    { "layer": "미리보기·출력", "detail": "A4 라이브 미리보기 캔버스 및 인쇄용 PDF 내보내기" },
+    { "layer": "영속성", "detail": "초안 유지를 위한 브라우저 로컬 저장" }
+  ],
+  "techStack": ["React", "TypeScript", "A4 Print Layout", "PDF Export", "Local Persistence"],
+  "designConsiderations": "채용 담당자의 가독성과 ATS 친화적 구조를 설계 목표로 삼았습니다.",
+  "privacyConsiderations": "초안은 사용자 브라우저에 보관되므로 브라우저 데이터 정리에 대비해 완성본 PDF를 주기적으로 내보내는 것이 좋습니다.",
+  "knownLimitations": [
+    "라이브 배포 상태와 정확한 템플릿 수는 소스 조사에서 직접 테스트되지 않았습니다.",
+    "ATS 친화 서식은 설계 목표일 뿐 자동 서류 통과나 채용 결과를 보장하지 않습니다."
+  ],
+  "futureDirections": [
+    "PDF 출력과 함께 백업용 JSON 가져오기/내보내기 지원"
+  ],
+  "coverLabel": "LS-06 / CAREER",
+  "coverMeta": "resume.ladestack.in · A4 라이브 미리보기",
+  "accentPalette": "slate",
+  "relatedSlugs": ["md2pdf", "ls-pdf", "ladestack"]
+}

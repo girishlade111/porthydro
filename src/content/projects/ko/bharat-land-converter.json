@@ -1,0 +1,61 @@
+{
+  "id": "bharat-land-converter",
+  "slug": "bharat-land-converter",
+  "locale": "ko",
+  "order": 5,
+  "featured": false,
+  "name": "Bharat Land Converter",
+  "tagline": "인도의 지역별 전통 토지 면적 단위와 표준 단위를 연결하는 지역 인식 변환기.",
+  "categoryKey": "measurement",
+  "categoryLabel": "공학 / 지역 측정 단위",
+  "role": "제품 제작자",
+  "statusKey": "published-unverified",
+  "statusLabel": "색인됨 / 공식 수치 미감사",
+  "verificationNote": "색인된 인터페이스 내용과 페이지 제목은 확인했으나 주·지역 공식 토지대장 기준에 대한 수치 감사는 수행되지 않았습니다.",
+  "url": "https://land.ladestack.in/",
+  "summary": "제곱피트, 제곱미터, 에이커, 헥타르 같은 표준 단위와 Guntha, Bigha, Biswa, Kattha, Dhur, Kanal, Marla, Cent, Ground 같은 지역 단위를 함께 변환하는 브라우저 도구.",
+  "problem": "인도의 토지 면적 논의에서는 표준 단위와 지역 전통 단위가 혼용되며 Bigha처럼 주마다 실제 기준 면적이 달라지는 경우가 많습니다.",
+  "audience": "부동산 구매자, 학생, 토목·농업 학습자 및 인도 지역 단위를 비교하려는 일반 사용자.",
+  "overview": "Bharat Land Converter는 단순 산술뿐 아니라 지역 맥락을 전면에 배치하여 마하라슈트라, 우타르프라데시, 비하르, 라자스탄 등 지역별 참고 환산 기준을 명확히 비교하게 합니다.",
+  "useCases": [
+    {
+      "title": "지역 단위와 표준 토지 단위 비교",
+      "description": "Guntha나 Cent 같은 익숙한 지역 단위로 면적을 입력하면 제곱피트, 제곱미터, 에이커, 헥타르의 근사 환산값을 즉시 확인할 수 있습니다.",
+      "proposed": false
+    },
+    {
+      "title": "주별 측정 차이 이해하기",
+      "description": "Bigha처럼 같은 이름을 가진 단위가 선택한 인도 주나 지역에 따라 어떻게 다른 참고 면적을 가리키는지 살펴봅니다.",
+      "proposed": false
+    },
+    {
+      "title": "사전 추정 및 학습 참고 자료로 활용",
+      "description": "공식 측량이나 등기 기록을 확인하기 전에 대략적인 추산과 의사소통을 돕는 교육용 참고 도구로 활용합니다.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "표준 단위: 제곱피트, 제곱미터, 제곱야드, 에이커, 헥타르",
+    "지역 단위: Guntha, Bigha, Biswa, Kattha, Dhur, Kanal, Marla, Cent, Ground",
+    "지역별 참고 계수 선택 및 브라우저 내 즉시 계산"
+  ],
+  "architectureNotes": "지역별 환산 계수 매핑을 활용한 경량 클라이언트 계산 인터페이스입니다.",
+  "architectureLayers": [
+    { "layer": "인터페이스", "detail": "반응형 숫자 입력 및 지역·단위 선택 컨트롤" },
+    { "layer": "계산 계층", "detail": "브라우저 내 지역별 계수 매핑 연산" }
+  ],
+  "techStack": ["TypeScript", "Browser Calculation", "Responsive Web UI"],
+  "designConsiderations": "주 단위 관례를 전국 공통 고정값으로 오해하지 않도록 지역 전제를 분명히 표시합니다.",
+  "privacyConsiderations": "계정 로그인이나 개인 부동산 문서 업로드 없이 브라우저에서 계산만 수행합니다.",
+  "knownLimitations": [
+    "정보 참고용이며 공식 토지 기록, 측량 증명서 또는 법적 측정 권위를 대체하지 않습니다.",
+    "실제 거래나 법적 절차 전에는 해당 구역의 공식 세입·측량 기준과 대조해야 합니다."
+  ],
+  "futureDirections": [
+    "주별 환산 계수 출처 표기 보강"
+  ],
+  "coverLabel": "LS-05 / MEASUREMENT",
+  "coverMeta": "land.ladestack.in · 지역 단위 변환",
+  "accentPalette": "forest",
+  "relatedSlugs": ["ladestack", "swift-resume", "ls-pdf"]
+}

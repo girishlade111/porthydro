@@ -1,0 +1,62 @@
+{
+  "id": "gamehub",
+  "slug": "gamehub",
+  "locale": "ko",
+  "order": 8,
+  "featured": false,
+  "name": "GameHub",
+  "tagline": "33종의 미니 게임 카탈로그를 문서화한 즉시 실행 브라우저 게임 포털.",
+  "categoryKey": "interactive",
+  "categoryLabel": "인터랙티브 웹 경험",
+  "role": "프로젝트 빌더 및 개발자",
+  "statusKey": "repo-documented",
+  "statusLabel": "저장소 문서화됨",
+  "verificationNote": "games-ladestack 저장소에 33개 브라우저 게임과 Next.js 15 구조가 문서화되어 있으나 라이브 URL에서 33종 전부를 플레이 검증하지는 않았습니다.",
+  "url": "https://games-ladestack.vercel.app/",
+  "repositoryUrl": "https://github.com/girishlade111/games-ladestack",
+  "summary": "Next.js, React, TypeScript로 구축되어 아케이드, 퍼즐, 액션, 전략, 워드, 카드 카테고리의 33개 소형 게임을 지연 로딩 경로로 묶은 브라우저 게임 포털.",
+  "problem": "가벼운 웹 게임 사이트는 성가신 팝업이나 무거운 다운로드, 일관성 없는 조작 때문에 불편한 경우가 많습니다.",
+  "audience": "짧은 휴식을 즐기는 캐주얼 플레이어와 모듈형 인터랙티브 카탈로그 구조를 살펴보는 프론트엔드 개발자.",
+  "overview": "GameHub는 유틸리티 소프트웨어를 넘어 인터랙티브 UI 엔지니어링, 동적 코드 분할, HTML5 Canvas 애니메이션 루프 실험을 보여주는 프로젝트입니다.",
+  "useCases": [
+    {
+      "title": "브라우저에서 짧은 게임 즐기기",
+      "description": "별도 앱 설치 없이 Snake, Tetris, 2048 같은 고전 캐주얼 게임을 바로 실행합니다.",
+      "proposed": false
+    },
+    {
+      "title": "퍼즐·기억·반응형 미니게임으로 가벼운 휴식",
+      "description": "여러 장르의 짧은 게임을 오가며 기분 전환을 할 수 있습니다(과학적 인지 훈련이 아닌 순수 오락 목적입니다).",
+      "proposed": false
+    },
+    {
+      "title": "인터랙티브 웹 아키텍처 참고",
+      "description": "33개 미니 앱을 동적 임포트와 Canvas 루프, 카탈로그 필터링 뒤로 정리하는 프론트엔드 구조 사례로 참고합니다.",
+      "proposed": false
+    }
+  ],
+  "documentedFunctionality": [
+    "6개 장르에 걸친 33종 브라우저 게임 카탈로그(저장소 기재)",
+    "필요 시점에만 로딩하는 게임별 동적 코드 분할",
+    "HTML5 Canvas 및 requestAnimationFrame 게임 루프"
+  ],
+  "architectureNotes": "Next.js 15, React 19, TypeScript, Tailwind CSS, shadcn/ui를 기반으로 게임 경로마다 동적 임포트를 적용했습니다.",
+  "architectureLayers": [
+    { "layer": "카탈로그 셸", "detail": "Next.js 15 App Router, 카테고리 탐색, 반응형 UI" },
+    { "layer": "게임 런타임", "detail": "지연 로딩되는 React/Canvas 미니 앱과 프레임 루프" }
+  ],
+  "techStack": ["Next.js 15", "React 19", "TypeScript", "HTML5 Canvas", "Dynamic Code Splitting"],
+  "designConsiderations": "깔끔한 탐색 카탈로그와 집중 가능한 게임 뷰포트의 균형을 맞추었습니다.",
+  "privacyConsiderations": "소셜 추적이나 강제 계정을 요구하지 않는 클라이언트 중심 게임 카탈로그입니다.",
+  "knownLimitations": [
+    "33개 게임은 소스 저장소에 기록된 수치이며 라이브 URL에서의 전 타이틀 플레이 검증은 완료되지 않았습니다.",
+    "과학적으로 입증된 두뇌 훈련 효과를 표방하지 않습니다."
+  ],
+  "futureDirections": [
+    "라이브 라우트 정합성 및 전 타이틀 키보드/모바일 조작 점검"
+  ],
+  "coverLabel": "LS-08 / INTERACTIVE",
+  "coverMeta": "games-ladestack · 33종 게임 문서화",
+  "accentPalette": "gold",
+  "relatedSlugs": ["gb-coder", "ladestack", "bharat-land-converter"]
+}

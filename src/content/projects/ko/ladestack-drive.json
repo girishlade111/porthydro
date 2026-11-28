@@ -1,0 +1,59 @@
+{
+  "id": "ladestack-drive",
+  "slug": "ladestack-drive",
+  "locale": "ko",
+  "order": 9,
+  "featured": false,
+  "name": "LadeStack Drive",
+  "tagline": "파일 관리 및 저장소 탐색 프로젝트(실제 배포와 기능은 검증 대기 중).",
+  "categoryKey": "file-management",
+  "categoryLabel": "파일 관리 (실험적)",
+  "role": "Girish Lade의 파일 관리 제품 탐색과 연관",
+  "statusKey": "experimental-pending",
+  "statusLabel": "실험적 / 검증 대기",
+  "verificationNote": "창립자 자료에 URL이 기재되어 있으나 조사 중 검사 가능한 콘텐츠를 가져오지 못했고 단일 저장소와도 명확히 연결되지 않아 잠정 항목으로 유지합니다.",
+  "url": "https://drive.ladestack.in/",
+  "summary": "체계적인 디지털 파일 정리와 자산 공유에 대한 탐색을 반영한 프로젝트 URL이며 실제 라이브 기능은 검증되지 않았습니다.",
+  "problem": "복잡한 기업용 포털 없이 작업 문서와 결과물을 정리하고 선택적으로 공유할 수 있는 친숙한 브라우저 인터페이스 탐구.",
+  "audience": "구현 검증이 완료된 이후 학생, 1인 개발자, 협업자를 대상으로 상정된 개념입니다.",
+  "overview": "LadeStack Drive는 Drive 스타일 파일 브라우저와 저장소 인터페이스를 향한 넓은 탐색에 속합니다. 현재 도메인 HTML 확인 및 단일 저장소 매칭이 이뤄지지 않았으므로 업로드, 인증, 동기화, 암호화 기능을 라이브 기능으로 주장하지 않습니다.",
+  "useCases": [
+    {
+      "title": "작업 문서 및 자산 정리 (제안됨)",
+      "description": "폴더 구조로 노트와 내보낸 파일을 정리하는 잠재적 활용 예입니다. 실제 업로드와 영속 저장 지원은 검증되지 않았습니다.",
+      "proposed": true
+    },
+    {
+      "title": "워크플로우 간 파일 접근 (제안됨)",
+      "description": "안정적 백엔드와 인증 제어가 필요한 세션 간 파일 접근 구상이나 본 도메인에서는 확인되지 않았습니다.",
+      "proposed": true
+    },
+    {
+      "title": "지정 자산 공유 (제안됨)",
+      "description": "권한 제어 기반 다운로드 링크 공유 구상입니다. 공개 링크, 접근 제어, 암호화 기능은 확인되지 않았습니다.",
+      "proposed": true
+    }
+  ],
+  "documentedFunctionality": [
+    "LadeStack 파일 관리 탐색 트랙에 등록된 도메인",
+    "정확한 프로덕션 스택, 저장소 제공자, 인증 모델 미확인"
+  ],
+  "architectureNotes": "직접 코드를 확인하기 전까지는 drive.ladestack.in에 대한 특정 운영 아키텍처를 단정하지 않으며 Labs의 파일 공유 데모 저장소와 구분합니다.",
+  "architectureLayers": [
+    { "layer": "확인 상태", "detail": "배포된 코드베이스 및 스토리지 계층 검증 대기 중" }
+  ],
+  "techStack": ["검증 대기"],
+  "designConsiderations": "기술적 정직성을 지키기 위해 실험적 / 검증 대기 그룹에 명시적으로 분리했습니다.",
+  "privacyConsiderations": "감사 완료되거나 암호화 검증된 클라우드 스토리지로 간주하지 마세요. 업로드·인증·동기화·공유 동작은 확인되지 않았습니다.",
+  "knownLimitations": [
+    "소스 조사 당시 도메인 콘텐츠에 접근할 수 없었습니다.",
+    "확정된 저장소 연결, 인증 보장, 저장소 SLA를 주장하지 않습니다."
+  ],
+  "futureDirections": [
+    "배포 코드, 인증 규칙, 저장소 모델 확인 후 핵심 제품 승격 여부 재검토"
+  ],
+  "coverLabel": "LS-09 / EXPERIMENTAL",
+  "coverMeta": "drive.ladestack.in · 검증 대기",
+  "accentPalette": "slate",
+  "relatedSlugs": ["ladestack", "ls-pdf", "md2pdf"]
+}
